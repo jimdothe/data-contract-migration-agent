@@ -1,0 +1,159 @@
+{
+  "revision": "cafb867313aab4e674652054198f383cf4018943",
+  "sources": [
+    {
+      "path": "LICENSE",
+      "git_blob": "819d7378f075cb5b65410505980a0c5073d7da54",
+      "sha256": "fc8aef2000733079c37d42876179d928ae1634dbe088b81bf54e0f14c68aa1a3"
+    },
+    {
+      "path": "spider2-dbt/README.md",
+      "git_blob": "77d465a9cc41523b29877986494d6ed9425a529f",
+      "sha256": "77fc987b604674d2dbe0e5f1084a653c9eeb56a6222ea41cfdd7dbbfaef57457"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/dbt_project.yml",
+      "git_blob": "dc256f2549621660fc3b8125e7488289cccfa6f3",
+      "sha256": "8947f6357ca29b0287e2b312900cc3b16e06b372d0abc718c182648063a2e9d7"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/macros/grant_select_on_schema.sql",
+      "git_blob": "03a248eb692025df54c966741cbd836257eb03f9",
+      "sha256": "7742e000bdc8a063ac6ce116b91c5d04a9d8ee118c94cc8a99ccfb050ea50118"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/customer_churn_month.sql",
+      "git_blob": "1826f1e6bd4e274e8e9482c336c3bf2576ca24e0",
+      "sha256": "edf6f6eb2e69ce8b38a3aa05ec15040f88e166fcef7cefc26e27a98f867d55d1"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/customer_churn_month.yml",
+      "git_blob": "4e7954054aa73b255ffa8e5dcf2953bffcda2a26",
+      "sha256": "8dd220e7a908ec84477f1aad07ae065a065cb08776d07ab7248988a9426a41d2"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/customer_revenue_by_month.sql",
+      "git_blob": "4cd3490ff9cad5bbe77a7c45e45b939c0cde5bfb",
+      "sha256": "f4388f5e67f62892c301ebec9a2a6d7c3d8a53d849f801e47afb3d7bb6ecaaef"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/customer_revenue_by_month.yml",
+      "git_blob": "c3afbbed3633c75a67c3367be1cc27011734a0bd",
+      "sha256": "f65c1b7dc9593a8e3011299811e1d37e85702a847b1e9d87f2f5768289af339b"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/mrr.md",
+      "git_blob": "2e25fb87c798b6e2cc088f9f42869811aa94458d",
+      "sha256": "681152070109a21d81e192f19ea0e5e4f0aa0440d9903d3d01ff40bf3561dc09"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/mrr.sql",
+      "git_blob": "37319532058389403c77fab28ceb43764cb31b61",
+      "sha256": "adace5a07e6410d08fd850499372ad4e1e77fa7e138d5aaf86014b1c3d8ae587"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/mrr.yml",
+      "git_blob": "a15f36a0ed7bf296bcbf858f53572993719e70b3",
+      "sha256": "2c8bc9c2e1060f8c0f3b4163845532d87757ed13ad8dbb0809422657cd746167"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/overview.md",
+      "git_blob": "81bb39b6afb9ce7b0d90714d288e6aea6ae16242",
+      "sha256": "886a81d2ba92a87bde17040fb6c5d440f71c71ac0af3ed747fd75bb9e2aeb669"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/schema.yml",
+      "git_blob": "2aaa82ecd2407666ac26eedd8f0e41ed465d4fb1",
+      "sha256": "99583b358df18deffbe7a2bba8311970c22e3e0e20e885c25d119b2a393d447f"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/models/utils/util_months.sql",
+      "git_blob": "1eee6771a4e8aaa158eb4e9ba36a96dfe7aedbfe",
+      "sha256": "24dfdf60fb706fb2e3d8a0aba1981d5fe84f247085d9ebe2546fd976123a43ce"
+    },
+    {
+      "path": "spider2-dbt/examples/mrr001/profiles.yml",
+      "git_blob": "d804a554bae5f896143c2b17e57e64fe89831321",
+      "sha256": "723cbf0b88e0171d518ecbf69b84bdf6d5a4b09213f515328fe0dc00dc20f9fb"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/dbt_project.yml",
+      "git_blob": "f0e51253383a26350d7f6f85c6c290f50da4fe99",
+      "sha256": "f2f929ec68f319418e134e261c9284d49432d9f2de91b8b2008f117c74ff7a0c"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/models/FINANCE/SUPPLIER_RETURNS.sql",
+      "git_blob": "adcdf1ed7b7da1d3178f15fc1dff3ce4f54cbaf7",
+      "sha256": "f7527e7cdc8b4e3e9689e0faa387e772db35fc6d4ffa8894077e92345cc129cf"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/models/FINANCE/intermediate/order_line_items.sql",
+      "git_blob": "8cdf5ebe9d95b642a875bbb2925c530f55470a5d",
+      "sha256": "b46da65fd40fb21a64124ce84a5d200dd688b578d09d4d4048c37bbc8deae12e"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/models/FINANCE/monthly_return_revenue.sql",
+      "git_blob": "a76c920f1222cf240ac6c3739107cf39dc79b9db",
+      "sha256": "a3019fa13f08f0d8264503fbf33de505b0e4a3aafccf0ba866f50759ab2dee03"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/models/FINANCE/schema.yml",
+      "git_blob": "8b3593c59a15cf740a3d518160c92df1be62fe04",
+      "sha256": "f48c76bb6b86419d883f5ec86d5fc5424d1f3bc552056df30c909198b1540ac9"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/models/base/min_supply_cost.sql",
+      "git_blob": "e56a600d4867a9b390087a174db8b1fc8da2f9bb",
+      "sha256": "b18f5651c01ae03a00b9b8641d13722613e4dc7842706de92a45d778ead5f9a8"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/models/source_configs.yml",
+      "git_blob": "cca182d54e66ef9395cfc6a10e863f1cb597b1a0",
+      "sha256": "f4964c14998fe7bfdb3b39cc0f04c0db68414863401f88d5a84e25f9a41ca0c8"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/models/suppliers/EUR_LOWCOST_BRASS_SUPPLIERS.sql",
+      "git_blob": "765af19b9063cfbf83fcfb17b7b26f6a1dd6d2df",
+      "sha256": "fc6afd51f7b54c16462ebbeb5d5e8b0067e7083ea25a761bbfa2e49fed823fc7"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/models/suppliers/UK_Lowcost_Brass_Suppliers.sql",
+      "git_blob": "4f00c7d6710afd5c77fa4bdc57efb9d08809f11c",
+      "sha256": "33b5d0d47d8dd7e77277aa802a97f0b5f42b82f28378d471e82a8ad4b0bd8dd3"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/packages.yml",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "spider2-dbt/examples/tpch001/profiles.yml",
+      "git_blob": "8b9ffcec804e398decced2c81577b10b69435b0d",
+      "sha256": "90bb2602548a7891b0a3741e2132245b20bc308a42f3cf7e3861ee635b57dc17"
+    }
+  ],
+  "archives": [
+    {
+      "name": "DBT_start_db.zip",
+      "google_drive_id": "1N3f7BSWC4foj-V-1C9n8M2XmgV7FOcqL",
+      "sha256": "143d0d4f6410f233a8969a27b4295695a4d7f3f7381143922bbc4486381c4375",
+      "bytes": 377819033,
+      "extracted": [
+        {
+          "project": "tpch001",
+          "archive_member": "tpch001/tpch.duckdb",
+          "file": "starting/tpch001/tpch.duckdb",
+          "sha256": "e5fda8991f9f3373b32a236ae1a7feffb629f1cbb9e17471338d89e114f003bd",
+          "bytes": 86257664
+        },
+        {
+          "project": "mrr001",
+          "archive_member": "mrr001/mrr.duckdb",
+          "file": "starting/mrr001/mrr.duckdb",
+          "sha256": "6a032ad5dd81f3b366871318bc6c1edd37cdcba7580cd1d3dbeee29526b0a8e1",
+          "bytes": 1847296
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "split": "development",
+  "classification": "Spider-derived cases; proposed changes and expected impact labels are project-authored",
+  "cases": [
+    {
+      "request": {"request_id": "tpch-rename-used", "project_id": "tpch001", "table": "lineitem", "column": "l_orderkey", "kind": "rename", "new_name": "line_order_key"},
+      "expected": {"order_line_items": "confirmed_breaking", "monthly_return_revenue": "confirmed_breaking", "SUPPLIER_RETURNS": "confirmed_breaking"},
+      "observations": {"order_line_items": "failed", "monthly_return_revenue": "blocked", "SUPPLIER_RETURNS": "blocked"},
+      "rationale": "The intermediate model references l_orderkey directly; both reports depend on that model."
+    },
+    {
+      "request": {"request_id": "tpch-rename-unused", "project_id": "tpch001", "table": "lineitem", "column": "l_comment", "kind": "rename", "new_name": "line_comment"},
+      "expected": {"order_line_items": "compatible", "monthly_return_revenue": "compatible", "SUPPLIER_RETURNS": "compatible"},
+      "observations": {"order_line_items": "unchanged", "monthly_return_revenue": "unchanged", "SUPPLIER_RETURNS": "unchanged"},
+      "rationale": "No selected SQL expression references l_comment, despite model-level lineage to lineitem."
+    },
+    {
+      "request": {"request_id": "tpch-type-breaking", "project_id": "tpch001", "table": "lineitem", "column": "l_extendedprice", "kind": "type", "new_type": "VARCHAR"},
+      "expected": {"order_line_items": "confirmed_breaking", "monthly_return_revenue": "confirmed_breaking", "SUPPLIER_RETURNS": "confirmed_breaking"},
+      "observations": {"order_line_items": "failed", "monthly_return_revenue": "blocked", "SUPPLIER_RETURNS": "blocked"},
+      "rationale": "Multiplication of extended price by a numeric discount is incompatible with VARCHAR in the pinned DuckDB runtime."
+    },
+    {
+      "request": {"request_id": "tpch-type-widening", "project_id": "tpch001", "table": "lineitem", "column": "l_orderkey", "kind": "type", "new_type": "BIGINT"},
+      "expected": {"order_line_items": "compatible", "monthly_return_revenue": "compatible", "SUPPLIER_RETURNS": "compatible"},
+      "observations": {"order_line_items": "unchanged", "monthly_return_revenue": "unchanged", "SUPPLIER_RETURNS": "unchanged"},
+      "rationale": "The pilot permits lossless INTEGER-to-BIGINT widening when consumer rows remain equal; this is not a universal client compatibility claim."
+    },
+    {
+      "request": {"request_id": "tpch-nullability-tighten", "project_id": "tpch001", "table": "lineitem", "column": "l_orderkey", "kind": "nullability", "nullable": false},
+      "expected": {"order_line_items": "compatible", "monthly_return_revenue": "compatible", "SUPPLIER_RETURNS": "compatible"},
+      "observations": {"order_line_items": "unchanged", "monthly_return_revenue": "unchanged", "SUPPLIER_RETURNS": "unchanged"},
+      "rationale": "The benchmark source has no null order keys. Tightening succeeds for this snapshot; future ingestion is outside scope."
+    },
+    {
+      "request": {"request_id": "tpch-nullability-relax", "project_id": "tpch001", "table": "lineitem", "column": "l_orderkey", "kind": "nullability", "nullable": true},
+      "precondition": "not_null",
+      "challenge": "returned_order_keys_null",
+      "expected": {"order_line_items": "potentially_breaking", "monthly_return_revenue": "potentially_breaking", "SUPPLIER_RETURNS": "potentially_breaking"},
+      "observations": {"order_line_items": "changed", "monthly_return_revenue": "changed", "SUPPLIER_RETURNS": "changed"},
+      "rationale": "A permitted null challenge changes join outputs and counts. Dropping NOT NULL alone does not modify rows."
+    },
+    {
+      "request": {"request_id": "mrr-rename-used", "project_id": "mrr001", "table": "subscription_periods", "column": "customer_id", "kind": "rename", "new_name": "subscriber_customer_id"},
+      "expected": {"util_months": "compatible", "customer_revenue_by_month": "confirmed_breaking", "customer_churn_month": "confirmed_breaking"},
+      "observations": {"util_months": "unchanged", "customer_revenue_by_month": "failed", "customer_churn_month": "blocked"},
+      "rationale": "Customer identifiers are grouped and joined in revenue and passed into churn; the date spine is independent."
+    },
+    {
+      "request": {"request_id": "mrr-rename-unused", "project_id": "mrr001", "table": "subscription_periods", "column": "subscription_id", "kind": "rename", "new_name": "subscription_key"},
+      "expected": {"util_months": "compatible", "customer_revenue_by_month": "compatible", "customer_churn_month": "compatible"},
+      "observations": {"util_months": "unchanged", "customer_revenue_by_month": "unchanged", "customer_churn_month": "unchanged"},
+      "rationale": "SELECT * occurs in a source CTE, but subscription_id is not consumed by final output expressions."
+    },
+    {
+      "request": {"request_id": "mrr-type-breaking", "project_id": "mrr001", "table": "subscription_periods", "column": "monthly_amount", "kind": "type", "new_type": "VARCHAR"},
+      "expected": {"util_months": "compatible", "customer_revenue_by_month": "confirmed_breaking", "customer_churn_month": "confirmed_breaking"},
+      "observations": {"util_months": "unchanged", "customer_revenue_by_month": "failed", "customer_churn_month": "blocked"},
+      "rationale": "monthly_amount is coalesced with numeric zero and used in a numeric comparison."
+    },
+    {
+      "request": {"request_id": "mrr-type-widening", "project_id": "mrr001", "table": "subscription_periods", "column": "customer_id", "kind": "type", "new_type": "BIGINT"},
+      "expected": {"util_months": "compatible", "customer_revenue_by_month": "compatible", "customer_churn_month": "compatible"},
+      "observations": {"util_months": "unchanged", "customer_revenue_by_month": "unchanged", "customer_churn_month": "unchanged"},
+      "rationale": "Lossless key widening preserves grouping and join results for this snapshot."
+    },
+    {
+      "request": {"request_id": "mrr-nullability-tighten", "project_id": "mrr001", "table": "subscription_periods", "column": "monthly_amount", "kind": "nullability", "nullable": false},
+      "expected": {"util_months": "compatible", "customer_revenue_by_month": "compatible", "customer_churn_month": "compatible"},
+      "observations": {"util_months": "unchanged", "customer_revenue_by_month": "unchanged", "customer_churn_month": "unchanged"},
+      "rationale": "No monthly_amount values are null in the original snapshot."
+    },
+    {
+      "request": {"request_id": "mrr-nullability-relax", "project_id": "mrr001", "table": "subscription_periods", "column": "monthly_amount", "kind": "nullability", "nullable": true},
+      "precondition": "not_null",
+      "challenge": "first_subscription_amount_null",
+      "expected": {"util_months": "compatible", "customer_revenue_by_month": "potentially_breaking", "customer_churn_month": "potentially_breaking"},
+      "observations": {"util_months": "unchanged", "customer_revenue_by_month": "changed", "customer_churn_month": "changed"},
+      "rationale": "A permitted null amount becomes zero via COALESCE and changes revenue and activity dates. The null is an explicit challenge, not part of the original dataset."
+    }
+  ]
+}

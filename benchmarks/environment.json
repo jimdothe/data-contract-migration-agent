@@ -1,0 +1,40 @@
+{
+  "as_of_date": "2025-01-01",
+  "projects": {
+    "tpch001": {
+      "dbt_project_name": "tpch",
+      "database_file": "tpch.duckdb",
+      "source_tables": ["lineitem", "orders", "supplier", "part"],
+      "files": [
+        "models/source_configs.yml",
+        "models/FINANCE/intermediate/order_line_items.sql",
+        "models/FINANCE/monthly_return_revenue.sql",
+        "models/FINANCE/SUPPLIER_RETURNS.sql"
+      ],
+      "model_order": ["order_line_items", "monthly_return_revenue", "SUPPLIER_RETURNS"],
+      "sql_replacements": {
+        "models/FINANCE/SUPPLIER_RETURNS.sql": {
+          "before": "ORDER BY month DESC, parts_returned DESC, total_revenue_lost DESC)",
+          "after": "ORDER BY month DESC, parts_returned DESC, total_revenue_lost DESC, supplier_id, part_id)",
+          "reason": "Resolve ties deterministically at the top-ten cutoff so repeated executions have stable row identities."
+        }
+      },
+      "excluded": "Other TPCH models and missing completion-task targets are outside the pilot subgraph."
+    },
+    "mrr001": {
+      "dbt_project_name": "mrr_project",
+      "database_file": "mrr.duckdb",
+      "source_tables": ["subscription_periods"],
+      "files": [
+        "models/schema.yml",
+        "models/utils/util_months.sql",
+        "models/customer_revenue_by_month.sql",
+        "models/customer_revenue_by_month.yml",
+        "models/customer_churn_month.sql",
+        "models/customer_churn_month.yml"
+      ],
+      "model_order": ["util_months", "customer_revenue_by_month", "customer_churn_month"],
+      "excluded": "The incomplete mrr.sql, its YAML and prebuilt result tables are excluded. No replacement final MRR model is invented."
+    }
+  }
+}

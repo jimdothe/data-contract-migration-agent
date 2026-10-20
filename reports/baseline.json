@@ -1,0 +1,533 @@
+{
+  "tpch001": {
+    "project": "tpch001",
+    "scope": {
+      "dbt_project_name": "tpch",
+      "database_file": "tpch.duckdb",
+      "source_tables": [
+        "lineitem",
+        "orders",
+        "supplier",
+        "part"
+      ],
+      "files": [
+        "models/source_configs.yml",
+        "models/FINANCE/intermediate/order_line_items.sql",
+        "models/FINANCE/monthly_return_revenue.sql",
+        "models/FINANCE/SUPPLIER_RETURNS.sql"
+      ],
+      "model_order": [
+        "order_line_items",
+        "monthly_return_revenue",
+        "SUPPLIER_RETURNS"
+      ],
+      "sql_replacements": {
+        "models/FINANCE/SUPPLIER_RETURNS.sql": {
+          "before": "ORDER BY month DESC, parts_returned DESC, total_revenue_lost DESC)",
+          "after": "ORDER BY month DESC, parts_returned DESC, total_revenue_lost DESC, supplier_id, part_id)",
+          "reason": "Resolve ties deterministically at the top-ten cutoff so repeated executions have stable row identities."
+        }
+      },
+      "excluded": "Other TPCH models and missing completion-task targets are outside the pilot subgraph."
+    },
+    "as_of_date": "2025-01-01",
+    "source_database_sha256": "e5fda8991f9f3373b32a236ae1a7feffb629f1cbb9e17471338d89e114f003bd",
+    "source_row_counts": {
+      "lineitem": 756319,
+      "orders": 840499,
+      "supplier": 10000,
+      "part": 200000
+    },
+    "prepared_files": [
+      {
+        "path": "models/source_configs.yml",
+        "upstream_sha256": "f4964c14998fe7bfdb3b39cc0f04c0db68414863401f88d5a84e25f9a41ca0c8",
+        "prepared_sha256": "33e5a5b77ee4640b60e21e739c83ab5460908498e1236554224e88ef6e216e7c",
+        "modified": true
+      },
+      {
+        "path": "models/FINANCE/intermediate/order_line_items.sql",
+        "upstream_sha256": "b46da65fd40fb21a64124ce84a5d200dd688b578d09d4d4048c37bbc8deae12e",
+        "prepared_sha256": "b46da65fd40fb21a64124ce84a5d200dd688b578d09d4d4048c37bbc8deae12e",
+        "modified": false
+      },
+      {
+        "path": "models/FINANCE/monthly_return_revenue.sql",
+        "upstream_sha256": "a3019fa13f08f0d8264503fbf33de505b0e4a3aafccf0ba866f50759ab2dee03",
+        "prepared_sha256": "a3019fa13f08f0d8264503fbf33de505b0e4a3aafccf0ba866f50759ab2dee03",
+        "modified": false
+      },
+      {
+        "path": "models/FINANCE/SUPPLIER_RETURNS.sql",
+        "upstream_sha256": "f7527e7cdc8b4e3e9689e0faa387e772db35fc6d4ffa8894077e92345cc129cf",
+        "prepared_sha256": "9d94e1eb31789ac467204aec7d49ab88e80924f2acae8b06507228a131f796d1",
+        "modified": true
+      }
+    ],
+    "commands": [
+      {
+        "command": [
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+          "build",
+          "--project-dir",
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.data/baselines/tpch001",
+          "--profiles-dir",
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.data/baselines/tpch001"
+        ],
+        "exit_code": 0,
+        "log": ".data/baselines/tpch001/build.log"
+      },
+      {
+        "command": [
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+          "docs",
+          "generate",
+          "--project-dir",
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.data/baselines/tpch001",
+          "--profiles-dir",
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.data/baselines/tpch001"
+        ],
+        "exit_code": 0,
+        "log": ".data/baselines/tpch001/docs.log"
+      }
+    ],
+    "outputs": {
+      "order_line_items": {
+        "rows": 756319,
+        "columns": [
+          [
+            "customer_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "order_date",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "order_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "line_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "supplier_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "part_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "item_status",
+            "VARCHAR",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "customer_cost",
+            "DOUBLE",
+            "YES",
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "monthly_return_revenue": {
+        "rows": 24,
+        "columns": [
+          [
+            "MONTH",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "RETURN_TOTAL",
+            "DOUBLE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "ORDERS_WITH_RETURNS",
+            "BIGINT",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "ITEMS_RETURNED",
+            "BIGINT",
+            "YES",
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "SUPPLIER_RETURNS": {
+        "rows": 240,
+        "columns": [
+          [
+            "month",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "supplier_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "part_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "parts_returned",
+            "BIGINT",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "total_revenue_lost",
+            "DOUBLE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "seq",
+            "BIGINT",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "s_name",
+            "VARCHAR",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "s_phone",
+            "VARCHAR",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "p_name",
+            "VARCHAR",
+            "YES",
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    },
+    "manifest_sha256": "be5109c00f206f8b8bc4076f7c04cec8d62a37868ac101b1cf6a12afad94b073",
+    "catalog_sha256": "4eb03a45fd16fc093ede5520cb50b9b0b18b0ebcf58ed6f69f5f3d8b6b850512",
+    "baseline_database_sha256": "223e3d82a39eda0f0a14fa561940ed3031013d5ecc5d8b5a5f4142de54ebbfd7"
+  },
+  "mrr001": {
+    "project": "mrr001",
+    "scope": {
+      "dbt_project_name": "mrr_project",
+      "database_file": "mrr.duckdb",
+      "source_tables": [
+        "subscription_periods"
+      ],
+      "files": [
+        "models/schema.yml",
+        "models/utils/util_months.sql",
+        "models/customer_revenue_by_month.sql",
+        "models/customer_revenue_by_month.yml",
+        "models/customer_churn_month.sql",
+        "models/customer_churn_month.yml"
+      ],
+      "model_order": [
+        "util_months",
+        "customer_revenue_by_month",
+        "customer_churn_month"
+      ],
+      "excluded": "The incomplete mrr.sql, its YAML and prebuilt result tables are excluded. No replacement final MRR model is invented."
+    },
+    "as_of_date": "2025-01-01",
+    "source_database_sha256": "6a032ad5dd81f3b366871318bc6c1edd37cdcba7580cd1d3dbeee29526b0a8e1",
+    "source_row_counts": {
+      "subscription_periods": 121
+    },
+    "prepared_files": [
+      {
+        "path": "models/schema.yml",
+        "upstream_sha256": "99583b358df18deffbe7a2bba8311970c22e3e0e20e885c25d119b2a393d447f",
+        "prepared_sha256": "92a5f0ebadca7c5c4c71fa5f39b481f7683703733cddb8598fdaaa6b88468103",
+        "modified": true
+      },
+      {
+        "path": "models/utils/util_months.sql",
+        "upstream_sha256": "24dfdf60fb706fb2e3d8a0aba1981d5fe84f247085d9ebe2546fd976123a43ce",
+        "prepared_sha256": "8b614db2e0e97acdd337f0fd4c54595deb7b0dd4c07eeed7d06523a7888aaea4",
+        "modified": true
+      },
+      {
+        "path": "models/customer_revenue_by_month.sql",
+        "upstream_sha256": "f4388f5e67f62892c301ebec9a2a6d7c3d8a53d849f801e47afb3d7bb6ecaaef",
+        "prepared_sha256": "f4388f5e67f62892c301ebec9a2a6d7c3d8a53d849f801e47afb3d7bb6ecaaef",
+        "modified": false
+      },
+      {
+        "path": "models/customer_revenue_by_month.yml",
+        "upstream_sha256": "f65c1b7dc9593a8e3011299811e1d37e85702a847b1e9d87f2f5768289af339b",
+        "prepared_sha256": "f65c1b7dc9593a8e3011299811e1d37e85702a847b1e9d87f2f5768289af339b",
+        "modified": false
+      },
+      {
+        "path": "models/customer_churn_month.sql",
+        "upstream_sha256": "edf6f6eb2e69ce8b38a3aa05ec15040f88e166fcef7cefc26e27a98f867d55d1",
+        "prepared_sha256": "edf6f6eb2e69ce8b38a3aa05ec15040f88e166fcef7cefc26e27a98f867d55d1",
+        "modified": false
+      },
+      {
+        "path": "models/customer_churn_month.yml",
+        "upstream_sha256": "8dd220e7a908ec84477f1aad07ae065a065cb08776d07ab7248988a9426a41d2",
+        "prepared_sha256": "8dd220e7a908ec84477f1aad07ae065a065cb08776d07ab7248988a9426a41d2",
+        "modified": false
+      }
+    ],
+    "commands": [
+      {
+        "command": [
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+          "build",
+          "--project-dir",
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.data/baselines/mrr001",
+          "--profiles-dir",
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.data/baselines/mrr001"
+        ],
+        "exit_code": 0,
+        "log": ".data/baselines/mrr001/build.log"
+      },
+      {
+        "command": [
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+          "docs",
+          "generate",
+          "--project-dir",
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.data/baselines/mrr001",
+          "--profiles-dir",
+          "/Users/jimhe/Documents/Data Contract Migration Agent/.data/baselines/mrr001"
+        ],
+        "exit_code": 0,
+        "log": ".data/baselines/mrr001/docs.log"
+      }
+    ],
+    "outputs": {
+      "util_months": {
+        "rows": 85,
+        "columns": [
+          [
+            "date_month",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "customer_revenue_by_month": {
+        "rows": 358,
+        "columns": [
+          [
+            "date_month",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "customer_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "mrr",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "is_active",
+            "BOOLEAN",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "first_active_month",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "last_active_month",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "is_first_month",
+            "BOOLEAN",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "is_last_month",
+            "BOOLEAN",
+            "YES",
+            null,
+            null,
+            null
+          ]
+        ]
+      },
+      "customer_churn_month": {
+        "rows": 52,
+        "columns": [
+          [
+            "date_month",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "customer_id",
+            "INTEGER",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "mrr",
+            "FLOAT",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "is_active",
+            "BOOLEAN",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "first_active_month",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "last_active_month",
+            "DATE",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "is_first_month",
+            "BOOLEAN",
+            "YES",
+            null,
+            null,
+            null
+          ],
+          [
+            "is_last_month",
+            "BOOLEAN",
+            "YES",
+            null,
+            null,
+            null
+          ]
+        ]
+      }
+    },
+    "manifest_sha256": "086c220ce84f9ad12bc1ec2faa56645dfd793cb85adf0c0634ee3d290cb28477",
+    "catalog_sha256": "45bdb5bba7537d93f0bdf945900027a67c10f3457bf26e6eb334448442a32797",
+    "baseline_database_sha256": "ac4cb5f552a48ff156de521375a6d824ba599c2d8080bee32952ee9ad621ea34"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "project_id": {
+      "enum": [
+        "tpch001",
+        "mrr001"
+      ],
+      "title": "Project Id",
+      "type": "string"
+    },
+    "schema_name": {
+      "default": "main",
+      "title": "Schema Name",
+      "type": "string"
+    },
+    "table": {
+      "minLength": 1,
+      "title": "Table",
+      "type": "string"
+    },
+    "column": {
+      "minLength": 1,
+      "title": "Column",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "rename",
+        "type",
+        "nullability"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "new_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Name"
+    },
+    "new_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Type"
+    },
+    "nullable": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Nullable"
+    }
+  },
+  "required": [
+    "request_id",
+    "project_id",
+    "table",
+    "column",
+    "kind"
+  ],
+  "title": "ChangeRequest",
+  "type": "object"
+}

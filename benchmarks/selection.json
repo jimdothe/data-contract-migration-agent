@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "project": "Data Contract Migration Agent",
+  "status": "phase_1_and_2_implemented",
+  "upstream": {
+    "name": "Spider 2.0-DBT",
+    "repository": "https://github.com/xlang-ai/Spider2",
+    "revision": "cafb867313aab4e674652054198f383cf4018943",
+    "setup_instructions": "spider2-dbt/README.md",
+    "database_archives": [
+      "DBT_start_db.zip"
+    ],
+    "database_archive_checksums": {
+      "DBT_start_db.zip": "143d0d4f6410f233a8969a27b4295695a4d7f3f7381143922bbc4486381c4375"
+    },
+    "gold_archive": "Not required or downloaded for the scoped impact-analysis pilot."
+  },
+  "projects": [
+    {
+      "instance_id": "tpch001",
+      "project_path": "spider2-dbt/examples/tpch001",
+      "database_engine": "duckdb",
+      "database_file": "tpch.duckdb",
+      "status": "scoped_baseline_verified",
+      "initial_candidate_models": [
+        "order_line_items",
+        "monthly_return_revenue",
+        "SUPPLIER_RETURNS"
+      ],
+      "assessment_focus": [
+        "joins and aliases",
+        "arithmetic and aggregations",
+        "multi-model downstream dependencies"
+      ]
+    },
+    {
+      "instance_id": "mrr001",
+      "project_path": "spider2-dbt/examples/mrr001",
+      "database_engine": "duckdb",
+      "database_file": "mrr.duckdb",
+      "status": "scoped_baseline_verified",
+      "initial_candidate_models": [
+        "customer_revenue_by_month",
+        "customer_churn_month",
+        "util_months"
+      ],
+      "assessment_focus": [
+        "subscription date ranges",
+        "null handling and coalesce",
+        "revenue calculations and window functions"
+      ],
+      "known_limitations": [
+        {
+          "path": "spider2-dbt/examples/mrr001/models/mrr.sql",
+          "sha256": "adace5a07e6410d08fd850499372ad4e1e77fa7e138d5aaf86014b1c3d8ae587",
+          "finding": "The upstream completion-task starter ends after a CTE followed by a comma and has no final SELECT.",
+          "handling": "Exclude the incomplete final model, its YAML, and prebuilt results. Execute the complete date-spine, revenue and churn subgraph; preserve upstream files and record preparation changes separately."
+        }
+      ]
+    }
+  ],
+  "evaluation": {
+    "development_cases": 12,
+    "held_out_cases": 0,
+    "task": "Predict downstream impact of proposed source-column name, type, and nullability changes.",
+    "classification": "benchmark-derived impact-analysis evaluation; not official Spider task scoring",
+    "agent_access": "starting project, source database, and permitted metadata only",
+    "reference_access": "reference outputs and hidden acceptance checks belong to the evaluator",
+    "baseline_gate": [
+      "Verify downloaded archives, licensing, checksums, and selected instance IDs.",
+      "Record starting database schemas and the exact project preparation steps.",
+      "Verify unchanged baseline models execute successfully within the declared scope.",
+      "Generate and validate matching dbt metadata.",
+      "Define reviewed change cases and expected impacts before agent evaluation."
+    ]
+  }
+}

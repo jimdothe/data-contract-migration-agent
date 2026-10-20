@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.DS_Store
+.env
+.data/
+.runs/
+*.duckdb
+*.duckdb.wal
+target/
+logs/
+dbt_packages/
