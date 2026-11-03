@@ -1,0 +1,27 @@
+{
+  "policy": "development-profile-selection-v1",
+  "frozen_before_holdout_inference": true,
+  "model": "qwen3:8b",
+  "protocol": "sql_only",
+  "think": true,
+  "development_experiment": ".runs/experiments/qwen-v3-20261102/workflow-timeout-failures",
+  "eligible_arms": ["grounded_control", "verified_full", "verified_rag", "verified_three"],
+  "eligibility": "Only a complete, independently audited 12-question arm with valid strict-EX, exact original coverage, unchanged source/data and no identity failure. Partial arms are ineligible. Explicitly failed unknown-usage questions remain in the denominator; token usage is a lower bound.",
+  "ranking": [
+    "Higher correct count on the same 12 development IDs",
+    "Lower configured candidate_count; control counts as one",
+    "Full context before retrieval context",
+    "Grounded control before verified full when accuracy and complexity tie"
+  ],
+  "purpose": "Freeze one whole-pipeline profile for a project-disjoint paired evaluation; not per-question oracle selection, statistical proof of superiority or automatic product-default promotion.",
+  "holdout_parent": "benchmarks/bird-qwen3-holdout24.json",
+  "holdout_parent_sha256": "7e03f0d495782a102027ae1f05ef8d04c5d402a2cdc60d9e87168f4e054347fa",
+  "holdout_count": 12,
+  "holdout_selection": "The runner's pre-existing deterministic nested12 metadata-only selection, preserving all 11 databases; the other 12 remain unused.",
+  "baseline": "single_pass, grounded, published metadata, same protocol/thinking/caps",
+  "agent": "The selected frozen development profile with strategy agent",
+  "continue_on_unknown_usage": true,
+  "global_deadline_utc": "2026-11-02T23:52:00Z",
+  "if_no_eligible_arm": "Do not run or score holdout; preserve artifacts and report the failure.",
+  "if_time_expires": "Stop without extending the authorization, preserve every checkpoint, leave incomplete arms unscored."
+}
