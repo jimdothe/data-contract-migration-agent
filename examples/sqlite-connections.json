@@ -1,0 +1,9 @@
+{
+  "databases": [
+    {
+      "id": "customer_analytics",
+      "label": "Customer analytics (replace with your own local SQLite file)",
+      "path": "/absolute/path/to/your/database.sqlite"
+    }
+  ]
+}

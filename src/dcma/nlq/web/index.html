@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BIRD SQL Agent · Local analytics workspace</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="BIRD SQL Agent home"><span class="brand-mark" aria-hidden="true">b.</span><span>BIRD <span class="brand-light">SQL Agent</span></span></a>
+    <div class="topbar-right"><span class="local-badge"><span class="status-dot"></span> Local workspace</span><span class="version">SQLite / Read-only</span></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="section-heading"><h2>Your data</h2><span class="mini-label">01</span></div>
+      <label class="field-label" for="database">DATABASE</label>
+      <select id="database"><option value="">Loading databases…</option></select>
+      <p class="helper" id="database-info">Registered databases stay on this machine.</p>
+      <div class="schema-heading"><h3>Schema explorer</h3><span id="table-count" class="count">—</span></div>
+      <div id="schema" class="schema-tree"><p class="muted">Select a database to inspect its tables.</p></div>
+      <div class="sidebar-bottom"><details><summary>Server authentication</summary><label class="field-label" for="token">OPTIONAL LOCAL TOKEN</label><input id="token" type="password" autocomplete="off" placeholder="DCMA_TOKEN, if configured"><button id="reconnect" type="button" class="button secondary compact">Reconnect</button><p class="helper">Kept in memory for this tab only.</p></details><p class="privacy-note">Questions, SQL, result previews, and traces are saved in local run history. Use approved data only.</p></div>
+    </aside>
+    <main>
+      <section class="intro"><div class="eyebrow"><span class="short-rule"></span> DATABASE-GROUNDED ANALYTICS</div><h1>Ask the data.<br><span>Inspect the answer.</span></h1><p>From a business question to SQL you can inspect.<br>Explore the schema, follow the reasoning, and review the results.</p></section>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <section id="setup" class="setup-panel" hidden><span class="mini-label">GET CONNECTED</span><h2>Start with a real database.</h2><p>No sample answers or synthetic records are loaded. Register a local SQLite database using a JSON config, then restart the server with <code>--config</code>.</p><pre>{"databases": [{"id": "my_database", "path": "/absolute/path/database.sqlite", "label": "My database"}]}</pre><p class="helper">For BIRD, use the publisher-provided database files. Reference SQL belongs only in the evaluator, never in the agent workspace.</p></section>
+      <section class="query-card" aria-labelledby="query-heading"><div class="card-header"><h2 id="query-heading"><span class="section-number">02</span> Your question</h2><span class="subtle-tag">Natural language → SQL</span></div><form id="query-form"><label class="sr-only" for="question">Business question</label><textarea id="question" maxlength="16000" required placeholder="What would you like to learn from this database?" rows="4"></textarea><details class="evidence-details"><summary>Add business context <span>optional</span></summary><label class="sr-only" for="evidence">Supporting evidence or business definitions</label><textarea id="evidence" maxlength="16000" rows="3" placeholder="Definitions, business rules, or evidence supplied with the question. Do not paste reference SQL."></textarea></details><div class="composer-footer"><div class="strategy-field"><label for="strategy">APPROACH</label><select id="strategy"><option value="agent">Agent · inspect &amp; repair</option><option value="single_pass">Single-pass baseline</option></select></div><button id="run" class="button primary" type="submit" disabled>Run question <span aria-hidden="true">↗</span></button></div><label class="consent"><input id="consent" type="checkbox"><span id="consent-text">I allow the configured model endpoint (local or hosted) to receive this question, evidence, database schema, and selected row values.</span></label><p id="model-status" class="helper model-status">Checking model configuration…</p><p id="workflow-status" class="helper workflow-status">Checking workflow settings…</p></form></section>
+      <section id="run-panel" class="run-panel" hidden aria-labelledby="run-heading">
+        <div class="section-heading"><h2 id="run-heading">Run details</h2><div class="result-actions"><span id="run-status" class="status-pill">Queued</span><button id="clarify-retry" type="button" class="button secondary clarification-button" aria-describedby="clarify-guidance" hidden>Clarify and retry</button><button id="export" type="button" class="text-button" disabled>Export JSON ↓</button></div></div>
+        <p id="clarify-guidance" class="helper clarification-guidance" hidden>Manual clarification: inspect the explanation and review findings, then add your business context. Nothing is submitted automatically.</p>
+        <div id="run-metrics" class="run-metrics"></div><div id="run-error" class="notice error" hidden></div><div class="result-card"><div class="card-header"><h3>SQL</h3><button id="copy-sql" class="text-button" type="button" disabled>Copy SQL</button></div><pre id="sql" class="sql-code">Waiting for a query…</pre><p id="explanation" class="result-explanation" hidden></p><ul id="assumptions" class="assumptions" hidden></ul></div><div id="results-card" class="result-card" hidden><div class="card-header"><h3>Results</h3><span id="row-count" class="mini-label"></span></div><div id="result-table" class="table-scroll"></div><p id="truncation" class="result-footnote"></p></div><p class="verification-note"><span aria-hidden="true">ⓘ</span> Executed does not mean verified correct. Review the SQL and assumptions. Benchmark correctness is measured separately against publisher reference results.</p><details class="trace-card" open><summary>Execution trace <span id="event-count" class="count">0</span></summary><ol id="trace"></ol></details>
+      </section>
+      <section id="semantic-review" class="semantic-review result-card" aria-labelledby="semantic-heading" hidden>
+        <div class="card-header"><h3 id="semantic-heading">Semantic evidence review</h3><span class="subtle-tag">Checks, not correctness proof</span></div>
+        <div class="semantic-body"><p id="semantic-summary" class="result-explanation"></p><ul id="semantic-issues" class="semantic-issues"></ul><div id="candidate-summaries"></div><details class="review-details"><summary>All check evidence and selection details</summary><pre id="semantic-details"></pre></details><p class="verification-note">A selected candidate is not a verified business answer. Review findings, assumptions, and SQL before relying on it.</p></div>
+      </section>
+      <section class="history-section" aria-labelledby="history-heading"><div class="section-heading"><h2 id="history-heading"><span class="section-number">03</span> Recent questions</h2><button class="text-button" id="refresh-history" type="button">Refresh ↻</button></div><div id="history" class="history-list"><p class="muted empty-history">Your local runs will appear here.</p></div></section>
+      <footer>Built for inspectable answers.<span>Published questions. Real databases. No generated benchmark data.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

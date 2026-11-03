@@ -23,6 +23,8 @@ mcp = ["mcp>=2,<3"]
 [project.scripts]
 dcma = "dcma.cli:main"
 dcma-mcp = "dcma.mcp_server:main"
+bird-agent = "dcma.nlq.cli:main"
+bird-agent-mcp = "dcma.nlq.mcp_server:main"
 
 [dependency-groups]
 dev = [
