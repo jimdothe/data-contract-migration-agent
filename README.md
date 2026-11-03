@@ -17,6 +17,31 @@ For a quick review, start with the [five-minute demo](docs/portfolio.md),
 [development guide](docs/development.md). The main product is migration-risk
 assessment; the BIRD text-to-SQL work is a separate auxiliary experiment.
 
+## Demo screenshots
+
+A genuine local rules-mode investigation using the original upstream MRR demo
+fixtures. No LLM or API key is needed. These screenshots show a read-only risk
+assessment, not migration execution, deployment approval or benchmark accuracy.
+
+### Rename risk overview
+
+Renaming `subscription_periods.customer_id` to `subscriber_customer_id` identifies
+two confirmed breaking models and one compatible model in the registered scope.
+The deterministic review blocks deployment until the breaking findings are resolved.
+
+![MRR customer ID rename with model-level risk counts and a blocking review decision](docs/assets/migration-rename-overview.jpg)
+
+### Evidence behind a finding
+
+Expanded SQL citations, the dependency path and schema-only verification show why
+the rename breaks a downstream consumer. The schema check binds empty private
+catalogs; it does not apply the rename to the source database.
+
+![Expanded dbt SQL citations and schema-only binding evidence for the affected customer revenue model](docs/assets/migration-rename-evidence.jpg)
+
+Follow the [five-minute walkthrough](docs/portfolio.md#five-minute-local-demo) to
+reproduce the investigation locally.
+
 ## Main workflow
 
 ```text

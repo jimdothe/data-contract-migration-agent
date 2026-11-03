@@ -9,6 +9,9 @@ execute or approve a production migration.
 
 ## Five-minute local demo
 
+See the [README screenshots](../README.md#demo-screenshots) for a recorded view of
+the rules-mode MRR rename investigation before running it locally.
+
 1. Follow the README setup with original TPCH/MRR fixtures and start
    `uv run dcma serve --port 8863`.
 2. Select MRR, `subscription_periods.customer_id`, and a column rename. Use rules
