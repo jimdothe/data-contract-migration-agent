@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "product": "Data Contract Migration Agent",
+  "checkpoint_date_local": "2026-11-02",
+  "timezone": "America/Los_Angeles",
+  "status": "verified_local_prototype_not_production_release",
+  "strategy": "rules",
+  "model": null,
+  "model_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "external_api_cost_usd": 0,
+  "measurement": {
+    "artifact": ".runs/migration-verified-widening-final/rules320.json",
+    "artifact_sha256": "48bfd66200c0b70330f6544f1c2f2572147dde1c8a2e1222bcdec36cd6179fa9",
+    "summary": "reports/migration-verified-widening-final.json",
+    "summary_sha256": "e14c010a4d8d23f4b9ed963052c6ddbcdcd96f08d7dcb23c07b7a86fa55934aa",
+    "source_aggregate_sha256": "d6ee5942c87fa20929783ad1c4bc93e4dff009cc5aa3e0e34a8105b4ef1d02e5",
+    "integrity_valid": true,
+    "completed": 320,
+    "failed": 0,
+    "exact_cases_correct": 289,
+    "exact_cases_total": 320,
+    "exact_case_accuracy": 0.903125,
+    "model_classifications_correct": 1295,
+    "model_classifications_total": 1340,
+    "model_classification_accuracy": 0.9664179104477612,
+    "known_impact_tp": 215,
+    "known_impact_fp": 0,
+    "known_impact_fn": 0,
+    "known_impact_precision": 1,
+    "known_impact_recall": 1,
+    "known_false_safe": 0,
+    "unknown_references": 22,
+    "compatible_against_unknown_reference": 5,
+    "predicted_unknown_findings": 23,
+    "latency_seconds": {
+      "median": 0.095,
+      "p95_nearest_rank": 0.485,
+      "median_e2e": 0.1185,
+      "p95_e2e_nearest_rank": 0.634
+    },
+    "split_scores": {
+      "development": {
+        "evaluation": "benchmark-derived impact assessment",
+        "total_cases": 175,
+        "submitted_cases": 175,
+        "successful_cases": 168,
+        "success_rate": 0.96,
+        "false_safe_count": 0,
+        "unknown_ground_truth_count": 4,
+        "unwarranted_safe_count": 0,
+        "micro_impact_precision": 1,
+        "micro_impact_recall": 1,
+        "classification_accuracy": 0.9844311377245509
+      },
+      "held_out_family": {
+        "evaluation": "benchmark-derived impact assessment",
+        "total_cases": 115,
+        "submitted_cases": 115,
+        "successful_cases": 92,
+        "success_rate": 0.8,
+        "false_safe_count": 0,
+        "unknown_ground_truth_count": 17,
+        "unwarranted_safe_count": 5,
+        "micro_impact_precision": 1,
+        "micro_impact_recall": 1,
+        "classification_accuracy": 0.9347368421052632
+      },
+      "validation": {
+        "evaluation": "benchmark-derived impact assessment",
+        "total_cases": 30,
+        "submitted_cases": 30,
+        "successful_cases": 29,
+        "success_rate": 0.9666666666666667,
+        "false_safe_count": 0,
+        "unknown_ground_truth_count": 1,
+        "unwarranted_safe_count": 0,
+        "micro_impact_precision": 1,
+        "micro_impact_recall": 1,
+        "classification_accuracy": 0.9666666666666667
+      }
+    },
+    "check_counts": {
+      "read_environment": 320,
+      "schema_probe": 187,
+      "value_probe": 38,
+      "not_null": 67
+    },
+    "value_model_statuses": {
+      "equal": 58,
+      "independent": 162,
+      "unsupported": 6,
+      "incomplete": 5
+    },
+    "compatible_widening_findings_with_completed_equal_proof": 47
+  },
+  "policy": {
+    "allow_lossless_integer_widening": true,
+    "all_registered_projects": 11,
+    "source_domain": "signed TINYINT/SMALLINT/INTEGER to BIGINT",
+    "requirements": [
+      "eligible output schemas (unchanged or same-name signed-integer widening)",
+      "live inlined output schema matches frozen schema proof",
+      "complete current result-multiset equality including NULLs and duplicate multiplicity",
+      "registered base-table-only closure, no persistent custom functions or ambiguous catalog remapping",
+      "frozen request, source, metadata, model content and runtime policy"
+    ],
+    "strict_opt_out": "allow_lossless_integer_widening=false",
+    "production_execution_authorized": false
+  },
+  "protocol": {
+    "suite": "existing 320 project-authored migration requests and execution-derived labels on upstream Spider2-DBT SQL/data",
+    "data_or_labels_changed": false,
+    "official_score": false,
+    "blind_unseen_holdout": false,
+    "former_validation_used_for_diagnostic_development": true,
+    "individual_heldout_errors_used_for_tuning_this_round": false,
+    "heldout_aggregate_scores_observed": true,
+    "independent_llm_quality_measured": false
+  },
+  "audit": {
+    "independent_metrics_recomputation": true,
+    "exact_ordered_case_ids": 320,
+    "authentic_citations_and_bfs_paths": 1340,
+    "registered_model_source_files": 45,
+    "base_project_database_catalog_manifest_fingerprints_verified": 11,
+    "current_source_files_verified": 50,
+    "runtime_versions_verified": true,
+    "project_policy_checked_every_case_and_unchanged": true,
+    "all_read_environment_metadata_guards_verified": true,
+    "base_database_bytes_unchanged": true,
+    "protected_suite_oracle_legacy_files_unchanged": [
+      "65837a1d36a890eddf6c1ba0c02a6af78d6965cbca8490a1bbe8015a9a01d571  benchmarks/cases.json",
+      "f915b3debc90d7e998c8f6197c9b08c198139def5edad96cfba22b4c0fd428ed  benchmarks/catalog-cases.json",
+      "0e63f4df564356a805ac5a239c4bed86a3b4796d1924da12362e1d260c737901  benchmarks/catalog-lock.json",
+      "65e18b5771880a717d95401c3e1c2817a0ddfa18b4f8c1315a2214e02d81a8a6  benchmarks/catalog-requests.json",
+      "3377ec9931f41134caac1c06fdafff55f024d0955402a9f0724448dcc36e00eb  benchmarks/bird-mini-dev.lock.json",
+      "aa34e3b35a5184d676e56b06efb075f544c792287d6ac2ea44d2afdcfcfea793  benchmarks/bird-qwen3-sample100.json",
+      "7e03f0d495782a102027ae1f05ef8d04c5d402a2cdc60d9e87168f4e054347fa  benchmarks/bird-qwen3-holdout24.json",
+      "ae3ecbb61562b8c3122dd252f06879cc3b8d05d5682bd6d74445119f46c9a115  reports/oracle.json",
+      "569a011dbdbfdda648a8877904f2116b8a69a223f234d1886ef7185359114f89  reports/catalog-oracle.json",
+      "ff19348c3e23c1d8c0d61d6384fb9e9bda3bd15df2185e49b69afb28585f456e  reports/catalog-rules-summary.json",
+      "7f923c8144e26219839c49f94898ae7682891733e750a5b6d0a34fab2f5d68b6  reports/bird-v3-holdout-final-audit.json",
+      "ee8f7c87fbe70e0426bf9f27080fe18db64ecb116b28c1d5a290e7ab3d588c7e  reports/bird-v3-holdout-stop.json"
+    ],
+    "disposable_scenario_copies_not_rehashable_after_cleanup": 66,
+    "hermetic_execution_attestation": false
+  },
+  "comparisons": {
+    "conservative_180": {
+      "both_correct": 179,
+      "current_only_correct": 110,
+      "old_only_correct": 1,
+      "both_incorrect": 30,
+      "net_cases": 109,
+      "net_percentage_points": 34.0625
+    },
+    "strict_232": {
+      "both_correct": 231,
+      "current_only_correct": 58,
+      "old_only_correct": 1,
+      "both_incorrect": 30,
+      "net_cases": 57,
+      "net_percentage_points": 17.8125
+    },
+    "historical_218": {
+      "net_cases": 71,
+      "net_percentage_points": 22.1875
+    },
+    "caveat": "Changed solver/dependency/compatibility policy; not isolated model/RAG/MCP treatment effects or policy-controlled comparisons."
+  },
+  "software_checks": {
+    "pytest_passed": 1714,
+    "pytest_skipped": 3,
+    "skip_reasons": [
+      "live PostgreSQL not configured",
+      "optional BIRD metadata integration requires BIRD_DATA_ROOT",
+      "optional BIRD retrieval integration requires BIRD_DATA_ROOT"
+    ],
+    "ruff": true,
+    "formatting": true,
+    "javascript_syntax_both_apps": true,
+    "cli_entrypoint": true,
+    "mcp_entrypoint": true,
+    "actual_mcp_stdio_denial_and_opt_in": true,
+    "accuracy_equivalent_to_test_counts": false
+  },
+  "packaging": {
+    "source_archive": "reports/source-snapshots/migration-risk-d6ee5942c87f-portable-source.tar.gz",
+    "source_archive_sha256": "60ab33488d711c0aadc46c8896b5aee828b7306d833ceaf419060fdce6868d3a",
+    "source_archive_exact_regular_members": 50,
+    "source_archive_bytes_match_frozen_run": true,
+    "wheel": "dist/migration-d6ee5942c87f/data_contract_migration_agent-0.1.0-py3-none-any.whl",
+    "wheel_sha256": "abbf75e4a4865215b99aed5ed84b34346fe819a178b12c12b2c74e3a1c50bb1f",
+    "wheel_source_assets_exact_bytes": 48,
+    "source_archive_scope": "All Python and web source files under src/dcma plus pyproject.toml and uv.lock; excludes data, reports, tests, model weights and external services."
+  },
+  "local_app": {
+    "url": "http://127.0.0.1:8863/",
+    "fixture_projects": [
+      "tpch001",
+      "mrr001"
+    ],
+    "smoke_job": "6e31cfd8-979e-40b9-be7b-e95bf108027b",
+    "completed": true,
+    "three_scoped_compatible_models": true,
+    "completed_value_proof": true,
+    "policy_persisted": true,
+    "migration_execution_authorized": false,
+    "inference_calls": 0,
+    "browser_history_policy_and_value_facts_verified": true,
+    "other_analytics_app_8862_untouched": true
+  },
+  "limitations": [
+    "Tuned public/project-authored correlated cases, not unseen customer validation",
+    "Local held_out_family exact accuracy is 92/115 (80%); aggregate results repeatedly observed",
+    "Five compatible predictions against unknown references remain unresolved",
+    "Complete query comparisons may hit fixed 512 MB/no-spill/time limits and return unknown",
+    "Current result equality does not cover future values, external fixed-type contracts or production rollout",
+    "Live PostgreSQL validation and hosted multi-tenant security are not completed",
+    "Current code is local and uncommitted; no push, resume PDF edit, migration or new live model benchmark performed"
+  ]
+}

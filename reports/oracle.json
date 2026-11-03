@@ -322,7 +322,7 @@
         "SUPPLIER_RETURNS": "blocked"
       },
       "passed": true,
-      "seconds": 0.022
+      "seconds": 0.019
     },
     {
       "case_id": "tpch-rename-unused",
@@ -1337,7 +1337,7 @@
         "SUPPLIER_RETURNS": "unchanged"
       },
       "passed": true,
-      "seconds": 0.697
+      "seconds": 0.571
     },
     {
       "case_id": "tpch-type-breaking",
@@ -1658,7 +1658,7 @@
         "SUPPLIER_RETURNS": "blocked"
       },
       "passed": true,
-      "seconds": 0.18
+      "seconds": 0.139
     },
     {
       "case_id": "tpch-type-widening",
@@ -2673,7 +2673,7 @@
         "SUPPLIER_RETURNS": "unchanged"
       },
       "passed": true,
-      "seconds": 0.722
+      "seconds": 0.59
     },
     {
       "case_id": "tpch-nullability-tighten",
@@ -3688,7 +3688,7 @@
         "SUPPLIER_RETURNS": "unchanged"
       },
       "passed": true,
-      "seconds": 0.722
+      "seconds": 0.575
     },
     {
       "case_id": "tpch-nullability-relax",
@@ -4706,7 +4706,7 @@
         "SUPPLIER_RETURNS": "changed"
       },
       "passed": true,
-      "seconds": 1.411
+      "seconds": 1.14
     },
     {
       "case_id": "mrr-rename-used",
@@ -4889,7 +4889,7 @@
         "customer_churn_month": "blocked"
       },
       "passed": true,
-      "seconds": 0.017
+      "seconds": 0.011
     },
     {
       "case_id": "mrr-rename-unused",
@@ -5600,7 +5600,7 @@
         "customer_churn_month": "unchanged"
       },
       "passed": true,
-      "seconds": 0.039
+      "seconds": 0.021
     },
     {
       "case_id": "mrr-type-breaking",
@@ -5783,7 +5783,7 @@
         "customer_churn_month": "blocked"
       },
       "passed": true,
-      "seconds": 0.015
+      "seconds": 0.011
     },
     {
       "case_id": "mrr-type-widening",
@@ -6494,7 +6494,7 @@
         "customer_churn_month": "unchanged"
       },
       "passed": true,
-      "seconds": 0.032
+      "seconds": 0.022
     },
     {
       "case_id": "mrr-nullability-tighten",
@@ -7205,7 +7205,7 @@
         "customer_churn_month": "unchanged"
       },
       "passed": true,
-      "seconds": 0.032
+      "seconds": 0.022
     },
     {
       "case_id": "mrr-nullability-relax",
@@ -7919,7 +7919,7 @@
         "customer_churn_month": "changed"
       },
       "passed": true,
-      "seconds": 0.053
+      "seconds": 0.037
     }
   ]
 }
