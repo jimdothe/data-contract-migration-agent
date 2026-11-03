@@ -354,12 +354,20 @@ def test_catalog_case_recipe_cannot_be_rewritten_to_current_lock():
         benchmark.verify_catalog_build(cases, records, lock)
 
 
-def test_recipe_explicit_build_lock_is_separate_from_current_runtime(monkeypatch):
+def test_recipe_explicit_build_lock_is_separate_from_current_runtime(monkeypatch, tmp_path):
     from dcma import catalog_prepare
 
     record = json.loads((benchmark.ROOT / "reports/catalog-preparation.json").read_text())[
         "projects"
     ][0]
+    # Recipe identity must not depend on the optional expanded catalog cache.
+    catalog_root = tmp_path / "catalog"
+    project_root = catalog_root / "baselines" / record["project_id"]
+    project_root.mkdir(parents=True)
+    database_path = project_root / record["database_file"]
+    with catalog_prepare.duckdb.connect(str(database_path)):
+        pass
+    monkeypatch.setattr(catalog_prepare, "CATALOG_ROOT", catalog_root)
     frozen = "562014512b664458fbb56e74396f7d28a61f26bcd40c050e4ef36dc6fd79eeb8"
     old = catalog_prepare.recipe_sha256(record, dependency_lock_sha256=frozen)
     monkeypatch.setattr(catalog_prepare, "digest", lambda path: "b" * 64)
@@ -367,6 +375,8 @@ def test_recipe_explicit_build_lock_is_separate_from_current_runtime(monkeypatch
     assert catalog_prepare.recipe_sha256(record, dependency_lock_sha256=frozen) == old
     monkeypatch.setattr(catalog_prepare, "verify_prepared", lambda path: None)
     project = catalog_prepare.project_from_record(record, dependency_lock_sha256=frozen)
+    assert project.root == project_root
+    assert project.database.path == database_path.resolve()
     assert project.input_recipe_sha256 == old
 
 
