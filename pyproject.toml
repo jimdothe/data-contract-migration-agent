@@ -43,6 +43,9 @@ packages = ["src/dcma"]
 [tool.hatch.build.targets.wheel.force-include]
 "benchmarks/bird-mini-dev.lock.json" = "dcma/nlq/bird-mini-dev.lock.json"
 
+[tool.hatch.build.targets.sdist]
+exclude = ["/.data/**", "/.runs/**", "/.venv/**", "/dist/**"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

@@ -1,0 +1,35 @@
+name: Integration checks (upstream fixtures)
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.11'
+      - run: uv sync --locked --extra mcp
+      - name: Cache downloaded and prepared integration fixtures
+        uses: actions/cache@v4
+        with:
+          path: .data
+          key: migration-fixtures-${{ runner.os }}-${{ hashFiles('benchmarks/selection.json', 'benchmarks/environment.json', 'src/dcma/acquire.py', 'src/dcma/prepare.py', 'uv.lock') }}
+      - name: Acquire and verify upstream Spider fixtures (network access required)
+        run: uv run python -m dcma.acquire
+      - name: Prepare original TPCH and MRR integration fixtures
+        run: uv run python -m dcma.prepare
+      - run: uv run --extra mcp ruff check src tests scripts
+      - run: uv run --extra mcp ruff format --check src tests scripts
+      - run: uv run --extra mcp pytest -q
+      - run: node --check src/dcma/nlq/web/app.js
+      - run: node --check src/dcma/web/app.js
+      - run: uv build
+      - run: uv run python scripts/check_dist.py dist

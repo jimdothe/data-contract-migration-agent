@@ -18,3 +18,5 @@ dist/
 target/
 logs/
 dbt_packages/
+# Preserve the failed no-output measurement locally, not as a public result.
+reports/migration-rules-refocus320.json

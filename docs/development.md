@@ -14,6 +14,7 @@ uv run ruff format --check src tests scripts
 node --check src/dcma/web/app.js
 node --check src/dcma/nlq/web/app.js
 uv build
+uv run python scripts/check_dist.py dist
 ```
 
 The acquisition step downloads checksum-pinned original upstream fixtures; it
