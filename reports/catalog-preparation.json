@@ -1,0 +1,2371 @@
+{
+  "revision": "cafb867313aab4e674652054198f383cf4018943",
+  "recipe": "macro-free-complete-subgraph-v1",
+  "projects": [
+    {
+      "project_id": "provider001",
+      "family": "provider",
+      "split": "validation",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "provider.duckdb",
+      "archive_member": "provider001/provider.duckdb",
+      "source_database_sha256": "cab090f5a273ff463507579461fcb2cdcdf41ef125532ddc3159c58ea75be27f",
+      "source_row_counts": {
+        "npi": 85196
+      },
+      "model_order": [
+        "taxonomy_unpivot"
+      ],
+      "excluded_models": [
+        {
+          "model": "provider",
+          "reason": "Missing, excluded or cyclic required model"
+        }
+      ],
+      "prepared_files": [
+        {
+          "path": "models/intermediate/taxonomy_unpivot.sql",
+          "upstream_sha256": "bd825c73502b81c7812938e2493d0ff6ea79787f20b14b624da5929a4e7c142b",
+          "prepared_sha256": "bd825c73502b81c7812938e2493d0ff6ea79787f20b14b624da5929a4e7c142b",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "f32701819eac90661d7270f95c55d5ae041d9d8518ef13371acd937b30e387b6",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/provider001/dbt_project.yml",
+          "git_blob": "a74a65820586cdebba7706c6e7bd1be1cb52be40",
+          "sha256": "273359e1b8d8654b06b78fba6360081f567fb5126fec0f27a6f9bd59342e8e63"
+        },
+        {
+          "path": "spider2-dbt/examples/provider001/macros/generate_schema_name.sql",
+          "git_blob": "2c72618f4b93d09a1bd94a17eb16fc3ba7a2f8a0",
+          "sha256": "0a6a9c9e79812dd4ee160e3d685cd93797c5530e573a91c0e2bb02a8e1a19eab"
+        },
+        {
+          "path": "spider2-dbt/examples/provider001/models/_models.yml",
+          "git_blob": "2992f5bf95fb80f371e9b578568c453ec769534e",
+          "sha256": "b00f0a020d8b8e3ec840402bcc33e8b5422bc2783cd510732648c0a078690177"
+        },
+        {
+          "path": "spider2-dbt/examples/provider001/models/_sources.yml",
+          "git_blob": "2abd91b11874041bb94f2549c61b7bd846f6b5ea",
+          "sha256": "61368b1d6d3ec29dbb4f6f739cd25e9203a051a9fb5b0a76e398e38229e83275"
+        },
+        {
+          "path": "spider2-dbt/examples/provider001/models/intermediate/taxonomy_unpivot.sql",
+          "git_blob": "05a3b7920282f0aa7c68eb53585dc60dd3401da2",
+          "sha256": "bd825c73502b81c7812938e2493d0ff6ea79787f20b14b624da5929a4e7c142b"
+        },
+        {
+          "path": "spider2-dbt/examples/provider001/models/provider.sql",
+          "git_blob": "ddf915ab1daabb26af8a83f4fcf1da735eee01c9",
+          "sha256": "7b155ca1fa67fcd2b08495f42a1ec60f51b1c16bd11dd9469bb38d85f1c591c6"
+        },
+        {
+          "path": "spider2-dbt/examples/provider001/profiles.yml",
+          "git_blob": "292e0c70e0325c3dc9496658ea69d8ae4c7c2885",
+          "sha256": "b5bad2f0cdf4f8b171911111ce1ff2a1345faa12e4971807b63a3d94d87aa337"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/provider001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/provider001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/provider001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/provider001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/provider001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/provider001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "52c3ef3c504d4b9f4547bf2f0ecb0078e542e5f18481488f0ff04768800f1988",
+      "catalog_sha256": "ae0683c093c8145a29a0cecd26caa5eaed692a732739881d0c6fd9c5df515b0e",
+      "baseline_database_sha256": "56a93861e4f809f4e086f420a4876d77298f1fea3407f8d83617693cfc4accf3"
+    },
+    {
+      "project_id": "playbook001",
+      "family": "playbook",
+      "split": "held_out_family",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "playbook.duckdb",
+      "archive_member": "playbook001/playbook.duckdb",
+      "source_database_sha256": "24c5cf4a4a46d499674df7fc9c11e2ddaf131b0bef5c4bc02a8505d9dde68d57",
+      "source_row_counts": {
+        "customer_conversions": 21,
+        "sessions": 90
+      },
+      "model_order": [
+        "attribution_touches"
+      ],
+      "excluded_models": [],
+      "prepared_files": [
+        {
+          "path": "models/attribution_touches.sql",
+          "upstream_sha256": "8eded34f9ce525ba886d0b116d573e44a9e8bf976015f13433052fee5bc5a27d",
+          "prepared_sha256": "8eded34f9ce525ba886d0b116d573e44a9e8bf976015f13433052fee5bc5a27d",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "39a59be1f99bf0885f64e286022906803b3b58f1aade27a07d964d346b6e9743",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/playbook001/dbt_project.yml",
+          "git_blob": "bfd9ee34cd7e2ebb3cb5adfb427e44b90a93c5c1",
+          "sha256": "9faa1fd85924d7b1c0bb7b05ff05f258c8f0dd3d5c20c99982fdb08369438d76"
+        },
+        {
+          "path": "spider2-dbt/examples/playbook001/models/attribution_touches.sql",
+          "git_blob": "cffb0ea55c3e364216f95b33911f4ba01c1946a4",
+          "sha256": "8eded34f9ce525ba886d0b116d573e44a9e8bf976015f13433052fee5bc5a27d"
+        },
+        {
+          "path": "spider2-dbt/examples/playbook001/models/cpa_and_roas.yml",
+          "git_blob": "af254e4741d40c6e4fa233cb89d975f17b5fe381",
+          "sha256": "4be394277f0a094a88788ca556a184020509ddd205de43f5eb17198d42c1a79e"
+        },
+        {
+          "path": "spider2-dbt/examples/playbook001/models/schema.yml",
+          "git_blob": "0f7d2aee5305bc94b575f0bb1bdfb6c72f5a734e",
+          "sha256": "0aa9e083d6d15c272fe2ab4d5e9594a11cb24c998132f1791d48e98567649948"
+        },
+        {
+          "path": "spider2-dbt/examples/playbook001/profiles.yml",
+          "git_blob": "e29226aa5b3cf070f0249aee5b4bcc200a941547",
+          "sha256": "02a304cf2149aa578caff92aea9b586acf8ccb23f967169bf2fcdb87fecb65fa"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/playbook001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/playbook001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/playbook001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/playbook001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/playbook001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/playbook001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "4a17af1dc9a6f440f4c05b2e38bb83053958d1cdb2abb4f2dfa928f912bd820d",
+      "catalog_sha256": "c6d3f5aaf73e84de5dcbb08f5221ce94e4e0cbbb178b6974756b3a0e08b3c19d",
+      "baseline_database_sha256": "2711ffa2785325469920adfca4060842ea7ccd1e63fae28a9df27db526df1b41"
+    },
+    {
+      "project_id": "biketheft001",
+      "family": "biketheft",
+      "split": "held_out_family",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "biketheft.duckdb",
+      "archive_member": "biketheft001/biketheft.duckdb",
+      "source_database_sha256": "54c7599f4bb8d238930d76320fd514770ae1211510c1ed0c30c960acbecd8ea9",
+      "source_row_counts": {
+        "mapping_berlin_lor": 542,
+        "berlin_bezirke": 12
+      },
+      "model_order": [
+        "stg_berlin_lor_geo"
+      ],
+      "excluded_models": [
+        {
+          "model": "stg_theft_reports_archived",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "stg_theft_reports_daily",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        }
+      ],
+      "prepared_files": [
+        {
+          "path": "models/staging/stg_berlin_lor_geo.sql",
+          "upstream_sha256": "3f3c93c1525d431e4a6143b2825c1367af44de992e7ee2bcacca9822b8fd1c8d",
+          "prepared_sha256": "8bb622ffd7b006900ace9e3dcb62c733a841b11d0a60a43472c9bf3f4b60e37d",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "5cbae9fb2798925b2201507388fcc46bc1548101be0e9ff601920ef29f901693",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/biketheft001/dbt_project.yml",
+          "git_blob": "367c916f3d9fe43e004d4d52ef78cc0e99e9da4f",
+          "sha256": "1c5864cb324dbf3596dc90bac27956c0feaa99dba48f8a1f1c3e54f62447dd21"
+        },
+        {
+          "path": "spider2-dbt/examples/biketheft001/models/core/schema.yml",
+          "git_blob": "132717b2645907ee8e49882deb06c5ed8b21e762",
+          "sha256": "002629f29de66784901ca6880051f8aaecad9cff123a1ae184afea3c2ce95de7"
+        },
+        {
+          "path": "spider2-dbt/examples/biketheft001/models/sources.yml",
+          "git_blob": "c61f989ae9ca6673194d65626645db8304e7b149",
+          "sha256": "a2d79f0e22cfa7f424348ea9f89a4193fb80050414cb6108ffd4f0a4eb50e9d5"
+        },
+        {
+          "path": "spider2-dbt/examples/biketheft001/models/staging/schema.yml",
+          "git_blob": "5835180e44c597ce3d2bee6a415f2bb14b168f43",
+          "sha256": "33508ef29d94c2af17defaedd3643ff32f69fcdee6e5c7055ce2173cf0609a6d"
+        },
+        {
+          "path": "spider2-dbt/examples/biketheft001/models/staging/stg_berlin_lor_geo.sql",
+          "git_blob": "52a87b6c4bcbb617da40ebb602c7d4b21d0d42cb",
+          "sha256": "3f3c93c1525d431e4a6143b2825c1367af44de992e7ee2bcacca9822b8fd1c8d"
+        },
+        {
+          "path": "spider2-dbt/examples/biketheft001/models/staging/stg_theft_reports_archived.sql",
+          "git_blob": "64b0b91f704c3a04b5a70e7f2577ddf5f4dd1ff1",
+          "sha256": "4bbb1122fa336405e2062f0c506884dea0dd28afd4a6f432a0ae18163dd481ec"
+        },
+        {
+          "path": "spider2-dbt/examples/biketheft001/models/staging/stg_theft_reports_daily.sql",
+          "git_blob": "ce45f08cc8396c816f230c30439ccbd29a7b12de",
+          "sha256": "86ffaafc4b2f46c602c988fac21befb43870d705e6a89d0e8466f90cbbe36762"
+        },
+        {
+          "path": "spider2-dbt/examples/biketheft001/packages.yml",
+          "git_blob": "d7c5292670ebc908e971a5fc6c73baa2bd4ac9ff",
+          "sha256": "3db71ba6c937d3932a6c2757036aca1bb231a5694103491ba2384ece4f63ef9f"
+        },
+        {
+          "path": "spider2-dbt/examples/biketheft001/profiles.yml",
+          "git_blob": "e75b780b8f956d5bf5ff77c6c7cc8928f6f28060",
+          "sha256": "5fb22655ee60d95b3605972dce1169a895026c8718fe75ef9792413557c3ff8f"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/biketheft001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/biketheft001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/biketheft001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/biketheft001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/biketheft001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/biketheft001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "4b03640d5b7e47308e9fc48ac1aa1bb4b0b496770ad5987c6de04d342c8f9a2d",
+      "catalog_sha256": "80fed5aeefbf92ba0f336950c4b62efbedd1608f33cbad325f9e3376a842647f",
+      "baseline_database_sha256": "813401531fa88daf1fc9d72c31aa64c18d134eca0f278c00ba56b862b2cb202f"
+    },
+    {
+      "project_id": "divvy001",
+      "family": "divvy",
+      "split": "development",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "divvy.duckdb",
+      "archive_member": "divvy001/divvy.duckdb",
+      "source_database_sha256": "863228c55cb8ff81f974fedcac696a0cff38e3ec95d7e096fffd09b2427538be",
+      "source_row_counts": {
+        "divvy_stations_lookup": 1669
+      },
+      "model_order": [
+        "dim_neighbourhoods"
+      ],
+      "excluded_models": [],
+      "prepared_files": [
+        {
+          "path": "models/core/dim_neighbourhoods.sql",
+          "upstream_sha256": "7517a75196ad24a5cfb8a1e7565c9f65313e3349cf02672606436568bd053190",
+          "prepared_sha256": "328190197c2072ef36736f6b90c009827af6d379322ccd1ce87df7deeef934c2",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "9b70a723703b186afee8d9995060aa9466fc097f8860e2ce055b919c421ac455",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/divvy001/dbt_project.yml",
+          "git_blob": "ae21c90930de68ac3e611a61bbec5ca0fecb8956",
+          "sha256": "8b87bed7e3d815415b32eb7f17f22282f4b446926f513651ea27dc4439927140"
+        },
+        {
+          "path": "spider2-dbt/examples/divvy001/models/core/dim_neighbourhoods.sql",
+          "git_blob": "a29cd49c0e8165b7167b79a47fb10a6b60780226",
+          "sha256": "7517a75196ad24a5cfb8a1e7565c9f65313e3349cf02672606436568bd053190"
+        },
+        {
+          "path": "spider2-dbt/examples/divvy001/models/core/schema.yml",
+          "git_blob": "be21b3c41d47f6d01abfdf87fc478e94b703a903",
+          "sha256": "9d87b479f23b285cc2d3ffe13f6101d846029a749e1ce8a5af8e5c5586e02622"
+        },
+        {
+          "path": "spider2-dbt/examples/divvy001/models/schema.yml",
+          "git_blob": "bfd08681b8047a247007775cd0437373839e99af",
+          "sha256": "33b0a31dce686f76f9fad7df52ef7716addb47d5219fb807eb921b797619c035"
+        },
+        {
+          "path": "spider2-dbt/examples/divvy001/models/staging/schema.yml",
+          "git_blob": "cf2f2391f92164ea5fccf9d34b6266fd4db9e1c3",
+          "sha256": "09cc21d7a7dfadc25679a253dedb33fabe68cc48d858556d6ee6de0139e05c1c"
+        },
+        {
+          "path": "spider2-dbt/examples/divvy001/profiles.yml",
+          "git_blob": "2cc8e3db32fc34753431ae8b5c59db44bc8776ad",
+          "sha256": "9c579fb1615579d696621348300af6e97ccd629e636c75a2db0b7d32f8622aa9"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/divvy001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/divvy001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/divvy001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/divvy001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/divvy001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/divvy001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "9607b8a0def56d4edb6bfafeaa6abbb64b6cf92f5be18914962d87215c1e84b1",
+      "catalog_sha256": "492f1facd9e65c709779429801a33ca28888b7cb9cefb7b94ac971db9b128de4",
+      "baseline_database_sha256": "4992fec84c56dbd46f3763104c8b28d4cd84d574c1cf2a3fe8757faecda4fa4a"
+    },
+    {
+      "project_id": "retail001",
+      "family": "retail",
+      "split": "held_out_family",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "retail.duckdb",
+      "archive_member": "retail001/retail.duckdb",
+      "source_database_sha256": "f0147fa70db16d813a4dc7d8318a29d9d068d7cf0cd7d82276301faf6c4f35a1",
+      "source_row_counts": {
+        "raw_invoices": 541909
+      },
+      "model_order": [
+        "dim_datetime"
+      ],
+      "excluded_models": [
+        {
+          "model": "dim_customer",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "dim_product",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "report_product_invoices",
+          "reason": "Missing, excluded or cyclic required model"
+        },
+        {
+          "model": "report_year_invoices",
+          "reason": "Missing, excluded or cyclic required model"
+        }
+      ],
+      "prepared_files": [
+        {
+          "path": "models/transform/dim_datetime.sql",
+          "upstream_sha256": "08567a366665928d75e8afd6e563aaf1ddabffbdcf381b30a3c4745e143d2080",
+          "prepared_sha256": "08567a366665928d75e8afd6e563aaf1ddabffbdcf381b30a3c4745e143d2080",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "c889bc3dd52696c3caa16383ce56739829e227425463516818d4809e7f5dfaba",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/retail001/dbt_project.yml",
+          "git_blob": "0ab2bff4844f15e104bc8314e91a4ccc1b28c047",
+          "sha256": "9992da08bb202fe12094f4ea89397a4d170f2aeae8574226f0e9393487bb54d6"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/models/report/report.yml",
+          "git_blob": "086dc2616087618fd479e947401b753ee8dfd4ae",
+          "sha256": "9e2af108c75ece89107fff6e3e849170362795412a32067b7a524bf4c11df0b8"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/models/report/report_product_invoices.sql",
+          "git_blob": "4667cbe3c0662e5a6ee83ad87c2f22e1c205d519",
+          "sha256": "1a4b814fc29aaba9e422dea30713d58631e97d8ced395210c51beb5b4c33f364"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/models/report/report_year_invoices.sql",
+          "git_blob": "92aced56edff22adda404fb8ad7df558353c65fb",
+          "sha256": "a5f6c2edeed097c4e1aa7cee6d99ef865e1939ff13f154edac4674fb1ce06973"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/models/sources.yml",
+          "git_blob": "8405da38b72f99256aa5606bf041d8449d8af766",
+          "sha256": "168fea6d4d572f2ebc39d37e243156d69cb9981a67ef61b6a44bb5eaf48a41aa"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/models/transform/dim_customer.sql",
+          "git_blob": "098b4085248d027448123c19ef8f9bf353f2f5ad",
+          "sha256": "e636119e8eca1d63b00ba38aeb9fe2638d90c27e5e76b74492806ddc8beee0dd"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/models/transform/dim_datetime.sql",
+          "git_blob": "d4a0bb932220e9ab855956ab31d00f59e0420eaa",
+          "sha256": "08567a366665928d75e8afd6e563aaf1ddabffbdcf381b30a3c4745e143d2080"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/models/transform/dim_product.sql",
+          "git_blob": "117533a6de2bf26e441100a4f5a40cdcba6d0560",
+          "sha256": "29bee9e2f2e27b09a9304202187528e4fd1f27e439b5f2c8936325add3d17e3b"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/models/transform/transform.yml",
+          "git_blob": "bf35daeb176910eb5e51599ba0a54381cabd1160",
+          "sha256": "7623f9ff264921a941722ca17a5993246c6d38d74f7bcc04743f3a0d435f5888"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/packages.yml",
+          "git_blob": "6152b33097466ef692cff99a02d7160236c21b28",
+          "sha256": "20b2809cf966ea8f9faa3091a13fd3b72be77994ea577c52074ae50ad05c531c"
+        },
+        {
+          "path": "spider2-dbt/examples/retail001/profiles.yml",
+          "git_blob": "4d704d650ab73593d32a308479b37b61cf2de603",
+          "sha256": "5f3f430ebd4ddcd4c5fcf919990bccd1859c90b6d39b35bbbeefe1658ad7ab08"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/retail001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/retail001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/retail001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/retail001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/retail001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/retail001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "2fabf5a4c3b7185e3919540eaeeda8ce4048d1cf7e67a77d71ab0874cf1a0aa7",
+      "catalog_sha256": "48bc89c0852ac3c39b8ffef7c34d628255d2c4691bf54d4706f8091f7ae320fe",
+      "baseline_database_sha256": "7bb465a833e7aa7e4c87de71eded58cefa0ad3ae9d84f9aecf90bed679118388"
+    },
+    {
+      "project_id": "airport001",
+      "family": "airport",
+      "split": "development",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "airport.duckdb",
+      "archive_member": "airport001/airport.duckdb",
+      "source_database_sha256": "2954b5c42be66641526f5d833a6e328a507ed654f6fae20429cd92b1f0979a5b",
+      "source_row_counts": {
+        "raw_arrivals": 202
+      },
+      "model_order": [
+        "base_arrivals__malaysia"
+      ],
+      "excluded_models": [
+        {
+          "model": "base_airports",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "stg_airports__malaysia_distances",
+          "reason": "Missing, excluded or cyclic required model"
+        }
+      ],
+      "prepared_files": [
+        {
+          "path": "models/base/base_arrivals__malaysia.sql",
+          "upstream_sha256": "5c81b604490a1d26f7a522dddcc52b36dcdbcbc1e7010e17a03cc6f77f8486bf",
+          "prepared_sha256": "5c81b604490a1d26f7a522dddcc52b36dcdbcbc1e7010e17a03cc6f77f8486bf",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "817e738fbbc42a459f23f1853e3af7ffb8524e27adf56270f0786c500a9f65bd",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/airport001/dbt_project.yml",
+          "git_blob": "c4bdf49abc9b6ee97543fd95101ac012ed410114",
+          "sha256": "3e0270d3f6f6d015590304e1d3863ee125004037c56304901b64729d9056728d"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/macros/base/cleaning_logic.sql",
+          "git_blob": "8ee1cfd9e277c737f8991db64e6c5c1533588db5",
+          "sha256": "cc929ad23363f6521ccd1b979807075d83a53b022c65613dedc1b8518ac3ba9e"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/macros/core/distance.sql",
+          "git_blob": "aa157aee951cbb7e3dd64a637854f062bcdc4e25",
+          "sha256": "3863d900a8e7cb117df11045925ed802ae13852e3b1dc5cc950f10dd2368f353"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/macros/staging/postgres.sql",
+          "git_blob": "3a7d2ea0f12c5b91c7ebd6e313809f305b5290c1",
+          "sha256": "401a7a893de56b9da9b0e3c03b4b0a22e87669c2e6d421925dbb6d794a16d395"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/models/base/base.yml",
+          "git_blob": "0a58011288be675e471407a3f976a5b027fb8102",
+          "sha256": "b9d06c74daddcc5b5f5a4472d1f68dd35b9f0aec3428281bf8ee34587e5d2dde"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/models/base/base_airports.sql",
+          "git_blob": "79b2aa69befc29d5e23bebe2168812a3b0f65c0e",
+          "sha256": "2e35e0fdee7fc7f7f8d0111297a86f4ef3b9f088bc1cd6d5ce2c6f91d1d4d3c7"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/models/base/base_arrivals__malaysia.sql",
+          "git_blob": "b625730021cca75069ca9ef55df481506f6f412f",
+          "sha256": "5c81b604490a1d26f7a522dddcc52b36dcdbcbc1e7010e17a03cc6f77f8486bf"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/models/core/core.yml",
+          "git_blob": "989e21b4d5d7c9e44057f2428ef8037bf595048b",
+          "sha256": "5316e82b46684819794f7ea702212f77745d59a308cff90b926c59bc19ee86e0"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/models/sources.yml",
+          "git_blob": "04c85dddaa0362a3ba6ebd1fe72645b5645e35b7",
+          "sha256": "41b9a0384ee95ec68562bb6628775287d609f8dc126f732d5917246a1054baad"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/models/staging/stg_airports__malaysia_distances.sql",
+          "git_blob": "3a882f342a7f0ee286f1d8b7f3cc4496af40577c",
+          "sha256": "2d5a8dfc7f94aa9706e11b34c6f0d9a9b1e722b80d51fb1fedbdd4285e008274"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/packages.yml",
+          "git_blob": "284e78c41c2f768d9947de0c62fe530f8c39f990",
+          "sha256": "04d909def6fdaaaa05b6dde1d20e3b2c1e6ebda2de3a6722fa8b7e4deee2e3fe"
+        },
+        {
+          "path": "spider2-dbt/examples/airport001/profiles.yml",
+          "git_blob": "e8aecfcc88407c07ceab51ca9b62a40dfb1b8e06",
+          "sha256": "ab90e302eeb4340b4c958478ed6b887b0d5b6d6ab4caa9c464c0d57b880406ef"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/airport001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/airport001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/airport001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/airport001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/airport001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/airport001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "2fd9a738c2e77568c5cf1f9bcea17985b7a3ada13338babc67e43dbb9833d2c4",
+      "catalog_sha256": "fab477ffc472a8cdd14130cba63017878b8e8cd19627d3e3686f3e2a85b4db71",
+      "baseline_database_sha256": "acc9cd44094d99077d39c667d07d15486c9206910c84a8d45455956eb67c1069"
+    },
+    {
+      "project_id": "flicks001",
+      "family": "flicks",
+      "split": "development",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "flicks.duckdb",
+      "archive_member": "flicks001/flicks.duckdb",
+      "source_database_sha256": "7f867c7d8f5dea9bb4045b9bca91a4377532a05ee0d698fe028e92975f83fd05",
+      "source_row_counts": {
+        "company_user": 4,
+        "credits": 81355,
+        "titles": 6137,
+        "sales": 23
+      },
+      "model_order": [
+        "company_users",
+        "stg_netflix__credits",
+        "stg_netflix__movies",
+        "stg_netflix__sale",
+        "stg_netflix__shows"
+      ],
+      "excluded_models": [
+        {
+          "model": "metricflow_time_spine",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "all_dates",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        }
+      ],
+      "prepared_files": [
+        {
+          "path": "models/staging/company_user/company_users.sql",
+          "upstream_sha256": "266aed8d56a3cb3d3f23e552665122bced5a79d0c9c76399574f83f0e7971138",
+          "prepared_sha256": "8e4365741595ffc7d7f08f0b03a2b1f5a07907df4dba5ee50bf74be26c304be9",
+          "changes": []
+        },
+        {
+          "path": "models/staging/credits/stg_netflix__credits.sql",
+          "upstream_sha256": "fc2374db1928cc9b556005802da32bf78872a11104e8ea1a1739e47f632cd911",
+          "prepared_sha256": "fc2374db1928cc9b556005802da32bf78872a11104e8ea1a1739e47f632cd911",
+          "changes": []
+        },
+        {
+          "path": "models/staging/movies/stg_netflix__movies.sql",
+          "upstream_sha256": "0e5eec9c8cde3d46306e270e161fdd91bba3c22a21889903b3c44ff85bcdd308",
+          "prepared_sha256": "b92f0e8218294c310656dbcbb2395a24284983f67048a96f70f11d827f5c2222",
+          "changes": []
+        },
+        {
+          "path": "models/staging/sales/stg_netflix__sale.sql",
+          "upstream_sha256": "ac3282b7d433dfa6283159b17b1c707ef6b50e5af6f57951b63a828be11d4e9c",
+          "prepared_sha256": "1e93a337ce88b21f876c34e42db49ad3c12c603550fc645f975fa389440675d1",
+          "changes": []
+        },
+        {
+          "path": "models/staging/shows/stg_netflix__shows.sql",
+          "upstream_sha256": "7d12f0d1e8b09239675238792ac4f614fd39eabb66cf2b6cb5f1e6e6989d7d80",
+          "prepared_sha256": "0f4e109e539624bf055b821e65e9550f7a57298fb00d0d4dcca8f74408afa385",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "10ac6830cdfad575f3bce1f5ac57e3b59458c1d1c3ff1cbe9fa9240c3aeeb049",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/flicks001/dbt_project.yml",
+          "git_blob": "4193673264ff833780b722f25b91a040df50cfa8",
+          "sha256": "102ae658bb26c1aede39560b71635c7bad7329cfc89109d7e280d9e67d5201a9"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/macros/generate_md5.sql",
+          "git_blob": "40ef474acc463890356065b1b9524a2446927951",
+          "sha256": "71bcea3a3ace627c507310f9d59c89fcf78697d048a6709c401cfe73995dc30e"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/macros/group_by_column.sql",
+          "git_blob": "658726fa9aea4da8a053138876074bfdeed833e3",
+          "sha256": "bc05e59c4386645791df5c80ce8b1b39cbf3196342d3d3e77c8585d29ea7dca0"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/metricflow_time_spine.sql",
+          "git_blob": "6fd6037755ed5c618e54a0e1c1820bf1c07786cb",
+          "sha256": "99df37a13e8dcdb9749fc81143d10e978bf4ffda7a308e6bb30ffbd0b25e6539"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/report/report.yml",
+          "git_blob": "5f2016f8abbfd55324419542ae7b8c7b360fe83d",
+          "sha256": "5dc5ea99f3952d60734112415ca697e4f10b4d3e1f145471c2e9f62c2215449c"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/sources.yml",
+          "git_blob": "29f23b93fec0f902cef623d2cae3062b6739f3c9",
+          "sha256": "f53df7400c1222f83a513c7e0b79d1732047c4e6c7a6f6629e38e31e8285e61b"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/staging/all_dates.sql",
+          "git_blob": "27716ef6ed62a9cecbc44db86fee0f9a83853cad",
+          "sha256": "d85e324a1ed45e4a258062aaca5937ea0aa05efd2c7d2d8fc767638483fb55e4"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/staging/company_user/company_users.sql",
+          "git_blob": "68e12ac988f57ec2942e6769af8fbe06169ac06b",
+          "sha256": "266aed8d56a3cb3d3f23e552665122bced5a79d0c9c76399574f83f0e7971138"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/staging/credits/stg_netflix__credits.sql",
+          "git_blob": "31f9f4d381838b9c08dd8e590c8ec5c9c8e76efa",
+          "sha256": "fc2374db1928cc9b556005802da32bf78872a11104e8ea1a1739e47f632cd911"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/staging/data_test_stg_netflix.yml",
+          "git_blob": "1c7847c2f4c3395a0fa2b335cda953d1c3753b4a",
+          "sha256": "5c9e0d79f6882f7ce426eb48a2d0a84195ee89036f3320ad220acb2a34ef915a"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/staging/movies/stg_netflix__movies.sql",
+          "git_blob": "5941839a9f78c77bbf37416c8d8bbbe39a676834",
+          "sha256": "0e5eec9c8cde3d46306e270e161fdd91bba3c22a21889903b3c44ff85bcdd308"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/staging/sales/stg_netflix__sale.sql",
+          "git_blob": "78e716264b873cd7daf4dd4b4db192389c55c48a",
+          "sha256": "ac3282b7d433dfa6283159b17b1c707ef6b50e5af6f57951b63a828be11d4e9c"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/models/staging/shows/stg_netflix__shows.sql",
+          "git_blob": "6d53a2a4463bfedeeffae570298f7955422a32ab",
+          "sha256": "7d12f0d1e8b09239675238792ac4f614fd39eabb66cf2b6cb5f1e6e6989d7d80"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/packages.yml",
+          "git_blob": "2f2323cd8788f0ca39bea559a28d7fef99f1f90d",
+          "sha256": "2d7b6759410ce21692f71979f9235da50f2aa5c2d3db90d9c533ccb0323007dc"
+        },
+        {
+          "path": "spider2-dbt/examples/flicks001/profiles.yml",
+          "git_blob": "64d18de564d2eb6c31f71259688c71457c92388f",
+          "sha256": "2cfe0ca2f9e1fbf0b338a055d7618bfb7912c2ccd1bc2b2f7d9eef330fbf9a49"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/flicks001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/flicks001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/flicks001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/flicks001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/flicks001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/flicks001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "b34a2034b57129bc587292e2082965ab6c5da6e68ccf207d93be8283b7ac2287",
+      "catalog_sha256": "535cfe84938f870b4d2d0f2ceabc15d7757b06f85f6acb83ba2ff86b10c6a51b",
+      "baseline_database_sha256": "dc68320299770deb478b4a7b7cec24de264d1c2de6a69863e90056dd7ebb5bb2"
+    },
+    {
+      "project_id": "tickit001",
+      "family": "tickit",
+      "split": "held_out_family",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "tickit.duckdb",
+      "archive_member": "tickit001/tickit.duckdb",
+      "source_database_sha256": "239b92d285716410651aee88ffbd9e2efa3c7da39c7d349b66fbd6653da9dc97",
+      "source_row_counts": {
+        "listing": 192497,
+        "sale": 172456,
+        "date": 365,
+        "venue": 202,
+        "event": 8798,
+        "user": 49990,
+        "category": 11
+      },
+      "model_order": [
+        "stg_tickit__categories",
+        "stg_tickit__dates",
+        "stg_tickit__events",
+        "stg_tickit__listings",
+        "stg_tickit__sales",
+        "stg_tickit__users",
+        "stg_tickit__venues",
+        "dim_events",
+        "dim_non_buyers",
+        "int_buyers_extracted_from_users",
+        "monthly_sales",
+        "sales_by_category",
+        "top_grossing_events"
+      ],
+      "excluded_models": [
+        {
+          "model": "buyer_likes",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "non_buyer_likes",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "top_sellers",
+          "reason": "Missing, excluded or cyclic required model"
+        },
+        {
+          "model": "fct_listings",
+          "reason": "Missing, excluded or cyclic required model"
+        }
+      ],
+      "prepared_files": [
+        {
+          "path": "models/staging/tickit/stg_tickit__categories.sql",
+          "upstream_sha256": "743114b7a82f57c8832bd0ecbdb808f985567f6bc81ac4bfe386c1448f06f59d",
+          "prepared_sha256": "743114b7a82f57c8832bd0ecbdb808f985567f6bc81ac4bfe386c1448f06f59d",
+          "changes": []
+        },
+        {
+          "path": "models/staging/tickit/stg_tickit__dates.sql",
+          "upstream_sha256": "951695971fc873835dc4eb6cae5976235b39f028535e33ee4e6d0a80baafcbca",
+          "prepared_sha256": "951695971fc873835dc4eb6cae5976235b39f028535e33ee4e6d0a80baafcbca",
+          "changes": []
+        },
+        {
+          "path": "models/staging/tickit/stg_tickit__events.sql",
+          "upstream_sha256": "0db29813eee0168ec8f8bfebd07158a93601534cfe8309683aec4ecfa5e373bb",
+          "prepared_sha256": "0db29813eee0168ec8f8bfebd07158a93601534cfe8309683aec4ecfa5e373bb",
+          "changes": []
+        },
+        {
+          "path": "models/staging/tickit/stg_tickit__listings.sql",
+          "upstream_sha256": "f8f10a4ddfa68770bf9b178d6bfa0a36632e6b0b9045185fb63fc5ea674041c5",
+          "prepared_sha256": "f8f10a4ddfa68770bf9b178d6bfa0a36632e6b0b9045185fb63fc5ea674041c5",
+          "changes": []
+        },
+        {
+          "path": "models/staging/tickit/stg_tickit__sales.sql",
+          "upstream_sha256": "2d0f40c39765e164a94a0f9be2e35e8706adf5a44b7249cb6944d2e36f76ef9b",
+          "prepared_sha256": "2d0f40c39765e164a94a0f9be2e35e8706adf5a44b7249cb6944d2e36f76ef9b",
+          "changes": []
+        },
+        {
+          "path": "models/staging/tickit/stg_tickit__users.sql",
+          "upstream_sha256": "21e3d9cbe4ca9e607e0914d617f756a8bc9bfc5121b0f1df1ee22234637e0d3a",
+          "prepared_sha256": "21e3d9cbe4ca9e607e0914d617f756a8bc9bfc5121b0f1df1ee22234637e0d3a",
+          "changes": []
+        },
+        {
+          "path": "models/staging/tickit/stg_tickit__venues.sql",
+          "upstream_sha256": "23c508362913a7b35722027d67395668eed57e09d303a8fa1e42eca0cd06135d",
+          "prepared_sha256": "23c508362913a7b35722027d67395668eed57e09d303a8fa1e42eca0cd06135d",
+          "changes": []
+        },
+        {
+          "path": "models/marts/marketing/dim_events.sql",
+          "upstream_sha256": "930a001596b1355bfccb6a68702fe360ea6f831b0fce7696c03925c27fb6548d",
+          "prepared_sha256": "a169babc662489480d5b6b9387e35016572e093a696636f74d39c097431616a7",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/marts/marketing/dim_non_buyers.sql",
+          "upstream_sha256": "5c961b2c83f2866469d82c8e1a39d2349dece33097612d095b46cdab311f749d",
+          "prepared_sha256": "d09e3d124f602d8aab052a8f507ba625b8ce3009324189b6643c3c2379694e4d",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/intermediate/users/int_buyers_extracted_from_users.sql",
+          "upstream_sha256": "1a2d1594869f2e6cba75762e886b3e1219dad41457425401926e8ef65f73ab7b",
+          "prepared_sha256": "1a2d1594869f2e6cba75762e886b3e1219dad41457425401926e8ef65f73ab7b",
+          "changes": []
+        },
+        {
+          "path": "models/analyses/monthly_sales.sql",
+          "upstream_sha256": "dca8b1d591328c80287e37275ee13223b6cedab606ed5854395637a8fd217113",
+          "prepared_sha256": "5f1a212b876c195335cfd1400cd45841b713c81ce27ef616a1041a707f2c45a4",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/analyses/sales_by_category.sql",
+          "upstream_sha256": "e4843c4d12593f553d13bfa7a5d2a9d9080a681ffbb3aa82588bc3bb9dcec729",
+          "prepared_sha256": "e4843c4d12593f553d13bfa7a5d2a9d9080a681ffbb3aa82588bc3bb9dcec729",
+          "changes": []
+        },
+        {
+          "path": "models/analyses/top_grossing_events.sql",
+          "upstream_sha256": "50b25e00aa41fad675317df3029cefa476a0c805cc6ffe7c5bc3bf9708f9401d",
+          "prepared_sha256": "50b25e00aa41fad675317df3029cefa476a0c805cc6ffe7c5bc3bf9708f9401d",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "d4aaf130a6a810bdb3052d29031daa02ed5ea118c1f1c64787cb6e5926a1a7b4",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/tickit001/dbt_project.yml",
+          "git_blob": "70dd3018ea59c3f4ab16deab6c7e62a9554325b2",
+          "sha256": "1a207f3b2f37974cabed85d17dc7ae1ae9cf1025d413518c5b19cdb9e4e1e94d"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/analyses/buyer_likes.sql",
+          "git_blob": "298885fc48fed6469fddf754ff1405b299ad5ee4",
+          "sha256": "ed6ccaed75c33139b12e10fe128eb3cce3a1cfacc1450f3e1ab069bb91c4b6fa"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/analyses/monthly_sales.sql",
+          "git_blob": "60c22166c7eaf8f254d2c195a708e5c30a08279b",
+          "sha256": "dca8b1d591328c80287e37275ee13223b6cedab606ed5854395637a8fd217113"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/analyses/non_buyer_likes.sql",
+          "git_blob": "7948ed5853ed833b4b1085c78640f0c189d6ba30",
+          "sha256": "f005091ebb16704a09666ad30aaa903c451161ce363a177363b6fc105a6ba33c"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/analyses/sales_by_category.sql",
+          "git_blob": "483a2d7bf698d0049b8439ec7d8cf28581996b06",
+          "sha256": "e4843c4d12593f553d13bfa7a5d2a9d9080a681ffbb3aa82588bc3bb9dcec729"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/analyses/top_grossing_events.sql",
+          "git_blob": "2c235f6e71f6b9fdad1470ef38e272825513ea57",
+          "sha256": "50b25e00aa41fad675317df3029cefa476a0c805cc6ffe7c5bc3bf9708f9401d"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/analyses/top_sellers.sql",
+          "git_blob": "c9f4d3fb7e32bbc58e57bde2cb5ba1c17487e4f3",
+          "sha256": "cdd15570fcf8dcb8d485cfb564ab65358e3dd82456aeab2776fc91a54544fefc"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/intermediate/users/_int_users__models.yml",
+          "git_blob": "7e0490dba9efb37f4ec32c5251e25b863a811dfb",
+          "sha256": "3280b4c6eee17ea881530da886175eb198ce2184e02e8f3ddaa43bd178f32c4c"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/intermediate/users/int_buyers_extracted_from_users.sql",
+          "git_blob": "e812865a2f47e24eb55a52d8dc4c39a9e1b1667c",
+          "sha256": "1a2d1594869f2e6cba75762e886b3e1219dad41457425401926e8ef65f73ab7b"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/marts/marketing/_marketing__models.yml",
+          "git_blob": "8d823f3ace4076f19eec9d9240c2a54a809330b8",
+          "sha256": "abf551e48834aa9e190167113c7e77dde1ad6f5a3c5ce2865f45379b7f348d7d"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/marts/marketing/dim_events.sql",
+          "git_blob": "fa6387fe3e0c6b9b605f256e94a3ee17babeef00",
+          "sha256": "930a001596b1355bfccb6a68702fe360ea6f831b0fce7696c03925c27fb6548d"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/marts/marketing/dim_non_buyers.sql",
+          "git_blob": "13e043cb9c983c5ee25cfa457bf1afc4cc2d948b",
+          "sha256": "5c961b2c83f2866469d82c8e1a39d2349dece33097612d095b46cdab311f749d"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/marts/sales/_sales__models.yml",
+          "git_blob": "b3c8cf40bde1ce76d0669b70c23f0a15dfdc8e7a",
+          "sha256": "929fd5637a4016365a1c4f98bc7abedb911c91126deb6d57ea1aa17fb0a35d61"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/marts/sales/fct_listings.sql",
+          "git_blob": "43a1cc2048f98cfd2c4c9f0b9c56795837402719",
+          "sha256": "d76d04bcac72a9dca9aedf6525fb1ffa3d30dca3a6ec0862712e7a8cbcef1605"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/_tickit__models.yml",
+          "git_blob": "fdddd35b5a2167cc0c6d8a77f1e9be4720a65355",
+          "sha256": "625816ae1e9e89245d142d3c210f8d59b755964e3d5f423fa25c8bf5c084103d"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/_tickit__sources.yml",
+          "git_blob": "d63aae537e4608cfc827e34c42abcb1b5de9d1db",
+          "sha256": "9910831ce011dc4b831a780b031c1a09d034036a49eefdc5cfeb769ad819a9b0"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/stg_tickit__categories.sql",
+          "git_blob": "842e6f42c5fa5abb43f4429c7378ce7aef9d12e4",
+          "sha256": "743114b7a82f57c8832bd0ecbdb808f985567f6bc81ac4bfe386c1448f06f59d"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/stg_tickit__dates.sql",
+          "git_blob": "f87dccdc18a3029901ecb13bef8d4eae9c46dc26",
+          "sha256": "951695971fc873835dc4eb6cae5976235b39f028535e33ee4e6d0a80baafcbca"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/stg_tickit__events.sql",
+          "git_blob": "c8e2afff1d2b1570759ac7c5047a814826aa0bd0",
+          "sha256": "0db29813eee0168ec8f8bfebd07158a93601534cfe8309683aec4ecfa5e373bb"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/stg_tickit__listings.sql",
+          "git_blob": "e0d65d524d6f091864d3d13cfbe1684dfbb47d59",
+          "sha256": "f8f10a4ddfa68770bf9b178d6bfa0a36632e6b0b9045185fb63fc5ea674041c5"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/stg_tickit__sales.sql",
+          "git_blob": "cd77d0873805c5c3b5d323fad6e86d43d37600e3",
+          "sha256": "2d0f40c39765e164a94a0f9be2e35e8706adf5a44b7249cb6944d2e36f76ef9b"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/stg_tickit__users.sql",
+          "git_blob": "492ead18d660fdf04c65f03facb1ccb99ec20ba6",
+          "sha256": "21e3d9cbe4ca9e607e0914d617f756a8bc9bfc5121b0f1df1ee22234637e0d3a"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/models/staging/tickit/stg_tickit__venues.sql",
+          "git_blob": "1c46908339a4a6b81429c721b2d7ec6aaf473452",
+          "sha256": "23c508362913a7b35722027d67395668eed57e09d303a8fa1e42eca0cd06135d"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/packages.yml",
+          "git_blob": "86cfeae0eb2fa6a830a777b72e7ab823c7d5e662",
+          "sha256": "4a65c78ab2c0d7fd8bdeab8aaa8ac0326c1839d63003b5c98234eb8bef4945f9"
+        },
+        {
+          "path": "spider2-dbt/examples/tickit001/profiles.yml",
+          "git_blob": "d70dd65443d09a887a65024bc62a9274fb029bf4",
+          "sha256": "56f04474a9b254a65395e41fca53c57c3b71beac7d27b32cc034b191518d1108"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/tickit001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/tickit001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/tickit001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/tickit001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/tickit001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/tickit001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "c25213b4f678edc532a995fde8fd68ae9a4265087e0201c5bea9fea1a81a0fe4",
+      "catalog_sha256": "0058077a36508c0ab7caa6d978445b097b1d074ee46135d26192e551eaeea6bb",
+      "baseline_database_sha256": "faf9f19e2c40dd3f207d06a9f66d1f781087bcf3372b9c7ba835fdfa782e13a0"
+    },
+    {
+      "project_id": "asset001",
+      "family": "asset",
+      "split": "development",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "asset.duckdb",
+      "archive_member": "asset001/asset.duckdb",
+      "source_database_sha256": "f728a00b03236dd21863d5845edcd397666600cc8da086edd19f8bf44b239687",
+      "source_row_counts": {
+        "trades": 3271354,
+        "market_trades": 1320083,
+        "quotes": 8953,
+        "sentiment": 23632
+      },
+      "model_order": [
+        "stg_executions",
+        "stg_market_trades",
+        "stg_quotes",
+        "stg_sentiment",
+        "bar_executions",
+        "benchmarks",
+        "explore",
+        "positions_shares"
+      ],
+      "excluded_models": [],
+      "prepared_files": [
+        {
+          "path": "models/stg_executions.sql",
+          "upstream_sha256": "eddadc78ea55be3a345e9a924862dea1a263af51a58d9df0c3c206d0930bb054",
+          "prepared_sha256": "eddadc78ea55be3a345e9a924862dea1a263af51a58d9df0c3c206d0930bb054",
+          "changes": []
+        },
+        {
+          "path": "models/stg_market_trades.sql",
+          "upstream_sha256": "ba1ed808b6b869c7526f3461f12ef6673854d69b77b24ff2b1fe2685aadf8ec5",
+          "prepared_sha256": "ba1ed808b6b869c7526f3461f12ef6673854d69b77b24ff2b1fe2685aadf8ec5",
+          "changes": []
+        },
+        {
+          "path": "models/stg_quotes.sql",
+          "upstream_sha256": "84ea90bdda25d473516612b44b8ce65747e4fea6ec2fd71f48d91901120be5b3",
+          "prepared_sha256": "84ea90bdda25d473516612b44b8ce65747e4fea6ec2fd71f48d91901120be5b3",
+          "changes": []
+        },
+        {
+          "path": "models/stg_sentiment.sql",
+          "upstream_sha256": "45503fc2988266a444e0bed0dca4d619c77f093da43bddfb76f0fe8d8a2999cd",
+          "prepared_sha256": "45503fc2988266a444e0bed0dca4d619c77f093da43bddfb76f0fe8d8a2999cd",
+          "changes": []
+        },
+        {
+          "path": "models/bar_executions.sql",
+          "upstream_sha256": "feda4cce7647ce7e52932bdc7dc9eb79fb806e81f662e7467808acf05a78edfd",
+          "prepared_sha256": "feda4cce7647ce7e52932bdc7dc9eb79fb806e81f662e7467808acf05a78edfd",
+          "changes": []
+        },
+        {
+          "path": "models/benchmarks.sql",
+          "upstream_sha256": "68321e2f32df2723511a77d496b846b04abd072887e4b68a9428c2479a95c25b",
+          "prepared_sha256": "68321e2f32df2723511a77d496b846b04abd072887e4b68a9428c2479a95c25b",
+          "changes": []
+        },
+        {
+          "path": "models/explore.sql",
+          "upstream_sha256": "e2ad209df50262178788ab66d68ffdcb46f083cc67b143dc199354a41ee73c3b",
+          "prepared_sha256": "e2ad209df50262178788ab66d68ffdcb46f083cc67b143dc199354a41ee73c3b",
+          "changes": []
+        },
+        {
+          "path": "models/positions_shares.sql",
+          "upstream_sha256": "ab8d54151a8102fc8baef112d119fe65ab6f267ad59b964dfdef93ccc0f4779f",
+          "prepared_sha256": "ab8d54151a8102fc8baef112d119fe65ab6f267ad59b964dfdef93ccc0f4779f",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "52d76493c99b7e0aa703836c1686c7b5d001f0635140baec5ca34e2e97e9335e",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/asset001/dbt_project.yml",
+          "git_blob": "f8acc19d0bf0ad44dbd6faab07774e2e34d4b5f7",
+          "sha256": "ab5170460d1da5662c49f2dfc73ee51a5bbc0421fed9b69bec0f791aed7e16d3"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/bar_executions.sql",
+          "git_blob": "b69870732f176f7260385ab73e902a95abb16348",
+          "sha256": "feda4cce7647ce7e52932bdc7dc9eb79fb806e81f662e7467808acf05a78edfd"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/benchmarks.sql",
+          "git_blob": "cf4aa92c30aa7a773649f3df75b403441effa8cd",
+          "sha256": "68321e2f32df2723511a77d496b846b04abd072887e4b68a9428c2479a95c25b"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/explore.sql",
+          "git_blob": "700cdb43146033824b5594022cf834237dce9c7e",
+          "sha256": "e2ad209df50262178788ab66d68ffdcb46f083cc67b143dc199354a41ee73c3b"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/positions_shares.sql",
+          "git_blob": "d1b70198b89d09502ff66de0ea5d37ca1c488236",
+          "sha256": "ab8d54151a8102fc8baef112d119fe65ab6f267ad59b964dfdef93ccc0f4779f"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/schema.yml",
+          "git_blob": "f7e7764f410f66971538ea48d732bc8eed6442d7",
+          "sha256": "f329892734d8e4fd06fc63084188e9cfbf547af0dcc79cdf3b92bf0f8c20c9f2"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/stg_executions.sql",
+          "git_blob": "cb18a20a671a978ad5d4585b22dbdc96d71eea00",
+          "sha256": "eddadc78ea55be3a345e9a924862dea1a263af51a58d9df0c3c206d0930bb054"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/stg_market_trades.sql",
+          "git_blob": "0dec7e8ae763dc1f7d302e401eafa4fad714b784",
+          "sha256": "ba1ed808b6b869c7526f3461f12ef6673854d69b77b24ff2b1fe2685aadf8ec5"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/stg_quotes.sql",
+          "git_blob": "47818c5586557aeac384e4fd02bd7eab2e3687f9",
+          "sha256": "84ea90bdda25d473516612b44b8ce65747e4fea6ec2fd71f48d91901120be5b3"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/models/stg_sentiment.sql",
+          "git_blob": "22b0aff5b8564a422407f0aad430b70ae29018f9",
+          "sha256": "45503fc2988266a444e0bed0dca4d619c77f093da43bddfb76f0fe8d8a2999cd"
+        },
+        {
+          "path": "spider2-dbt/examples/asset001/profiles.yml",
+          "git_blob": "b0f336b4e7c5a67eef2e42f9c0ad817b903f3ecc",
+          "sha256": "2f26305752c103b9d9169009237cfe0964bba398f201d80e98bee7647d65d470"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/asset001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/asset001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/asset001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/asset001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/asset001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/asset001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "385921162c17288ea624247dabf55005a9e13097da24a587bafb742d07963f7e",
+      "catalog_sha256": "4365bfc4bddb7e0e20779c7945112df850950aecf51d23d3aceb6d499b7251b1",
+      "baseline_database_sha256": "923b0ad16aaeac5356138cd324d992ddd6e4c4f1e03705f5f266a1c4b9e6cfa7"
+    },
+    {
+      "project_id": "analytics_engineering001",
+      "family": "analytics_engineering",
+      "split": "held_out_family",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "analytics_engineering.duckdb",
+      "archive_member": "analytics_engineering001/analytics_engineering.duckdb",
+      "source_database_sha256": "2d14bd7097fab0ac3f0ca8ff8d4d4e1ec869f9eda65b77b72cb60ccfdfcc32f9",
+      "source_row_counts": {
+        "invoices": 35,
+        "purchase_order_status": 4,
+        "purchase_order_details": 55,
+        "employee_privileges": 1,
+        "strings": 62,
+        "products": 45,
+        "shippers": 3,
+        "orders_status": 4,
+        "suppliers": 10,
+        "orders_tax_status": 2,
+        "order_details_status": 6,
+        "customer": 30,
+        "order_details": 58,
+        "employees": 9,
+        "inventory_transaction_types": 4,
+        "purchase_orders": 28,
+        "privileges": 1,
+        "orders": 48,
+        "inventory_transactions": 102
+      },
+      "model_order": [
+        "dim_date",
+        "stg_customer",
+        "stg_employee_privileges",
+        "stg_employees",
+        "stg_inventory_transaction_types",
+        "stg_inventory_transactions",
+        "stg_invoices",
+        "stg_order_details",
+        "stg_order_details_status",
+        "stg_orders",
+        "stg_orders_status",
+        "stg_orders_tax_status",
+        "stg_privileges",
+        "stg_products",
+        "stg_purchase_order_details",
+        "stg_purchase_order_status",
+        "stg_purchase_orders",
+        "stg_shippers",
+        "stg_strings",
+        "stg_suppliers",
+        "dim_customer",
+        "dim_employees",
+        "dim_products",
+        "fact_inventory",
+        "fact_sales",
+        "obt_product_inventory",
+        "obt_sales_overview"
+      ],
+      "excluded_models": [],
+      "prepared_files": [
+        {
+          "path": "models/warehouse/dim_date.sql",
+          "upstream_sha256": "1baa2e17457863eed4a855235029be2294ea26d80bd606d3f411d4aed74601d9",
+          "prepared_sha256": "1baa2e17457863eed4a855235029be2294ea26d80bd606d3f411d4aed74601d9",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_customer.sql",
+          "upstream_sha256": "5cbd21bf7f3867ba27d577c86c29462a747486e02fd7027a6c5d70627828bde2",
+          "prepared_sha256": "5cbd21bf7f3867ba27d577c86c29462a747486e02fd7027a6c5d70627828bde2",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_employee_privileges.sql",
+          "upstream_sha256": "d070cc527b4e3895335ed9c4b5a02cf53083a41ba5e0271a42a228de434ce5a6",
+          "prepared_sha256": "d070cc527b4e3895335ed9c4b5a02cf53083a41ba5e0271a42a228de434ce5a6",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_employees.sql",
+          "upstream_sha256": "64be59d1d72c5500e939f14d084a1f316f5da052dff0ee5c8afbe7ba543d4e51",
+          "prepared_sha256": "64be59d1d72c5500e939f14d084a1f316f5da052dff0ee5c8afbe7ba543d4e51",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_inventory_transaction_types.sql",
+          "upstream_sha256": "dce6ee8e9145d2a6ab3a4e2e431dc263387655682fa8b6ca3ba40621c1c480c9",
+          "prepared_sha256": "dce6ee8e9145d2a6ab3a4e2e431dc263387655682fa8b6ca3ba40621c1c480c9",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_inventory_transactions.sql",
+          "upstream_sha256": "2bbcf9530889703dc036238663603d236b4f8c996651c58041b641c64ebccbb5",
+          "prepared_sha256": "2bbcf9530889703dc036238663603d236b4f8c996651c58041b641c64ebccbb5",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_invoices.sql",
+          "upstream_sha256": "d3c8ab226efbd1074c85210fecc2a184e3a2068a89823e63f65fe7c5d109b272",
+          "prepared_sha256": "d3c8ab226efbd1074c85210fecc2a184e3a2068a89823e63f65fe7c5d109b272",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_order_details.sql",
+          "upstream_sha256": "eb8af6c377ccca172d3258a3a899c7928c377b8ba3ef0155b85b06653047084a",
+          "prepared_sha256": "eb8af6c377ccca172d3258a3a899c7928c377b8ba3ef0155b85b06653047084a",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_order_details_status.sql",
+          "upstream_sha256": "6dd29b2225d871836d19fde54dfe1e673cc8d67b59254a2ee001ace30b484b09",
+          "prepared_sha256": "6dd29b2225d871836d19fde54dfe1e673cc8d67b59254a2ee001ace30b484b09",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_orders.sql",
+          "upstream_sha256": "2ba32fe63a852bd25723b8f16a766be41f17bcd7940962bafeba47e0db97450b",
+          "prepared_sha256": "2ba32fe63a852bd25723b8f16a766be41f17bcd7940962bafeba47e0db97450b",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_orders_status.sql",
+          "upstream_sha256": "a692d2ed6f9568bda988135fe994aaf4e598cf4fe5f1400be59cf6ba3addc2fc",
+          "prepared_sha256": "a692d2ed6f9568bda988135fe994aaf4e598cf4fe5f1400be59cf6ba3addc2fc",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_orders_tax_status.sql",
+          "upstream_sha256": "a0069597db89ede5e7a9f7b834166329eccd9f41a6cbc536f42d8f7c1ff6601d",
+          "prepared_sha256": "a0069597db89ede5e7a9f7b834166329eccd9f41a6cbc536f42d8f7c1ff6601d",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_privileges.sql",
+          "upstream_sha256": "a811301cec91c4132500363c1c0bef1f3ceded029e644b22ea548307e39cb878",
+          "prepared_sha256": "a811301cec91c4132500363c1c0bef1f3ceded029e644b22ea548307e39cb878",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_products.sql",
+          "upstream_sha256": "a080770922de99ee899f76ca5bdaaca7d1f64d4d12985d4599124c71bdc3b811",
+          "prepared_sha256": "a080770922de99ee899f76ca5bdaaca7d1f64d4d12985d4599124c71bdc3b811",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_purchase_order_details.sql",
+          "upstream_sha256": "089173ef406b32dbaa19bf2d297ea42b222513a06698d36972db788fb8f03a57",
+          "prepared_sha256": "089173ef406b32dbaa19bf2d297ea42b222513a06698d36972db788fb8f03a57",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_purchase_order_status.sql",
+          "upstream_sha256": "7d648ce2e6dcf8352901311d63bedfbdf0c4a431d299840d0069b7bc254ae2f3",
+          "prepared_sha256": "7d648ce2e6dcf8352901311d63bedfbdf0c4a431d299840d0069b7bc254ae2f3",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_purchase_orders.sql",
+          "upstream_sha256": "2117201469e76672e4e80178788cfce07849f4648f8a4359f3d6d01c497e548d",
+          "prepared_sha256": "2117201469e76672e4e80178788cfce07849f4648f8a4359f3d6d01c497e548d",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_shippers.sql",
+          "upstream_sha256": "284a37b8d42111fb16b7a448a4210c3935d838e55a3fbc4069547a2960d2ca55",
+          "prepared_sha256": "284a37b8d42111fb16b7a448a4210c3935d838e55a3fbc4069547a2960d2ca55",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_strings.sql",
+          "upstream_sha256": "8cd3d8e24c1b4440db4ca28b2108ce980b9905275453471c43777636ccd2ea4a",
+          "prepared_sha256": "8cd3d8e24c1b4440db4ca28b2108ce980b9905275453471c43777636ccd2ea4a",
+          "changes": []
+        },
+        {
+          "path": "models/staging/stg_suppliers.sql",
+          "upstream_sha256": "663dea543e2b131aa8de6b6ea6a3ac8051c661b477be857b120931afaa4b8550",
+          "prepared_sha256": "663dea543e2b131aa8de6b6ea6a3ac8051c661b477be857b120931afaa4b8550",
+          "changes": []
+        },
+        {
+          "path": "models/warehouse/dim_customer.sql",
+          "upstream_sha256": "a397f241e552c4036c239e630aa1ce527ac07e674ea02b175140cd1b8517b197",
+          "prepared_sha256": "a397f241e552c4036c239e630aa1ce527ac07e674ea02b175140cd1b8517b197",
+          "changes": []
+        },
+        {
+          "path": "models/warehouse/dim_employees.sql",
+          "upstream_sha256": "59166b907f7805ea95c698aa37b03b77721ef58d9b49cad9edbc91387242df6c",
+          "prepared_sha256": "59166b907f7805ea95c698aa37b03b77721ef58d9b49cad9edbc91387242df6c",
+          "changes": []
+        },
+        {
+          "path": "models/warehouse/dim_products.sql",
+          "upstream_sha256": "33903ceb8aa8c0dbb835e381d0394ecb2e7b4fee7c5212ce5c6973000c2c5337",
+          "prepared_sha256": "33903ceb8aa8c0dbb835e381d0394ecb2e7b4fee7c5212ce5c6973000c2c5337",
+          "changes": []
+        },
+        {
+          "path": "models/warehouse/fact_inventory.sql",
+          "upstream_sha256": "424aa89d98b3a7cb72a936449407c1bca72011124fb2af4503fac5e2cf5dc331",
+          "prepared_sha256": "6c5c0f2c8ade1edf27fc38b95f54ca5c9764eab4df6e6cb1b70dbba7d12e8e7e",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/warehouse/fact_sales.sql",
+          "upstream_sha256": "22fc9f7d70224cc455e04468752e8c79d1032bb4c9d4597f4ae8258aabe24b86",
+          "prepared_sha256": "67e58c6c0ffc4dc87e298edd09dfc933f888be2c4a17f8808fec4d88e4c9bdb2",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/analytics_obt/obt_product_inventory.sql",
+          "upstream_sha256": "27e4488d5df4674e4c278e4c37baaa1129fec34988c34ca585e586f9af23c278",
+          "prepared_sha256": "27e4488d5df4674e4c278e4c37baaa1129fec34988c34ca585e586f9af23c278",
+          "changes": []
+        },
+        {
+          "path": "models/analytics_obt/obt_sales_overview.sql",
+          "upstream_sha256": "5381db66156102ece2c5d95964486b03a07340913db831407435c179c5046bd7",
+          "prepared_sha256": "5381db66156102ece2c5d95964486b03a07340913db831407435c179c5046bd7",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "b2357fdcd0c5a2ed3fbe3d34adeb1dfcf54665537cc3794bb3f97fb276c2dd85",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/dbt_project.yml",
+          "git_blob": "8789465f82092af02afd79e076b13691e84f4b29",
+          "sha256": "d37781ed4b54ab9f85588cea5a81c5e0cb290dd3f1f4c307927bdc4050c53865"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/analytics_obt/analytics.yml",
+          "git_blob": "ba20d66b2d02d66c2c72e8692ea0ca1b02fe8402",
+          "sha256": "5b445e655473ae46fde85da28bd0a0d98256cb1032e51b43afce727659e09d52"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/analytics_obt/obt_product_inventory.sql",
+          "git_blob": "18df7858b9232642c94bc72307142e75eba25d73",
+          "sha256": "27e4488d5df4674e4c278e4c37baaa1129fec34988c34ca585e586f9af23c278"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/analytics_obt/obt_sales_overview.sql",
+          "git_blob": "b499d9b3a7e8fbea3688014dd74c37bd13cf234f",
+          "sha256": "5381db66156102ece2c5d95964486b03a07340913db831407435c179c5046bd7"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/source.yml",
+          "git_blob": "307a96d743f311a09021850118b606bba1ca5466",
+          "sha256": "02be101f1b6c18a2d732e70b7c4f30b8a0ff38ff95407be56886cdd1c0e671dd"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_customer.sql",
+          "git_blob": "83dcfe0fc8e9a7b7897410d88334612f6221d732",
+          "sha256": "5cbd21bf7f3867ba27d577c86c29462a747486e02fd7027a6c5d70627828bde2"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_employee_privileges.sql",
+          "git_blob": "1896a85eb93205a79f1272b7b272913aa6191574",
+          "sha256": "d070cc527b4e3895335ed9c4b5a02cf53083a41ba5e0271a42a228de434ce5a6"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_employees.sql",
+          "git_blob": "6630ab00c31e065770b359c5c673771588bf60c3",
+          "sha256": "64be59d1d72c5500e939f14d084a1f316f5da052dff0ee5c8afbe7ba543d4e51"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_inventory_transaction_types.sql",
+          "git_blob": "4acf6acbd54a48b5cbce69d56b5388246a216b4c",
+          "sha256": "dce6ee8e9145d2a6ab3a4e2e431dc263387655682fa8b6ca3ba40621c1c480c9"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_inventory_transactions.sql",
+          "git_blob": "867116a6dd440603c75b0e2a016ebadeff8aff5f",
+          "sha256": "2bbcf9530889703dc036238663603d236b4f8c996651c58041b641c64ebccbb5"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_invoices.sql",
+          "git_blob": "48c03ec4dfe000aa69638b5e6b8f750b930d7501",
+          "sha256": "d3c8ab226efbd1074c85210fecc2a184e3a2068a89823e63f65fe7c5d109b272"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_order_details.sql",
+          "git_blob": "49713b574da22f66b3e86b14c0a8a9d73414a3c5",
+          "sha256": "eb8af6c377ccca172d3258a3a899c7928c377b8ba3ef0155b85b06653047084a"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_order_details_status.sql",
+          "git_blob": "3d0d90ca27b31a705eea964ff43de1c166ba2048",
+          "sha256": "6dd29b2225d871836d19fde54dfe1e673cc8d67b59254a2ee001ace30b484b09"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_orders.sql",
+          "git_blob": "65e53b82136b8384f6b6a2352eaac8f9e5648844",
+          "sha256": "2ba32fe63a852bd25723b8f16a766be41f17bcd7940962bafeba47e0db97450b"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_orders_status.sql",
+          "git_blob": "4263169ca6346f3b80771ada74ec54f0959f5a4b",
+          "sha256": "a692d2ed6f9568bda988135fe994aaf4e598cf4fe5f1400be59cf6ba3addc2fc"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_orders_tax_status.sql",
+          "git_blob": "af428d09dda17489a9359413130031917b86a3a1",
+          "sha256": "a0069597db89ede5e7a9f7b834166329eccd9f41a6cbc536f42d8f7c1ff6601d"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_privileges.sql",
+          "git_blob": "56859dae0302a6e5603aa56d7a398040ef445f70",
+          "sha256": "a811301cec91c4132500363c1c0bef1f3ceded029e644b22ea548307e39cb878"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_products.sql",
+          "git_blob": "e82d05876e40654b325beedad6e2b909740c4db7",
+          "sha256": "a080770922de99ee899f76ca5bdaaca7d1f64d4d12985d4599124c71bdc3b811"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_purchase_order_details.sql",
+          "git_blob": "ea90d077c2c90f91ee256a068db85e5f3efb629f",
+          "sha256": "089173ef406b32dbaa19bf2d297ea42b222513a06698d36972db788fb8f03a57"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_purchase_order_status.sql",
+          "git_blob": "354163d2a006feb1f57e4f942c494f7fc755822e",
+          "sha256": "7d648ce2e6dcf8352901311d63bedfbdf0c4a431d299840d0069b7bc254ae2f3"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_purchase_orders.sql",
+          "git_blob": "64636c9acdfece0af3115c6d4f004fe78c2c2ef1",
+          "sha256": "2117201469e76672e4e80178788cfce07849f4648f8a4359f3d6d01c497e548d"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_shippers.sql",
+          "git_blob": "ce26ecd377bce04ad84cb367c66d320fa1e8b00a",
+          "sha256": "284a37b8d42111fb16b7a448a4210c3935d838e55a3fbc4069547a2960d2ca55"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_strings.sql",
+          "git_blob": "da738c537f1005f24037bb86ff77e875492b5094",
+          "sha256": "8cd3d8e24c1b4440db4ca28b2108ce980b9905275453471c43777636ccd2ea4a"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/staging/stg_suppliers.sql",
+          "git_blob": "ab2fcc3b8a0d3bdd542cc9da71729bf073bfaf09",
+          "sha256": "663dea543e2b131aa8de6b6ea6a3ac8051c661b477be857b120931afaa4b8550"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/warehouse/dim_customer.sql",
+          "git_blob": "72afafd1300b28af520b4e2077c58d7e830d79dc",
+          "sha256": "a397f241e552c4036c239e630aa1ce527ac07e674ea02b175140cd1b8517b197"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/warehouse/dim_date.sql",
+          "git_blob": "6f95a5b3bb23a74bc8cf443798d82b618bb96c8f",
+          "sha256": "1baa2e17457863eed4a855235029be2294ea26d80bd606d3f411d4aed74601d9"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/warehouse/dim_employees.sql",
+          "git_blob": "380c7b216ebc8ccff9065eaa4e2828b3bde0fcbc",
+          "sha256": "59166b907f7805ea95c698aa37b03b77721ef58d9b49cad9edbc91387242df6c"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/warehouse/dim_products.sql",
+          "git_blob": "ed629c34ebac7ee90e6981147636ef534ebe0523",
+          "sha256": "33903ceb8aa8c0dbb835e381d0394ecb2e7b4fee7c5212ce5c6973000c2c5337"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/warehouse/fact_inventory.sql",
+          "git_blob": "b3a82b11027d8696886237bd84a5fa16ae43d5df",
+          "sha256": "424aa89d98b3a7cb72a936449407c1bca72011124fb2af4503fac5e2cf5dc331"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/warehouse/fact_sales.sql",
+          "git_blob": "df994aa0a8c83ec5a73022b1d9389ec6d0197135",
+          "sha256": "22fc9f7d70224cc455e04468752e8c79d1032bb4c9d4597f4ae8258aabe24b86"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/models/warehouse/schema.yml",
+          "git_blob": "7f4de444f9d2686db8d13ac19983c7c27a796e34",
+          "sha256": "30e54012165560549e059a158eaf8bf7d62a142ace7b23894eec1535af3fe575"
+        },
+        {
+          "path": "spider2-dbt/examples/analytics_engineering001/profiles.yml",
+          "git_blob": "0213d2f94b1cdd32623747c2e9d3aa5a46ff636f",
+          "sha256": "94af240753440c769ba76a1be613f62c43227d0251d7a3618e1ae7762c3d59fa"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/analytics_engineering001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/analytics_engineering001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/analytics_engineering001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/analytics_engineering001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/analytics_engineering001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/analytics_engineering001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "f1e48b8889583bb389d81c1bc35071e727ac931a38f81345f46314906908e455",
+      "catalog_sha256": "5aa8743f008d18cce2732566658510c6ffa15b904acb9e6dce1d2df73293628d",
+      "baseline_database_sha256": "ebd1c7187d517c291d2900ae5cbb619033c07315b05791169e7195cbe86727f9"
+    },
+    {
+      "project_id": "airbnb001",
+      "family": "airbnb",
+      "split": "development",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "airbnb.duckdb",
+      "archive_member": "airbnb001/airbnb.duckdb",
+      "source_database_sha256": "5eea7229c617c9b47f1df15c1d9841512e868b98ac677c5c7f3874ef45f37255",
+      "source_row_counts": {
+        "RAW_LISTINGS": 17499,
+        "RAW_HOSTS": 14111,
+        "RAW_REVIEWS": 410284
+      },
+      "model_order": [
+        "dim_dates",
+        "src_hosts",
+        "src_listings",
+        "src_reviews",
+        "dim_hosts",
+        "dim_listings"
+      ],
+      "excluded_models": [
+        {
+          "model": "monthly_agg_reviews",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "wow_agg_reviews",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "fct_reviews",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        }
+      ],
+      "prepared_files": [
+        {
+          "path": "models/dim/dim_dates.sql",
+          "upstream_sha256": "1fd9d911467dbd439fc7d6a29b7d02a4fc83b8666b5c403ee77186ed8a870c9b",
+          "prepared_sha256": "82ef8ce6efd235058a9fb2456f9d8084bf164b126d9f50e0e4ae655ac6a65c3b",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/source/src_hosts.sql",
+          "upstream_sha256": "05fa20b51744aea2543b2bb0ed8f7f1a62977650334f0a9dd910acd33f998bdf",
+          "prepared_sha256": "e29c2e68ec98f62034f8841d9c0b3ca2631934635615caf4b1468ddf3ee60881",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/source/src_listings.sql",
+          "upstream_sha256": "f93b1374c109c7699053bb9fbaf84e9ac47c60d403f43e6449ed541923ffcee7",
+          "prepared_sha256": "081ab62b0bcf9c3ac344924fab736ef4f76795555b03643484090580e0ce44c5",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/source/src_reviews.sql",
+          "upstream_sha256": "6ced87b16983c44de75ff4af396ec4a477cf27939e69a4ba1220b0e20588b367",
+          "prepared_sha256": "f515811955e343e768c50ef41ea8053e97a4da098797bd3e9e67e28c85a51e81",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/dim/dim_hosts.sql",
+          "upstream_sha256": "4bbb2ba8bef9cc0146a7770e36fa3381b760f3c2cde1422f1a6781fa04cd5d03",
+          "prepared_sha256": "326a1558815bc169b8ad1c2e7f8640412681b6df5930b98db98ed56848c5e708",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/dim/dim_listings.sql",
+          "upstream_sha256": "f21aad04e4d1e609e6acd965e9ee68ddc2984b9248a2a107e8a1ae503d868ba7",
+          "prepared_sha256": "b0b206b14bd2504130077fbc13fd518e6d7139f6e264aefa20a009d6b7975076",
+          "changes": [
+            "Removed model config; all selected outputs are normalized to main-schema tables."
+          ]
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "1b6d45258473bebea1a8df0036264cac07a8bce4feca8e48785c8445606bf5d7",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/airbnb001/dbt_project.yml",
+          "git_blob": "d4250713268df562b1844f5c10d5a192a95edd7b",
+          "sha256": "907fa33308744cccda3830eea6926c5513960dd439cb5c97c0e14543f3d8f861"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/macros/generate_schema_name.sql",
+          "git_blob": "d9bb818d099caf13762797b970c508570683b60b",
+          "sha256": "77aee632b721c71024209e3bda68ac820538327c10d4bb4d338e52c49adb5158"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/macros/get_date_range.sql",
+          "git_blob": "3d9748e265003fdfdfa45b6c0fd4929cef01d00d",
+          "sha256": "a1179839d75e2548b91eee787a6a567e0225abaadc9a351b61f6615c6bf65406"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/macros/get_missing_dates.sql",
+          "git_blob": "678e49ba153feb1224383c63983232afffb905ce",
+          "sha256": "cf33045fb8c108b4b2c483cec8dd1c49ca053048d7f296c020373144e11801cc"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/macros/is_empty.sql",
+          "git_blob": "67236ac68f39e3e4c71035162e8a5d1565e019c2",
+          "sha256": "fefaac8083ad7901076545332308bac0cc02a8731fe8e82fb8ad7b1c34ce32ba"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/macros/test_positive_values.sql",
+          "git_blob": "98c84800ac9e432f2c5e05da344b6e082c65040c",
+          "sha256": "da7fca68a8ceda4b1182d1c542b5d937b23010c1f7f3b3deb0d6bdec79583369"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/agg/agg.yml",
+          "git_blob": "90737ce807da3f04f478272e092daa086e288525",
+          "sha256": "cb31baff5b00d485e64687b043cbff9213ea0e5536bb2a67991c42f7f58d0e68"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/agg/monthly_agg_reviews.sql",
+          "git_blob": "a6b794088d419ffc6629479cb4fd30c9ce8a4abb",
+          "sha256": "c77d8265fedf29aa70becdcaa2b047766d39a0d9994f2fb44b5c87ec53ef172b"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/agg/wow_agg_reviews.sql",
+          "git_blob": "387a6832e5802c2ce6a5e7b4133a5a23fa553de0",
+          "sha256": "cca28b6b35f30c7770ac1e7e7c198cfbc4b100986f8f18e60ffdcb7b3d315b46"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/dim/dim.yml",
+          "git_blob": "1b74b4162fca9442b471b6ecff0525b8fb1a3a3f",
+          "sha256": "1f4d2ab26cccb9e1225aa932d52c89746b6b83e789ee19edf36ea20c43c230d5"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/dim/dim_dates.sql",
+          "git_blob": "cae2fa5bb4cac64cd795c77e841e84a97d2789be",
+          "sha256": "1fd9d911467dbd439fc7d6a29b7d02a4fc83b8666b5c403ee77186ed8a870c9b"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/dim/dim_hosts.sql",
+          "git_blob": "af11cce633e5d07550fde6e7b6a548dc3bbdf15c",
+          "sha256": "4bbb2ba8bef9cc0146a7770e36fa3381b760f3c2cde1422f1a6781fa04cd5d03"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/dim/dim_listings.sql",
+          "git_blob": "345b32f7296f90e4bb654a17d52a9d96a0c188bf",
+          "sha256": "f21aad04e4d1e609e6acd965e9ee68ddc2984b9248a2a107e8a1ae503d868ba7"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/fact/fct_reviews.sql",
+          "git_blob": "af573471929b7f67926b5ef17a566e1bf3e652c7",
+          "sha256": "9d274af7fbfbe0f842576f85d2801cbfc36bf9629dc0a4bc87aaa3fb194480b1"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/schema.yml",
+          "git_blob": "506d49e2d39e01c113d85f2c61cf4c8a3f55fd45",
+          "sha256": "d60af0a870495151a46924f0fe57dc134f9e1a9a86f83379e77ded0e7b75cce8"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/source/src_hosts.sql",
+          "git_blob": "4e72d3fb518cf4b2cfeda5cc6a4d5271e68defef",
+          "sha256": "05fa20b51744aea2543b2bb0ed8f7f1a62977650334f0a9dd910acd33f998bdf"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/source/src_listings.sql",
+          "git_blob": "46cea123bbf26907bc4a87ba5c0daed45400301e",
+          "sha256": "f93b1374c109c7699053bb9fbaf84e9ac47c60d403f43e6449ed541923ffcee7"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/source/src_reviews.sql",
+          "git_blob": "36cea49c42aa7082de66edf592c31120d81d24ee",
+          "sha256": "6ced87b16983c44de75ff4af396ec4a477cf27939e69a4ba1220b0e20588b367"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/models/sources.yml",
+          "git_blob": "a57a2153c835d8b3b62a0a514609be3efe90cc13",
+          "sha256": "f3e723e3038686446b9c7c557dc2a152df532d1e9c3e2e06831fa46144e89fe7"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/packages.yml",
+          "git_blob": "474d5940e725d173f0b69a0af486d11350119483",
+          "sha256": "8a495018fb214234793cc3ebef858cfd18d5726921f21183b728772fd6500bb0"
+        },
+        {
+          "path": "spider2-dbt/examples/airbnb001/profiles.yml",
+          "git_blob": "64a15d4dfa5cf934e27ea135f05c4b7620e56623",
+          "sha256": "b0560e6b16b24d2391316311f6dbdf8bebb24b5fd698537e8da4238a556a31f3"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/airbnb001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/airbnb001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/airbnb001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/airbnb001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/airbnb001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/airbnb001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "211ef1a279946b7bebed43afa41e0b1c1dbb6c725e241e4653669134959827fa",
+      "catalog_sha256": "fd458fdbbd7d3adbadb5dae3ab991da0d4568865ed4a032985eb44c35fb1b0a7",
+      "baseline_database_sha256": "837cb74ff078d98a8c013c4ca2fd043aa23b34306ad921436faf926c01423851"
+    },
+    {
+      "project_id": "maturity001",
+      "family": "maturity",
+      "split": "development",
+      "revision": "cafb867313aab4e674652054198f383cf4018943",
+      "database_file": "maturity.duckdb",
+      "archive_member": "maturity001/maturity.duckdb",
+      "source_database_sha256": "2fca275e42da479ae2b0100a6ff773ed10a8840d7ca0fb0c04b82f790e761371",
+      "source_row_counts": {
+        "doctors": 10,
+        "doc_specialties": 10,
+        "claims": 10,
+        "claim_diagnosis": 30,
+        "patients": 10,
+        "claim_line": 30
+      },
+      "model_order": [
+        "stg_claim_diagnosis",
+        "stg_claim_lines",
+        "stg_claims",
+        "stg_doc_specialties",
+        "stg_doctors",
+        "stg_patients",
+        "int_billed_claim_amounts"
+      ],
+      "excluded_models": [
+        {
+          "model": "fct_billed_patient_claims",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        },
+        {
+          "model": "int_claim_diagnosis_pivoted",
+          "reason": "Requires upstream macros, variables or templating outside source/ref"
+        }
+      ],
+      "prepared_files": [
+        {
+          "path": "models/staging/billing_data/stg_claim_diagnosis.sql",
+          "upstream_sha256": "bef9619165b3fae4b2427bbc654e6f007bbef63eaffc088a3380313863fb14d3",
+          "prepared_sha256": "bef9619165b3fae4b2427bbc654e6f007bbef63eaffc088a3380313863fb14d3",
+          "changes": []
+        },
+        {
+          "path": "models/staging/billing_data/stg_claim_lines.sql",
+          "upstream_sha256": "9975da689c2469c3296cdf4f0eff25bf353bb4e5effe5c2c68844b8fb04c7f4a",
+          "prepared_sha256": "9975da689c2469c3296cdf4f0eff25bf353bb4e5effe5c2c68844b8fb04c7f4a",
+          "changes": []
+        },
+        {
+          "path": "models/staging/billing_data/stg_claims.sql",
+          "upstream_sha256": "cafdaf8c6636ee2a1a47d7d35bc48ea5f49235380440294d7685430168275442",
+          "prepared_sha256": "cafdaf8c6636ee2a1a47d7d35bc48ea5f49235380440294d7685430168275442",
+          "changes": []
+        },
+        {
+          "path": "models/staging/ehr_data/stg_doc_specialties.sql",
+          "upstream_sha256": "dc373ff5b8b7532e079009114dd66ee2d8743b81170ef15ce3e5c1d56fcde2dd",
+          "prepared_sha256": "dc373ff5b8b7532e079009114dd66ee2d8743b81170ef15ce3e5c1d56fcde2dd",
+          "changes": []
+        },
+        {
+          "path": "models/staging/ehr_data/stg_doctors.sql",
+          "upstream_sha256": "397fd7f663e5db42a65800d3da1e54819adf779508d2f0b72cf1875c50f5e3cd",
+          "prepared_sha256": "397fd7f663e5db42a65800d3da1e54819adf779508d2f0b72cf1875c50f5e3cd",
+          "changes": []
+        },
+        {
+          "path": "models/staging/ehr_data/stg_patients.sql",
+          "upstream_sha256": "c9658cd1e90287938d66050d1da7de0bcba3ef0fe1f2fd8e50dc07e1a12c509d",
+          "prepared_sha256": "c9658cd1e90287938d66050d1da7de0bcba3ef0fe1f2fd8e50dc07e1a12c509d",
+          "changes": []
+        },
+        {
+          "path": "models/marts/int/int_billed_claim_amounts.sql",
+          "upstream_sha256": "3c163bd3c7e7a043fbcd86cb76eb8bf193a5fbf113bfc64c02d43ed41a5ddbaa",
+          "prepared_sha256": "3c163bd3c7e7a043fbcd86cb76eb8bf193a5fbf113bfc64c02d43ed41a5ddbaa",
+          "changes": []
+        },
+        {
+          "path": "models/dcma_sources.yml",
+          "prepared_sha256": "460c98378eb5a3e0e5d92fba405e023caa44f6e2d867ca30a0eee235ee66663d",
+          "changes": [
+            "Only original declared raw sources used by executable models; schema normalized to main."
+          ]
+        }
+      ],
+      "upstream_files": [
+        {
+          "path": "spider2-dbt/examples/maturity001/dbt_project.yml",
+          "git_blob": "20fa15b1baeb48b4dab8908599507aa163f81cb5",
+          "sha256": "d704aa1af92ae821c7f15f753aef1aa83901f4d09bda1a4b38eeaf3417d07cd6"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/dbt_config/generate_schema_name.sql",
+          "git_blob": "39f704fbba30b0f987f7f148ab1eb593cfe85b32",
+          "sha256": "ba52dbbcd4d56b12c3a9dd04526b41186c80926297728e779c6a334b533edba7"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/sql/pivot_claim_diagnoses.sql",
+          "git_blob": "90b19b369cc4fc01e5edaeca658f319e90ee9df6",
+          "sha256": "66fd84f783c02801bfd90f213e41cb524bf99abd20169daaf3122a5eb388a755"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/test_coverage/get_enabled_models.sql",
+          "git_blob": "1b627f92db8fc760bd46e4fca96ae13c4dac273f",
+          "sha256": "9759b03d9a1d687b6c499c04912fa612ea1e82bd1baf8ab5ab7663d99d13a1e0"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/test_coverage/get_enabled_tests.sql",
+          "git_blob": "a85dd1cfb3b28b1367ba0fd0651fa16badf49a15",
+          "sha256": "d904f1d2af259ac60f256a797c4ab115dd56e604a5c551d8fdb34f3c60761402"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/test_coverage/get_test_coverage.sql",
+          "git_blob": "dde67c512bf718407110b74fc75015af8ccbaf63",
+          "sha256": "ffc21fc240547c93bc91b462e09d9e917017933f755f416a7b8689fcae793b65"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/test_coverage/get_test_to_model_ratio.sql",
+          "git_blob": "467bdb27aedf9ded5c4b68b0ee403e3c92e3f79d",
+          "sha256": "18c2dae69ff169740e26fe3278d5c5b16cc2e983064047d8341bbb1b38668f85"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/test_coverage/report_metrics.sql",
+          "git_blob": "a19b1f613f3ee264034b9e50801dfb0e02424ab1",
+          "sha256": "51b3197b6d53bc9a9a8fa8dcea9f584fb0b4cef7cf769db19a28731c9926702c"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/tests/test_not_negative.sql",
+          "git_blob": "98a2c39c707f8b1b0bdd3eb6494282ac85c76243",
+          "sha256": "1ae0ea0d148f145e6a5bc19765b8265000b35b13409f7cada978c7b2bc855ab8"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/macros/utils/clean_stale_models.sql",
+          "git_blob": "733ae9ae00d8529d318d9a29ce0cb1e199d74e69",
+          "sha256": "e16666ec96afe10db5f80ca3d0c16d3b9c4e3a0fc506ecb5644878d2ecbe44f8"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/marts/exposures.yml",
+          "git_blob": "db49057f4199ea375e710cc3ee13108a43a1b567",
+          "sha256": "0eb8e266f29714f160c1b363d74e7ffc337d4bb7723a099c9e3ea1993661beda"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/marts/fct_billed_patient_claims.sql",
+          "git_blob": "ff8dc3f3925c50af22b643d3b16eb896aa7c799c",
+          "sha256": "a9f41f5aa5a4ee93ca3b2c5b384218837f8a5b44fda3a7ec3423bb429e542272"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/marts/int/int_billed_claim_amounts.sql",
+          "git_blob": "c3c45d8b110d33b3912197f4bd013e2a78849d58",
+          "sha256": "3c163bd3c7e7a043fbcd86cb76eb8bf193a5fbf113bfc64c02d43ed41a5ddbaa"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/marts/int/int_claim_diagnosis_pivoted.sql",
+          "git_blob": "c417164d43e8c21d8e62fa932d304b794aefaa00",
+          "sha256": "2fdd048d4c6c1054e5da3368af3a1df8b2dbcb914751b829bc5fe71fec6cd90c"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/marts/schema.yml",
+          "git_blob": "0577b4d68db7a873e45ebb22e67aad05d3e089de",
+          "sha256": "361a99795f0272d94e75acdddec351ce4141703b68a1f114e1b32fb9581877a4"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/billing_data/billing_data_schema.yml",
+          "git_blob": "caf57d3bf668a62b2f05e4b020608ac658316493",
+          "sha256": "4ecf14704b08c06fd5fe5209f04b74fb36af1f5a8e94f7f42d76aff467062dcd"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/billing_data/src_billing_data.yml",
+          "git_blob": "e59fbc83b8b38b42fc93c7a20ac287b83e30fbc9",
+          "sha256": "62df401bf71811e26df78c56e55ef7d1ab7a942a4c6f8dfe10cc9eb47903adb1"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/billing_data/stg_claim_diagnosis.sql",
+          "git_blob": "90f0fc0a09fa3411b2917cfeab7fc4c315fd2ec8",
+          "sha256": "bef9619165b3fae4b2427bbc654e6f007bbef63eaffc088a3380313863fb14d3"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/billing_data/stg_claim_lines.sql",
+          "git_blob": "ad920492eba8ffc78f613780223cb347d839598a",
+          "sha256": "9975da689c2469c3296cdf4f0eff25bf353bb4e5effe5c2c68844b8fb04c7f4a"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/billing_data/stg_claims.sql",
+          "git_blob": "8ea052c7b7ae2b9d5bb08a73d7ec7e3596eee7fd",
+          "sha256": "cafdaf8c6636ee2a1a47d7d35bc48ea5f49235380440294d7685430168275442"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/ehr_data/ehr_data_schema.yml",
+          "git_blob": "91cf6a938c9cc9f5caf546cc2eb1b72586da8d8a",
+          "sha256": "8fb5277ebcf6077d82f8a8dad57fccf2d4da34088f88b04a43dc6e779020f027"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/ehr_data/src_ehr_data.yml",
+          "git_blob": "dd513b3ac043af71f260fdd5d2544ae47c476e9b",
+          "sha256": "9cc57160c273acef3cf86432f8b930a0e8f644092de645c6657c5f52c08785ec"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/ehr_data/stg_doc_specialties.sql",
+          "git_blob": "de18913b08f6e55086011372844a3fc36241dbab",
+          "sha256": "dc373ff5b8b7532e079009114dd66ee2d8743b81170ef15ce3e5c1d56fcde2dd"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/ehr_data/stg_doctors.sql",
+          "git_blob": "bbfee327abcb49cb2427e2c4188c92d582971148",
+          "sha256": "397fd7f663e5db42a65800d3da1e54819adf779508d2f0b72cf1875c50f5e3cd"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/models/staging/ehr_data/stg_patients.sql",
+          "git_blob": "fd534338e66b01943cc96d9655fd67308b934343",
+          "sha256": "c9658cd1e90287938d66050d1da7de0bcba3ef0fe1f2fd8e50dc07e1a12c509d"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/packages.yml",
+          "git_blob": "d9261a81ad6e5f92c7e848446c0548f4087452a2",
+          "sha256": "2102d496af3e4c421abc06c93e4a5f84d8f3de7c105f6228d7e58545bdeb3679"
+        },
+        {
+          "path": "spider2-dbt/examples/maturity001/profiles.yml",
+          "git_blob": "f0cbc468d8e7bd5bf6e5c52ccda807c4684890de",
+          "sha256": "5a8acd2b04337a7825815c92f733b27fdfcae53b68d4cb051ff7710dc699c9d8"
+        }
+      ],
+      "commands": [
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "build",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/maturity001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/maturity001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/maturity001/build.log"
+        },
+        {
+          "command": [
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.venv/bin/dbt",
+            "docs",
+            "generate",
+            "--project-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/maturity001",
+            "--profiles-dir",
+            "/Users/jimhe/Documents/Data Contract Migration Agent/.data/catalog/baselines/maturity001"
+          ],
+          "exit_code": 0,
+          "log": ".data/catalog/baselines/maturity001/docs.log"
+        }
+      ],
+      "source_policy": "Only declared raw sources copied; no prebuilt model outputs or gold answers used.",
+      "recipe": "macro-free-complete-subgraph-v1",
+      "manifest_sha256": "115e56661d78681ed67adbe48febd8dde24a2170a24b7c6324d11cad59282a05",
+      "catalog_sha256": "e1c98ed482a1e300397214a4fe551c7efb5ad55c06a709e2fb684b41cada2beb",
+      "baseline_database_sha256": "faeac68f8f363d7e377af95d9c42cfe6433095de6dea267fe5513960663aea72"
+    }
+  ],
+  "excluded_projects": [
+    {
+      "project_id": "hive001",
+      "split": "development",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "reddit001",
+      "split": "development",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "recharge001",
+      "split": "validation",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "atp_tour001",
+      "split": "validation",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "inzight001",
+      "split": "held_out_family",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "twilio001",
+      "split": "development",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "scd001",
+      "split": "validation",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "sap001",
+      "split": "validation",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "salesforce001",
+      "split": "held_out_family",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "google_ads001",
+      "split": "development",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "zuora001",
+      "split": "validation",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "gitcoin001",
+      "split": "held_out_family",
+      "reason": "Catalog entry has no starting database"
+    },
+    {
+      "project_id": "xero001",
+      "split": "development",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "greenhouse001",
+      "split": "validation",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "app_reporting001",
+      "split": "held_out_family",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "movie_recomm001",
+      "split": "development",
+      "reason": "No complete model executed against original source rows"
+    },
+    {
+      "project_id": "hubspot001",
+      "split": "validation",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "asana001",
+      "split": "held_out_family",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "activity001",
+      "split": "held_out_family",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "intercom001",
+      "split": "development",
+      "reason": "No complete macro-free source-backed model closure"
+    },
+    {
+      "project_id": "quickbooks001",
+      "split": "held_out_family",
+      "reason": "No complete macro-free source-backed model closure"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "purpose": "Verify the historical preparation identity of the existing frozen migration catalog; not the current measurement runtime",
+  "recipe_algorithm": "macro-free-complete-subgraph-v1",
+  "dependency_lock": {
+    "path": "benchmarks/catalog-build-uv.lock",
+    "sha256": "562014512b664458fbb56e74396f7d28a61f26bcd40c050e4ef36dc6fd79eeb8"
+  },
+  "catalog_lock_sha256": "0e63f4df564356a805ac5a239c4bed86a3b4796d1924da12362e1d260c737901",
+  "cases_sha256": "f915b3debc90d7e998c8f6197c9b08c198139def5edad96cfba22b4c0fd428ed",
+  "requests_sha256": "65e18b5771880a717d95401c3e1c2817a0ddfa18b4f8c1315a2214e02d81a8a6",
+  "preparation_report": {
+    "path": "reports/catalog-preparation.json",
+    "sha256": "8d3eb61d0468b9ea7da9ca8084375bf5290d66e92ad95abbdd78012cd29c7553"
+  },
+  "recovery_evidence": "The exact preserved dependency lock from the original checkout reconstructs every recorded project recipe SHA256; expected recipes and labels are not rewritten",
+  "policy": "Verify prepared files/database/manifest/catalog bytes, recompute selected project recipes using this exact preparation-lock digest and require their existing frozen hashes to match. Report current installed runtime and current uv.lock separately; this does not assert that the historical environment executed the new measurement."
+}

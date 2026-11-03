@@ -1,0 +1,77 @@
+{
+  "purpose": "Agent predictions on project-authored cases; not official Spider scores",
+  "strategy": "rules",
+  "model": null,
+  "split": "all",
+  "operations": {
+    "median_seconds_completed": 0.013,
+    "median_end_to_end_seconds_completed": 0.044,
+    "completed_input_tokens": 0,
+    "completed_output_tokens": 0,
+    "failed_observed_input_tokens": 0,
+    "failed_observed_output_tokens": 0,
+    "total_cost_usd": 0,
+    "first_attempt_successful_cases": 218,
+    "failure_cost_warning": "Failed runs may consume tokens; unknown costs are never treated as zero."
+  },
+  "classification_policy": "Mechanical rules constrain final labels; scores measure the guarded application, not independent LLM prediction.",
+  "scores": {
+    "evaluation": "benchmark-derived impact assessment",
+    "total_cases": 320,
+    "submitted_cases": 320,
+    "successful_cases": 218,
+    "success_rate": 0.68125,
+    "false_safe_count": 1,
+    "unknown_ground_truth_count": 22,
+    "unwarranted_safe_count": 15,
+    "micro_impact_precision": 0.9825581395348837,
+    "micro_impact_recall": 0.786046511627907,
+    "classification_accuracy": 0.8850746268656716
+  },
+  "split_scores": {
+    "development": {
+      "evaluation": "benchmark-derived impact assessment",
+      "total_cases": 175,
+      "submitted_cases": 175,
+      "successful_cases": 130,
+      "success_rate": 0.7428571428571429,
+      "false_safe_count": 0,
+      "unknown_ground_truth_count": 4,
+      "unwarranted_safe_count": 3,
+      "micro_impact_precision": 0.9807692307692307,
+      "micro_impact_recall": 0.75,
+      "classification_accuracy": 0.9125748502994012
+    },
+    "held_out_family": {
+      "evaluation": "benchmark-derived impact assessment",
+      "total_cases": 115,
+      "submitted_cases": 115,
+      "successful_cases": 87,
+      "success_rate": 0.7565217391304347,
+      "false_safe_count": 1,
+      "unknown_ground_truth_count": 17,
+      "unwarranted_safe_count": 12,
+      "micro_impact_precision": 0.9852941176470589,
+      "micro_impact_recall": 0.8481012658227848,
+      "classification_accuracy": 0.8905263157894737
+    },
+    "validation": {
+      "evaluation": "benchmark-derived impact assessment",
+      "total_cases": 30,
+      "submitted_cases": 30,
+      "successful_cases": 1,
+      "success_rate": 0.03333333333333333,
+      "false_safe_count": 0,
+      "unknown_ground_truth_count": 1,
+      "unwarranted_safe_count": 0,
+      "micro_impact_precision": 1.0,
+      "micro_impact_recall": 1.0,
+      "classification_accuracy": 0.03333333333333333
+    }
+  },
+  "suite_sha256": "f915b3debc90d7e998c8f6197c9b08c198139def5edad96cfba22b4c0fd428ed",
+  "upstream_revision": "cafb867313aab4e674652054198f383cf4018943",
+  "project_families": 11,
+  "selected_models": 45,
+  "source_rows": 6207495
+}

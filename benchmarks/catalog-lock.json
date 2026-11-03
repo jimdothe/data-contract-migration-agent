@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "label_policy": "execution-derived-snapshot-v1",
+  "cases_sha256": "f915b3debc90d7e998c8f6197c9b08c198139def5edad96cfba22b4c0fd428ed",
+  "requests_sha256": "65e18b5771880a717d95401c3e1c2817a0ddfa18b4f8c1315a2214e02d81a8a6",
+  "eligible_projects": [
+    "airbnb001",
+    "airport001",
+    "asset001",
+    "biketheft001",
+    "divvy001",
+    "flicks001",
+    "maturity001",
+    "playbook001",
+    "provider001",
+    "retail001",
+    "tickit001"
+  ],
+  "cases": 320,
+  "splits": {
+    "development": 175,
+    "validation": 30,
+    "held_out_family": 115
+  },
+  "projects": {
+    "provider001": {
+      "family": "provider",
+      "split": "validation",
+      "input_recipe_sha256": "727b910d317cbfa2769d4df059816c873361c640f9c93b6c82b54e5def04acde"
+    },
+    "playbook001": {
+      "family": "playbook",
+      "split": "held_out_family",
+      "input_recipe_sha256": "5a3e03f52cc70a7bf8e1f7e4e8cecde87cc341ea21924ed214363fb5422c671f"
+    },
+    "biketheft001": {
+      "family": "biketheft",
+      "split": "held_out_family",
+      "input_recipe_sha256": "08d3c606ae009c01e9c22778ab7ab52eee3bb36e8a2ef23af0ff2386f23c42f1"
+    },
+    "divvy001": {
+      "family": "divvy",
+      "split": "development",
+      "input_recipe_sha256": "ee88760988cfd216d249c88117d80093a5775922c9e7b52904773a9fd83ab0d7"
+    },
+    "retail001": {
+      "family": "retail",
+      "split": "held_out_family",
+      "input_recipe_sha256": "3f6a77b6b9c0c12f12deb96b3e0f7873ce18169393098210c5b0766cbfb424f1"
+    },
+    "airport001": {
+      "family": "airport",
+      "split": "development",
+      "input_recipe_sha256": "19b2748c9388ff7c9b0b3875961d6277d46daad07cfdd2fbdb72a9d6da5644dd"
+    },
+    "flicks001": {
+      "family": "flicks",
+      "split": "development",
+      "input_recipe_sha256": "2d0118b8030ec6f2f393b8dac570827c2974c4a787171f00b4e5690a5e8c9e83"
+    },
+    "tickit001": {
+      "family": "tickit",
+      "split": "held_out_family",
+      "input_recipe_sha256": "f497ac0e41a457b338951e375bbadaea2dc7bf209d56893bb8dd204498017e00"
+    },
+    "asset001": {
+      "family": "asset",
+      "split": "development",
+      "input_recipe_sha256": "302fbb5ce57c03acb4f5757baf5c48de7141ef41cbdafaab83d4f9971d545a80"
+    },
+    "analytics_engineering001": {
+      "family": "analytics_engineering",
+      "split": "held_out_family",
+      "input_recipe_sha256": "0c2df9db559c06fc19becd35d5ea9d0206f4655d73f147f2017701f32777ba37"
+    },
+    "airbnb001": {
+      "family": "airbnb",
+      "split": "development",
+      "input_recipe_sha256": "67c3c9fb89b0257cfc086ce51eb587c26f7a0040ef554fc06b6f70bad29f9697"
+    },
+    "maturity001": {
+      "family": "maturity",
+      "split": "development",
+      "input_recipe_sha256": "6bba95ff6fc608457455c4b3f571ede0acf0e35be0bbf004fb1e9287bb0d07ef"
+    }
+  },
+  "warning": "Local family split, automatically execution-labeled; not external blind evaluation or official Spider tasks."
+}
