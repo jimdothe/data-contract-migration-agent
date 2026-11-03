@@ -25,7 +25,7 @@ def request(**overrides):
         {"new_name": "l_orderkey"},
         {"new_name": ""},
         {"kind": "delete"},
-        {"project_id": "invented"},
+        {"project_id": "../invented"},
         {"unexpected": True},
     ],
 )

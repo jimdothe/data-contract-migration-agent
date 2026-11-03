@@ -7,10 +7,7 @@
       "type": "string"
     },
     "project_id": {
-      "enum": [
-        "tpch001",
-        "mrr001"
-      ],
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$",
       "title": "Project Id",
       "type": "string"
     },

@@ -1,19 +1,31 @@
 [project]
 name = "data-contract-migration-agent"
 version = "0.1.0"
-description = "Benchmark environment and evaluation contracts for source schema impact assessment"
+description = "Read-only dbt data-contract change impact and migration-risk assessment with guarded local agents, evidence, review gates and execution-backed evaluation"
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "dbt-core>=1.9,<1.11",
   "dbt-duckdb>=1.9,<1.10",
   "duckdb>=1.2,<1.5",
+  "fastapi>=0.115,<1",
   "gdown>=5.2,<6",
+  "openai>=1.68,<3",
+  "psycopg[binary]>=3.2,<4",
   "pydantic>=2.10,<3",
   "pyyaml>=6,<7",
+  "sqlglot>=26,<30",
+  "uvicorn>=0.34,<1",
 ]
 
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+
 [dependency-groups]
-dev = ["pytest>=8,<9", "ruff>=0.11,<1"]
+dev = [
+    "httpx>=0.28,<1",
+    "pytest>=8,<9",
+    "ruff>=0.11,<1",
+]
 
 [build-system]
 requires = ["hatchling"]

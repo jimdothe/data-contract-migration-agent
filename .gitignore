@@ -5,6 +5,12 @@ __pycache__/
 *.egg-info/
 .DS_Store
 .env
+.env.*
+!.env.example
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+dist/
 .data/
 .runs/
 *.duckdb

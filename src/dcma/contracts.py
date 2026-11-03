@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-ProjectId = Literal["tpch001", "mrr001"]
+ProjectId = str
 Classification = Literal["confirmed_breaking", "potentially_breaking", "compatible", "unknown"]
 
 
@@ -16,7 +16,7 @@ class StrictModel(BaseModel):
 
 class ChangeRequest(StrictModel):
     request_id: str = Field(min_length=1)
-    project_id: ProjectId
+    project_id: ProjectId = Field(pattern=r"^[a-zA-Z0-9_-]{1,80}$")
     schema_name: str = "main"
     table: str = Field(min_length=1)
     column: str = Field(min_length=1)
