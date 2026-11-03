@@ -1,0 +1,44 @@
+{
+  "observation": "read-only-local-resource-snapshot-v1",
+  "observed_at_utc": "2026-11-02T23:33:40Z",
+  "cpu": "Apple M4 Pro",
+  "physical_memory_bytes": 25769803776,
+  "swap_usage_reported_megabytes": {
+    "total": 11264.0,
+    "used": 10658.25,
+    "free": 605.75,
+    "encrypted": true
+  },
+  "power": {
+    "source": "AC Power",
+    "battery_percent": 7,
+    "charging": true
+  },
+  "read_only_commands": [
+    "pmset -g batt",
+    "sysctl -n hw.memsize machdep.cpu.brand_string",
+    "sysctl vm.swapusage",
+    "pmset -g log (filtered to 2026-11-02 sleep/wake events)"
+  ],
+  "verified_power_interruption": {
+    "sleep_at_utc": "2026-11-02T22:59:07Z",
+    "wake_at_utc": "2026-11-02T23:14:48Z",
+    "duration_seconds": 941,
+    "sleep_reason": "Low Power Sleep",
+    "wake_type": "Wake from Hibernate",
+    "local_timezone_offset": "-08:00",
+    "sleep_battery_percent": 2,
+    "wake_battery_percent": 7,
+    "source": "macOS pmset power log",
+    "deadline_extended": false
+  },
+  "settings_or_apps_changed": false,
+  "model_calls": 0,
+  "limitations": [
+    "One observation during the paired holdout, not continuous resource telemetry",
+    "Swap use is system-wide and does not identify which process was paged",
+    "Power logs explain the 941-second wall-clock interruption, not every request timeout",
+    "Memory pressure can affect latency but this observation does not prove a causal effect on individual requests",
+    "Local sequential latency is not an intrinsic model speed or controlled hardware benchmark"
+  ]
+}

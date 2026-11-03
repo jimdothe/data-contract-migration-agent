@@ -1,0 +1,49 @@
+{
+  "verification_date_local": "2026-10-30",
+  "timezone": "America/Los_Angeles",
+  "application": "BIRD SQL Agent",
+  "scope": "Offline implementation and environment validation; NOT model accuracy",
+  "dataset": "birdsql/bird_mini_dev",
+  "dataset_revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "original_questions": 500,
+  "original_sqlite_databases": 11,
+  "original_tables": 76,
+  "reference_queries_executed": 500,
+  "reference_results_nonempty": 500,
+  "source_database_hashes_unchanged": true,
+  "generated_benchmark_records": 0,
+  "unit_and_integration_tests": {
+    "passed": 270,
+    "skipped": 1,
+    "skip_reason": "Existing legacy PostgreSQL integration test: no live test connection configured",
+    "warning": "Existing Starlette/httpx TestClient deprecation",
+    "includes_preserved_legacy_tests": true
+  },
+  "verification": {
+    "locked_dependency_sync": "passed",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "javascript_syntax_check": "passed",
+    "source_and_wheel_build": "passed",
+    "wheel_contains_ui_and_dataset_lock": true,
+    "isolated_wheel_import_and_app_creation": "passed",
+    "git_diff_whitespace_check": "passed",
+    "cache_reverification": "passed",
+    "all_11_registered_schema_endpoints": "HTTP 200",
+    "benchmark_reference_file_http_probe": "HTTP 404",
+    "browser_schema_exploration": "verified",
+    "model_calls_without_explicit_cli_opt_in": "rejected"
+  },
+  "paid_model_calls": 0,
+  "model_benchmark_run": false,
+  "model_execution_accuracy": null,
+  "remote_ci_run": false,
+  "remote_deployment": false,
+  "changes_committed": false,
+  "limitations": [
+    "Reference execution validates data/environment readiness, not agent correctness.",
+    "Provider integration is offline-tested; live baseline/agent comparison remains pending user approval.",
+    "BIRD Mini-Dev is public development data, not an external blind evaluation.",
+    "Local-only application; no claim of production or multi-tenant isolation."
+  ]
+}

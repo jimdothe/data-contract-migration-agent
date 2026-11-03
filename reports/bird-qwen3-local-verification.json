@@ -1,0 +1,80 @@
+{
+  "recorded_at_utc": "2026-10-30T20:06:49Z",
+  "scope": "Local provider implementation verification and running benchmark snapshot, not final benchmark accuracy",
+  "model": {
+    "provider": "ollama",
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "ollama_version": "0.33.3",
+    "parameter_size": "8.2B",
+    "quantization": "Q4_K_M",
+    "context_tokens": 40960,
+    "thinking": false,
+    "temperature": 0,
+    "seed": 42,
+    "local_model_identity_verified": true
+  },
+  "verification": {
+    "tests_passed": 483,
+    "tests_skipped": 1,
+    "skip_reason": "Legacy PostgreSQL integration connection not configured",
+    "warnings": ["Existing Starlette/httpx TestClient deprecation"],
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "package_build": "passed",
+    "javascript_syntax": "passed",
+    "git_diff_check": "passed",
+    "primary_selection_ids_and_manifest_hash_verified": true,
+    "primary_solver_code_fingerprint_unchanged": true,
+    "paid_api_calls": 0,
+    "local_model_calls_made": true,
+    "total_local_model_calls": null,
+    "usage_note": "Interrupted unsaved attempts are not included in saved per-question usage; total local inference work is not asserted"
+  },
+  "primary_measurement": {
+    "status": "running",
+    "started_at_utc": "2026-10-30T20:03:31Z",
+    "dataset": "birdsql/bird_mini_dev",
+    "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+    "selection": "benchmarks/bird-qwen3-sample100.json",
+    "questions_per_strategy": 100,
+    "databases": 11,
+    "strategies": ["single_pass", "agent"],
+    "sampling": "Proportional database strata; Hamilton allocation; SHA256 ranking with seed 42; all 11 integration IDs excluded",
+    "benchmark_records_generated": false,
+    "final_execution_accuracy": null,
+    "final_agent_improvement": null,
+    "results_directory": ".runs/qwen3-8b-sample100",
+    "future_summary": ".runs/qwen3-8b-sample100/comparison.json",
+    "execution_session": 61173,
+    "process_id_at_launch": 18909,
+    "all_500_run_scheduled": false
+  },
+  "separate_integration_checks": {
+    "baseline": {
+      "questions": 11,
+      "correct": 2,
+      "execution_accuracy": 0.18181818181818182,
+      "valid_evaluation": true,
+      "source_databases_unchanged": true,
+      "report": ".runs/qwen3-8b-smoke-v2-single-pass.json"
+    },
+    "agent": {
+      "status": "interrupted to proceed with the agreed 100-question measurement",
+      "planned_questions": 11,
+      "saved_outcomes": 4,
+      "saved_completed": 3,
+      "saved_abstained": 1,
+      "execution_accuracy": null,
+      "checkpoint": ".runs/qwen3-8b-smoke-v2-agent.partial.json"
+    },
+    "paired_comparison_valid": false,
+    "note": "Do not compare four agent records against eleven baseline records or claim either is the primary 100-question result. Earlier broken integration artifacts remain preserved and separate."
+  },
+  "cost": {
+    "paid_model_api_fee_usd": 0,
+    "hardware_and_electricity_cost_measured": false
+  },
+  "changes_committed_this_update": false,
+  "remote_deployment_verified": false
+}

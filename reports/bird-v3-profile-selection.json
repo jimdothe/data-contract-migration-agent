@@ -1,0 +1,203 @@
+{
+  "decision": "bird-v3-whole-pipeline-profile-selection-v1",
+  "frozen_at_utc": "2026-11-02 23:25:55 UTC",
+  "frozen_before_holdout_preparation_inference_or_grading": true,
+  "selection_policy_path": "benchmarks/bird-v3-selection-policy.json",
+  "selection_policy_sha256": "9312ee415147bef994fdbd41d2ff40c39c5e9ede5143e0459620d949808097fe",
+  "development_audit_path": "reports/bird-v3-workflow-final-audit.json",
+  "development_audit_sha256": "41ba0be2a25453b3df8873ef2f0ac804fcde77de6d9a07039227965b860b6624",
+  "development_experiment": ".runs/experiments/qwen-v3-20261102/workflow-timeout-failures",
+  "model": "qwen3:8b",
+  "protocol": "sql_only",
+  "think": true,
+  "selected_arm": "grounded_control",
+  "selected_profile": {
+    "arm": "grounded_control",
+    "grounding": "published",
+    "model_plan_requested": false,
+    "plan_origin": "syntactically_derived_sql_ast_not_model_intent",
+    "protocol": "sql_only",
+    "retrieval_options": null,
+    "strategy": "agent",
+    "think": true,
+    "verification_options": null,
+    "workflow": "grounded"
+  },
+  "selected_model_metadata": {
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ],
+    "family": "qwen3",
+    "model": "qwen3:8b",
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "native_context_length": 40960,
+    "num_ctx": 40960,
+    "ollama_version": "0.33.3",
+    "parameter_size": "8.2B",
+    "preflight_verified": true,
+    "provider": "ollama",
+    "quantization_level": "Q4_K_M",
+    "remote": false
+  },
+  "budget": {
+    "max_context_chars": 150000,
+    "max_output_tokens": 2400,
+    "max_repairs": 2,
+    "max_request_seconds": 90,
+    "max_seconds": 180,
+    "max_tokens": 60000,
+    "max_tool_calls": 64,
+    "max_turns": 10
+  },
+  "ranked_eligible_complete_arms": [
+    {
+      "arm": "grounded_control",
+      "correct": 6,
+      "questions": 12,
+      "ranking_key": [
+        -6,
+        1,
+        0,
+        0
+      ],
+      "profile": {
+        "arm": "grounded_control",
+        "grounding": "published",
+        "model_plan_requested": false,
+        "plan_origin": "syntactically_derived_sql_ast_not_model_intent",
+        "protocol": "sql_only",
+        "retrieval_options": null,
+        "strategy": "agent",
+        "think": true,
+        "verification_options": null,
+        "workflow": "grounded"
+      },
+      "model_metadata": {
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ],
+        "family": "qwen3",
+        "model": "qwen3:8b",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "native_context_length": 40960,
+        "num_ctx": 40960,
+        "ollama_version": "0.33.3",
+        "parameter_size": "8.2B",
+        "preflight_verified": true,
+        "provider": "ollama",
+        "quantization_level": "Q4_K_M",
+        "remote": false
+      },
+      "budget": {
+        "max_context_chars": 150000,
+        "max_output_tokens": 2400,
+        "max_repairs": 2,
+        "max_request_seconds": 90,
+        "max_seconds": 180,
+        "max_tokens": 60000,
+        "max_tool_calls": 64,
+        "max_turns": 10
+      },
+      "inference_usage_complete": false
+    },
+    {
+      "arm": "verified_full",
+      "correct": 4,
+      "questions": 12,
+      "ranking_key": [
+        -4,
+        1,
+        0,
+        1
+      ],
+      "profile": {
+        "arm": "verified_full",
+        "grounding": "published",
+        "model_plan_requested": false,
+        "plan_origin": "syntactically_derived_sql_ast_not_model_intent",
+        "protocol": "sql_only",
+        "retrieval_options": null,
+        "strategy": "agent",
+        "think": true,
+        "verification_options": {
+          "candidate_count": 1,
+          "context_mode": "full",
+          "semantic_policy": "enforce",
+          "value_probe_limit": 2
+        },
+        "workflow": "verified"
+      },
+      "model_metadata": {
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ],
+        "family": "qwen3",
+        "model": "qwen3:8b",
+        "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "native_context_length": 40960,
+        "num_ctx": 40960,
+        "ollama_version": "0.33.3",
+        "parameter_size": "8.2B",
+        "preflight_verified": true,
+        "provider": "ollama",
+        "quantization_level": "Q4_K_M",
+        "remote": false
+      },
+      "budget": {
+        "max_context_chars": 150000,
+        "max_output_tokens": 2400,
+        "max_repairs": 2,
+        "max_request_seconds": 90,
+        "max_seconds": 180,
+        "max_tokens": 60000,
+        "max_tool_calls": 64,
+        "max_turns": 10
+      },
+      "inference_usage_complete": false
+    }
+  ],
+  "excluded_arms": [
+    {
+      "arm": "verified_rag",
+      "reason": "partial_or_not_started; no accuracy used",
+      "saved_outcomes": 9
+    },
+    {
+      "arm": "verified_three",
+      "reason": "partial_or_not_started; no accuracy used",
+      "saved_outcomes": 0
+    }
+  ],
+  "ranking_applied_exactly": [
+    "Higher correct count on the same 12 development IDs",
+    "Lower configured candidate_count; control counts as one",
+    "Full context before retrieval context",
+    "Grounded control before verified full when accuracy and complexity tie"
+  ],
+  "holdout": {
+    "parent_manifest": "benchmarks/bird-qwen3-holdout24.json",
+    "parent_manifest_sha256": "7e03f0d495782a102027ae1f05ef8d04c5d402a2cdc60d9e87168f4e054347fa",
+    "count": 12,
+    "workflow": "grounded",
+    "context_mode": "full",
+    "candidate_count": 1,
+    "continue_on_unknown_usage": true,
+    "global_deadline_utc": "2026-11-02T23:52:00Z",
+    "wall_seconds_per_invocation": 1800,
+    "output_directory": ".runs/experiments/qwen-v3-20261102/holdout12",
+    "source_snapshot": ".runs/experiments/qwen-v3-20261102/workflow-snapshot.fbbYvE",
+    "fresh_directory_verified": true
+  },
+  "limitations": [
+    "Development selection uses an exposed12-question suite, not statistical proof or automatic product-default promotion.",
+    "Partial/not-started arms were excluded without computing their accuracy.",
+    "Known-token totals are lower bounds due unknown-usage failures and a possible interrupted unsaved request at the development phase cap.",
+    "One whole pipeline profile is frozen for both customer-style inference and paired project-holdout measurement; no per-question oracle selection was used."
+  ]
+}

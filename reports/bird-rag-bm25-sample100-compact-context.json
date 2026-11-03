@@ -1,0 +1,3713 @@
+{
+  "purpose": "Offline syntactic reference-table coverage diagnostic; not SQL execution accuracy or answer verification",
+  "configuration": {
+    "dataset": "birdsql/bird_mini_dev",
+    "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+    "annotation_sha256": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606",
+    "dataset_lock_sha256": "991770e0e87b6ae623e67c218cf9e34d13daac69af2b4ef4632de48ea1919ae8",
+    "selection_manifest_sha256": "aa34e3b35a5184d676e56b06efb075f544c792287d6ac2ea44d2afdcfcfea793",
+    "question_ids": [
+      1,
+      3,
+      4,
+      14,
+      23,
+      26,
+      32,
+      42,
+      45,
+      46,
+      50,
+      54,
+      55,
+      70,
+      73,
+      74,
+      75,
+      81,
+      90,
+      93,
+      95,
+      96,
+      102,
+      117,
+      119,
+      120,
+      121,
+      132,
+      136,
+      148,
+      153,
+      155,
+      157,
+      166,
+      168,
+      171,
+      180,
+      187,
+      190,
+      197,
+      198,
+      206,
+      208,
+      210,
+      212,
+      223,
+      228,
+      238,
+      241,
+      256,
+      268,
+      270,
+      273,
+      276,
+      277,
+      284,
+      286,
+      288,
+      294,
+      297,
+      298,
+      299,
+      301,
+      319,
+      326,
+      331,
+      333,
+      340,
+      346,
+      353,
+      354,
+      359,
+      362,
+      364,
+      371,
+      378,
+      387,
+      393,
+      397,
+      398,
+      400,
+      402,
+      409,
+      412,
+      414,
+      418,
+      422,
+      426,
+      428,
+      430,
+      435,
+      438,
+      443,
+      463,
+      469,
+      475,
+      478,
+      487,
+      493,
+      499
+    ],
+    "grounding": "published",
+    "retrieval_options": {
+      "backend": "bm25",
+      "top_k": 4,
+      "max_context_bytes": 24000,
+      "embedding_model": null,
+      "ollama_host": null
+    },
+    "catalog_provenance": {
+      "california_schools": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "california_schools"
+      },
+      "card_games": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "card_games"
+      },
+      "codebase_community": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "codebase_community"
+      },
+      "debit_card_specializing": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "debit_card_specializing"
+      },
+      "european_football_2": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "european_football_2"
+      },
+      "financial": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "financial"
+      },
+      "formula_1": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "formula_1"
+      },
+      "student_club": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "student_club"
+      },
+      "superhero": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "superhero"
+      },
+      "thrombosis_prediction": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "thrombosis_prediction"
+      },
+      "toxicology": {
+        "dataset": "birdsql/bird_mini_dev",
+        "source": "baseline_inference/schemas/sqlite.json",
+        "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+        "sha256": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+        "database_id": "toxicology"
+      }
+    },
+    "database_sha256": {
+      "california_schools": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+      "card_games": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+      "codebase_community": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+      "debit_card_specializing": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+      "european_football_2": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+      "financial": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+      "formula_1": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+      "student_club": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+      "superhero": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+      "thrombosis_prediction": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+      "toxicology": "4df4094208e0799d5e5f0e2b5bc5c415cf87b1208ebaf8f4c14c7af445b682c5"
+    },
+    "corpus_metadata": {
+      "california_schools": {
+        "database_id": "california_schools",
+        "corpus_sha256": "76b03f85237073a1b6bc6e509805cd1f9757dda266026100f1775d279b707eed",
+        "method": "bm25",
+        "table_count": 3,
+        "document_count": 92,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "card_games": {
+        "database_id": "card_games",
+        "corpus_sha256": "d9966f016324f2ff4bd873ba4223ddf8e82e4ead6a4749bcc8a06dcf9926029f",
+        "method": "bm25",
+        "table_count": 6,
+        "document_count": 121,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "codebase_community": {
+        "database_id": "codebase_community",
+        "corpus_sha256": "16529d8a261655de364b32a376a2812d58ab814ee04cb37c0d28bdb802fdc474",
+        "method": "bm25",
+        "table_count": 8,
+        "document_count": 79,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "debit_card_specializing": {
+        "database_id": "debit_card_specializing",
+        "corpus_sha256": "6fea2f16e9bf66397461e7362710a4d82fc1c69c8608867602605a165a8114d1",
+        "method": "bm25",
+        "table_count": 5,
+        "document_count": 26,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "european_football_2": {
+        "database_id": "european_football_2",
+        "corpus_sha256": "4439a2d33054218a1b25cd6e3ef8436a42abb4a0c03f899fec82bc28a351b780",
+        "method": "bm25",
+        "table_count": 7,
+        "document_count": 206,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "financial": {
+        "database_id": "financial",
+        "corpus_sha256": "cac29a841e0b18006026cdf42d7b9d8812523e40e61c4b20fa7f773967c90d9e",
+        "method": "bm25",
+        "table_count": 8,
+        "document_count": 63,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "formula_1": {
+        "database_id": "formula_1",
+        "corpus_sha256": "916a5206c2009be5db9ef73ad5d796bafeeaafbfe0cfaa21779adb778f85da23",
+        "method": "bm25",
+        "table_count": 13,
+        "document_count": 107,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "student_club": {
+        "database_id": "student_club",
+        "corpus_sha256": "e6cdf7dc0f17c46a575f8aa8dfe4ce7b0ef7f7421988d0535ac5447b9dc9e293",
+        "method": "bm25",
+        "table_count": 8,
+        "document_count": 56,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "superhero": {
+        "database_id": "superhero",
+        "corpus_sha256": "f28187ed32390e6cd2e1f6cae34a21e73e8ed7f66bdf1939d948f7839a89684a",
+        "method": "bm25",
+        "table_count": 10,
+        "document_count": 41,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "thrombosis_prediction": {
+        "database_id": "thrombosis_prediction",
+        "corpus_sha256": "f8d5104f9e8144a03a0e7d6431600350229853147cc6538b36ba881db868c635",
+        "method": "bm25",
+        "table_count": 3,
+        "document_count": 67,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      },
+      "toxicology": {
+        "database_id": "toxicology",
+        "corpus_sha256": "41f0e8e85d8de54517db11e34f2857d117a074d73e7be4b908eb062531288c64",
+        "method": "bm25",
+        "table_count": 5,
+        "document_count": 18,
+        "corpus_source": "runtime_schema_and_published_column_metadata_only",
+        "bm25": {
+          "k1": 1.5,
+          "b": 0.75
+        },
+        "rrf_k": 60
+      }
+    },
+    "source": {
+      "files": {
+        "scripts/audit_schema_retrieval.py": "db8fd94b3c4681573f774ec235e563a4c1b0c27020305d5e1f572e2bb6707599",
+        "scripts/run_local_bird_benchmark.py": "95039d8285c4449c3377bb589c26495c80b1b64eac8908ce3b13daf0a2e4d61b",
+        "src/dcma/nlq/dataset.py": "7e9740f9370026d76de2cd1e6c7ff6be1c4885dbb929fd6864154a996da211ce",
+        "src/dcma/nlq/database.py": "bb92816da7b732bac9bee690e69b3489e371ee2ff2a8d5fccdb121c38f5879b2",
+        "src/dcma/nlq/evaluation.py": "7369c735362b8b7d2876d8131d0824963f3f3bcb363ac0c137dbaeb3db5c27f1",
+        "src/dcma/nlq/grounding.py": "70441c0da05b5e25bb91a80fc5a46f69d508cd519d21a2e76d6fd85ab6590da2",
+        "src/dcma/nlq/retrieval.py": "1336e90a7f6146f8c7beabc53f51ba43b88a0db02072d662502159cd47955226",
+        "src/dcma/nlq/workflow.py": "85ab5e5a1da5f10002a3f5859ff2fa1de3860a1455e97cd919415472a5e98c6b",
+        "src/dcma/nlq/embeddings.py": "6a482ad3744dd6bb5684879d7c477ae125765f4ac92eee95772de62e76e7f44c",
+        "pyproject.toml": "e5a454746c26329c9585c7a7d74ceed24956ac1f70f38b9e452d3894d6b82a78",
+        "uv.lock": "d427239bd9f00a74606fee80559b78fa3d4a3c291a3b0a59bff8bc93fbd043b5"
+      },
+      "runtime": {
+        "python": "3.11.15 (main, Mar  3 2026, 00:52:57) [Clang 17.0.0 (clang-1700.6.4.2)]",
+        "sqlite": "3.53.0",
+        "sqlglot": "29.0.1"
+      },
+      "sha256": "c636fc8d713156f9d0b42f4dd5f7eb4928dcc1b338a93cb6b8437fc931aa6230"
+    },
+    "query_construction": "question + newline + Supporting evidence: + newline + evidence; identical to initial RAG workflow",
+    "context_serialization": "Exact retrieval.prompt_context(packet) model view inside the workflow's retrieved_schema_context feedback wrapper; raw packet bytes retained separately"
+  },
+  "summary": {
+    "questions_selected": 100,
+    "reference_labels_resolved": 100,
+    "reference_label_errors": 0,
+    "reference_label_error_codes": {},
+    "retrieval_successes": 100,
+    "retrieval_errors": 0,
+    "required_tables_total": 224,
+    "matched_required_tables": 202,
+    "required_table_recall_micro": 0.9017857142857143,
+    "questions_all_required_covered": 81,
+    "all_required_coverage_selected_denominator": 0.81,
+    "all_required_coverage_resolved_denominator": 0.81,
+    "resolved_questions_with_no_base_tables": 0,
+    "missing_tables_total": 22,
+    "extra_tables_total": 190,
+    "truncated_retrievals": 10,
+    "retrieval_seconds": {
+      "total": 0.1933989927638322,
+      "median": 0.0018179999897256494,
+      "p95": 0.0031879579182714224,
+      "max": 0.003817958990111947
+    },
+    "retrieved_context_bytes": {
+      "total": 1023818,
+      "median": 8886.0,
+      "p95": 17522,
+      "max": 18244
+    },
+    "raw_retrieval_packet_bytes": {
+      "total": 1587921,
+      "median": 14234.0,
+      "p95": 22861,
+      "max": 23522
+    },
+    "full_compact_context_bytes": {
+      "total": 1428340,
+      "median": 12544.0,
+      "p95": 29405,
+      "max": 29405
+    },
+    "context_ratio_to_full": {
+      "total": 77.24679204556607,
+      "median": 0.7797973145350161,
+      "p95": 1.0715147129763627,
+      "max": 1.0733236854799808
+    },
+    "metadata_inspection_and_bm25_index_seconds_by_database": {
+      "california_schools": 0.014361917041242123,
+      "card_games": 0.013941291021183133,
+      "codebase_community": 0.009803625056520104,
+      "debit_card_specializing": 0.0039993340615183115,
+      "european_football_2": 0.028748416109010577,
+      "financial": 0.008064083056524396,
+      "formula_1": 0.014824209036305547,
+      "student_club": 0.007743124850094318,
+      "superhero": 0.007548584137111902,
+      "thrombosis_prediction": 0.006674624979496002,
+      "toxicology": 0.0038101249374449253
+    },
+    "model_calls": 0,
+    "embedding_calls": 0
+  },
+  "limitations": [
+    "Reference SQL is used evaluator-side only to derive syntactic table labels; this is not a blind holdout or EX accuracy.",
+    "Required-table recall counts fully hydrated schemas, not inventory-only names or partial citation mentions.",
+    "Table coverage does not establish correct columns, joins, filters, SQL, or answer semantics; a reference may use nonminimal tables.",
+    "Micro recall uses resolved-reference table labels; selected-denominator all-required coverage counts label/retrieval errors as uncovered.",
+    "BM25 indexes are reused per database for this offline latency diagnostic; metadata/index setup is reported separately, unlike cold per-query hybrid model costs.",
+    "Context bytes use the exact compact prompt_context model view plus feedback wrapper, preserving hydrated schema facts/inventory and compact citations; raw diagnostic packet bytes are reported separately. These are not full model prompts or token counts.",
+    "Initial retrieval only; adaptive agent probes and model behavior are not evaluated."
+  ],
+  "records": [
+    {
+      "question_id": 1,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "frpm",
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 17028,
+      "raw_retrieval_packet_bytes": 17028,
+      "retrieved_context_bytes": 13067,
+      "context_ratio_to_full": 0.9027912118281056,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002082624938338995,
+      "missing_tables": [],
+      "extra_tables": [],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 3,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 20315,
+      "raw_retrieval_packet_bytes": 20315,
+      "retrieved_context_bytes": 15049,
+      "context_ratio_to_full": 1.0397264059693243,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0020175829995423555,
+      "missing_tables": [],
+      "extra_tables": [
+        "frpm",
+        "satscores"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 4,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "satscores",
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 20391,
+      "raw_retrieval_packet_bytes": 20391,
+      "retrieved_context_bytes": 15061,
+      "context_ratio_to_full": 1.0405554787895537,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002018166007474065,
+      "missing_tables": [],
+      "extra_tables": [
+        "frpm"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 14,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "frpm",
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 19741,
+      "raw_retrieval_packet_bytes": 19741,
+      "retrieved_context_bytes": 14959,
+      "context_ratio_to_full": 1.033508359817604,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0022416249848902225,
+      "missing_tables": [],
+      "extra_tables": [
+        "satscores"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 23,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "satscores",
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 20325,
+      "raw_retrieval_packet_bytes": 20325,
+      "retrieved_context_bytes": 15053,
+      "context_ratio_to_full": 1.0400027635760674,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0023337500169873238,
+      "missing_tables": [],
+      "extra_tables": [
+        "frpm"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 26,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 17013,
+      "raw_retrieval_packet_bytes": 17013,
+      "retrieved_context_bytes": 13060,
+      "context_ratio_to_full": 0.9023075860163051,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002039582934230566,
+      "missing_tables": [
+        "satscores"
+      ],
+      "extra_tables": [],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 32,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "frpm",
+        "satscores"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 17026,
+      "raw_retrieval_packet_bytes": 17026,
+      "retrieved_context_bytes": 13067,
+      "context_ratio_to_full": 0.9027912118281056,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0022000418975949287,
+      "missing_tables": [
+        "satscores"
+      ],
+      "extra_tables": [
+        "schools"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 1,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 42,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "frpm",
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 19727,
+      "raw_retrieval_packet_bytes": 19727,
+      "retrieved_context_bytes": 14960,
+      "context_ratio_to_full": 1.0335774492192897,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002387958113104105,
+      "missing_tables": [],
+      "extra_tables": [
+        "satscores"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 45,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 19732,
+      "raw_retrieval_packet_bytes": 19732,
+      "retrieved_context_bytes": 14958,
+      "context_ratio_to_full": 1.033439270415918,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0024765830021351576,
+      "missing_tables": [],
+      "extra_tables": [],
+      "required_table_count": 3,
+      "matched_required_table_count": 3,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 46,
+      "database_id": "california_schools",
+      "full_compact_context_bytes": 14474,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "frpm",
+        "schools"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "frpm",
+        "satscores",
+        "schools"
+      ],
+      "retrieved_payload_bytes": 20407,
+      "raw_retrieval_packet_bytes": 20407,
+      "retrieved_context_bytes": 15065,
+      "context_ratio_to_full": 1.0408318363962967,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0024554580450057983,
+      "missing_tables": [],
+      "extra_tables": [
+        "satscores"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 50,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards",
+        "rulings"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "legalities",
+        "rulings"
+      ],
+      "retrieved_payload_bytes": 22585,
+      "raw_retrieval_packet_bytes": 22585,
+      "retrieved_context_bytes": 16454,
+      "context_ratio_to_full": 0.7863321385902031,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0027044580783694983,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data",
+        "legalities"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 54,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "legalities",
+        "rulings"
+      ],
+      "retrieved_payload_bytes": 22604,
+      "raw_retrieval_packet_bytes": 22604,
+      "retrieved_context_bytes": 16478,
+      "context_ratio_to_full": 0.787479091995221,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0025436251889914274,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data",
+        "legalities",
+        "rulings"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 55,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards",
+        "legalities"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "legalities",
+        "sets"
+      ],
+      "retrieved_payload_bytes": 22437,
+      "raw_retrieval_packet_bytes": 22437,
+      "retrieved_context_bytes": 17262,
+      "context_ratio_to_full": 0.8249462365591398,
+      "truncated": true,
+      "dropped_tables": [
+        "foreign_data",
+        "rulings"
+      ],
+      "retrieval_seconds": 0.0031879579182714224,
+      "missing_tables": [],
+      "extra_tables": [
+        "sets"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 70,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "sets"
+      ],
+      "retrieved_payload_bytes": 23505,
+      "raw_retrieval_packet_bytes": 23505,
+      "retrieved_context_bytes": 18237,
+      "context_ratio_to_full": 0.8715412186379928,
+      "truncated": true,
+      "dropped_tables": [
+        "legalities"
+      ],
+      "retrieval_seconds": 0.0029429581481963396,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data",
+        "sets"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 73,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards",
+        "sets"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "sets"
+      ],
+      "retrieved_payload_bytes": 23522,
+      "raw_retrieval_packet_bytes": 23522,
+      "retrieved_context_bytes": 18244,
+      "context_ratio_to_full": 0.8718757467144564,
+      "truncated": true,
+      "dropped_tables": [
+        "legalities"
+      ],
+      "retrieval_seconds": 0.0032888329587876797,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 74,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "legalities"
+      ],
+      "retrieved_payload_bytes": 20719,
+      "raw_retrieval_packet_bytes": 20719,
+      "retrieved_context_bytes": 15386,
+      "context_ratio_to_full": 0.7352927120669056,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0022947920951992273,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data",
+        "legalities"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 75,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards",
+        "foreign_data"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "sets"
+      ],
+      "retrieved_payload_bytes": 23428,
+      "raw_retrieval_packet_bytes": 23428,
+      "retrieved_context_bytes": 18220,
+      "context_ratio_to_full": 0.8707287933094384,
+      "truncated": true,
+      "dropped_tables": [
+        "legalities"
+      ],
+      "retrieval_seconds": 0.003140167100355029,
+      "missing_tables": [],
+      "extra_tables": [
+        "sets"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 81,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "legalities"
+      ],
+      "retrieved_payload_bytes": 20725,
+      "raw_retrieval_packet_bytes": 20725,
+      "retrieved_context_bytes": 15386,
+      "context_ratio_to_full": 0.7352927120669056,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0024949999060481787,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data",
+        "legalities"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 90,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "sets"
+      ],
+      "retrieved_payload_bytes": 23484,
+      "raw_retrieval_packet_bytes": 23484,
+      "retrieved_context_bytes": 18229,
+      "context_ratio_to_full": 0.8711589008363202,
+      "truncated": true,
+      "dropped_tables": [
+        "legalities"
+      ],
+      "retrieval_seconds": 0.0030242919456213713,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data",
+        "sets"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 93,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards",
+        "foreign_data"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "legalities",
+        "rulings"
+      ],
+      "retrieved_payload_bytes": 22613,
+      "raw_retrieval_packet_bytes": 22613,
+      "retrieved_context_bytes": 16485,
+      "context_ratio_to_full": 0.7878136200716845,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0029506669379770756,
+      "missing_tables": [],
+      "extra_tables": [
+        "legalities",
+        "rulings"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 95,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards",
+        "foreign_data"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "legalities",
+        "rulings"
+      ],
+      "retrieved_payload_bytes": 22590,
+      "raw_retrieval_packet_bytes": 22590,
+      "retrieved_context_bytes": 16467,
+      "context_ratio_to_full": 0.7869534050179211,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002767957979813218,
+      "missing_tables": [],
+      "extra_tables": [
+        "legalities",
+        "rulings"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 96,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "legalities"
+      ],
+      "retrieved_payload_bytes": 20669,
+      "raw_retrieval_packet_bytes": 20669,
+      "retrieved_context_bytes": 15386,
+      "context_ratio_to_full": 0.7352927120669056,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0022904579527676105,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data",
+        "legalities"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 102,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards",
+        "sets"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "sets"
+      ],
+      "retrieved_payload_bytes": 22861,
+      "raw_retrieval_packet_bytes": 22861,
+      "retrieved_context_bytes": 18137,
+      "context_ratio_to_full": 0.8667622461170849,
+      "truncated": true,
+      "dropped_tables": [
+        "legalities"
+      ],
+      "retrieval_seconds": 0.0032553751952946186,
+      "missing_tables": [],
+      "extra_tables": [
+        "foreign_data"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 117,
+      "database_id": "card_games",
+      "full_compact_context_bytes": 20925,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "cards",
+        "foreign_data"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "cards",
+        "foreign_data",
+        "legalities",
+        "rulings"
+      ],
+      "retrieved_payload_bytes": 21923,
+      "raw_retrieval_packet_bytes": 21923,
+      "retrieved_context_bytes": 16367,
+      "context_ratio_to_full": 0.7821744324970131,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0028719580732285976,
+      "missing_tables": [],
+      "extra_tables": [
+        "legalities",
+        "rulings"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 119,
+      "database_id": "codebase_community",
+      "full_compact_context_bytes": 15667,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "postHistory",
+        "posts"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "badges",
+        "comments",
+        "postHistory",
+        "posts",
+        "users"
+      ],
+      "retrieved_payload_bytes": 18988,
+      "raw_retrieval_packet_bytes": 18988,
+      "retrieved_context_bytes": 11950,
+      "context_ratio_to_full": 0.762749728729176,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002128999913111329,
+      "missing_tables": [],
+      "extra_tables": [
+        "badges",
+        "comments",
+        "users"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 120,
+      "database_id": "codebase_community",
+      "full_compact_context_bytes": 15667,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "badges"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "badges",
+        "comments",
+        "postHistory",
+        "posts",
+        "users"
+      ],
+      "retrieved_payload_bytes": 19020,
+      "raw_retrieval_packet_bytes": 19020,
+      "retrieved_context_bytes": 11930,
+      "context_ratio_to_full": 0.7614731601455288,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0022245829459279776,
+      "missing_tables": [],
+      "extra_tables": [
+        "comments",
+        "postHistory",
+        "posts",
+        "users"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 121,
+      "database_id": "codebase_community",
+      "full_compact_context_bytes": 15667,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "posts",
+        "users"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "comments",
+        "postHistory",
+        "posts",
+        "tags",
+        "users"
+      ],
+      "retrieved_payload_bytes": 19136,
+      "raw_retrieval_packet_bytes": 19136,
+      "retrieved_context_bytes": 12084,
+      "context_ratio_to_full": 0.7713027382396119,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0019998750649392605,
+      "missing_tables": [],
+      "extra_tables": [
+        "comments",
+        "postHistory",
+        "tags"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 132,
+      "database_id": "codebase_community",
+      "full_compact_context_bytes": 15667,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "posts",
+        "users"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "comments",
+        "postHistory",
+        "posts",
+        "users"
+      ],
+      "retrieved_payload_bytes": 15973,
+      "raw_retrieval_packet_bytes": 15973,
+      "retrieved_context_bytes": 10840,
+      "context_ratio_to_full": 0.6919001723367588,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0019851659890264273,
+      "missing_tables": [],
+      "extra_tables": [
+        "comments",
+        "postHistory"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 136,
+      "database_id": "codebase_community",
+      "full_compact_context_bytes": 15667,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "badges",
+        "users"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "badges",
+        "comments",
+        "postHistory",
+        "posts",
+        "users",
+        "votes"
+      ],
+      "retrieved_payload_bytes": 21137,
+      "raw_retrieval_packet_bytes": 21137,
+      "retrieved_context_bytes": 13257,
+      "context_ratio_to_full": 0.8461734856705176,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002434083027765155,
+      "missing_tables": [],
+      "extra_tables": [
+        "comments",
+        "postHistory",
+        "posts",
+        "votes"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 148,
+      "database_id": "codebase_community",
+      "full_compact_context_bytes": 15667,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "postHistory",
+        "posts",
+        "users"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "comments",
+        "postHistory",
+        "postLinks",
+        "posts",
+        "tags"
+      ],
+      "retrieved_payload_bytes": 17491,
+      "raw_retrieval_packet_bytes": 17491,
+      "retrieved_context_bytes": 11027,
+      "context_ratio_to_full": 0.7038360885938597,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002284207846969366,
+      "missing_tables": [
+        "users"
+      ],
+      "extra_tables": [
+        "comments",
+        "postLinks",
+        "tags"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 153,
+      "database_id": "debit_card_specializing",
+      "full_compact_context_bytes": 4707,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "customers",
+        "yearmonth"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "customers",
+        "transactions_1k",
+        "yearmonth"
+      ],
+      "retrieved_payload_bytes": 7935,
+      "raw_retrieval_packet_bytes": 7935,
+      "retrieved_context_bytes": 3724,
+      "context_ratio_to_full": 0.7911620990014872,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0008990000933408737,
+      "missing_tables": [],
+      "extra_tables": [
+        "transactions_1k"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 155,
+      "database_id": "debit_card_specializing",
+      "full_compact_context_bytes": 4707,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "gasstations",
+        "transactions_1k"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "gasstations",
+        "transactions_1k"
+      ],
+      "retrieved_payload_bytes": 6292,
+      "raw_retrieval_packet_bytes": 6292,
+      "retrieved_context_bytes": 2938,
+      "context_ratio_to_full": 0.6241767580199703,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0007229589391499758,
+      "missing_tables": [],
+      "extra_tables": [],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 157,
+      "database_id": "debit_card_specializing",
+      "full_compact_context_bytes": 4707,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "customers",
+        "yearmonth"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "customers",
+        "transactions_1k",
+        "yearmonth"
+      ],
+      "retrieved_payload_bytes": 7923,
+      "raw_retrieval_packet_bytes": 7923,
+      "retrieved_context_bytes": 3725,
+      "context_ratio_to_full": 0.7913745485447207,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0008391248993575573,
+      "missing_tables": [],
+      "extra_tables": [
+        "transactions_1k"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 166,
+      "database_id": "european_football_2",
+      "full_compact_context_bytes": 29405,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "League",
+        "Match"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Country",
+        "League",
+        "Match"
+      ],
+      "retrieved_payload_bytes": 21886,
+      "raw_retrieval_packet_bytes": 21886,
+      "retrieved_context_bytes": 16571,
+      "context_ratio_to_full": 0.5635436150314572,
+      "truncated": true,
+      "dropped_tables": [
+        "Player"
+      ],
+      "retrieval_seconds": 0.00286266696639359,
+      "missing_tables": [],
+      "extra_tables": [
+        "Country"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 168,
+      "database_id": "european_football_2",
+      "full_compact_context_bytes": 29405,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Player",
+        "Player_Attributes"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Country",
+        "League",
+        "Player",
+        "Player_Attributes",
+        "Team",
+        "Team_Attributes"
+      ],
+      "retrieved_payload_bytes": 23455,
+      "raw_retrieval_packet_bytes": 23455,
+      "retrieved_context_bytes": 15423,
+      "context_ratio_to_full": 0.5245026356061894,
+      "truncated": true,
+      "dropped_tables": [
+        "Match"
+      ],
+      "retrieval_seconds": 0.003817958990111947,
+      "missing_tables": [],
+      "extra_tables": [
+        "Country",
+        "League",
+        "Team",
+        "Team_Attributes"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 171,
+      "database_id": "european_football_2",
+      "full_compact_context_bytes": 29405,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Player",
+        "Player_Attributes"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Player",
+        "Player_Attributes",
+        "Team",
+        "Team_Attributes"
+      ],
+      "retrieved_payload_bytes": 20568,
+      "raw_retrieval_packet_bytes": 20568,
+      "retrieved_context_bytes": 14223,
+      "context_ratio_to_full": 0.4836932494473729,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0026465419214218855,
+      "missing_tables": [],
+      "extra_tables": [
+        "Team",
+        "Team_Attributes"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 180,
+      "database_id": "european_football_2",
+      "full_compact_context_bytes": 29405,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Country",
+        "Match",
+        "Team",
+        "Team_Attributes"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Team",
+        "Team_Attributes"
+      ],
+      "retrieved_payload_bytes": 10754,
+      "raw_retrieval_packet_bytes": 10754,
+      "retrieved_context_bytes": 6721,
+      "context_ratio_to_full": 0.22856657031117156,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0012504169717431068,
+      "missing_tables": [
+        "Country",
+        "Match"
+      ],
+      "extra_tables": [],
+      "required_table_count": 4,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 187,
+      "database_id": "european_football_2",
+      "full_compact_context_bytes": 29405,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Country",
+        "Match",
+        "Player"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Country",
+        "League",
+        "Match",
+        "Player"
+      ],
+      "retrieved_payload_bytes": 22554,
+      "raw_retrieval_packet_bytes": 22554,
+      "retrieved_context_bytes": 17522,
+      "context_ratio_to_full": 0.5958850535623194,
+      "truncated": true,
+      "dropped_tables": [
+        "Team"
+      ],
+      "retrieval_seconds": 0.0035964588169008493,
+      "missing_tables": [],
+      "extra_tables": [
+        "League"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 3,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 190,
+      "database_id": "european_football_2",
+      "full_compact_context_bytes": 29405,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Match",
+        "Player"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Player",
+        "Player_Attributes",
+        "Team",
+        "Team_Attributes"
+      ],
+      "retrieved_payload_bytes": 20397,
+      "raw_retrieval_packet_bytes": 20397,
+      "retrieved_context_bytes": 14168,
+      "context_ratio_to_full": 0.4818228192484271,
+      "truncated": true,
+      "dropped_tables": [
+        "Match"
+      ],
+      "retrieval_seconds": 0.003336082911118865,
+      "missing_tables": [
+        "Match"
+      ],
+      "extra_tables": [
+        "Player_Attributes",
+        "Team",
+        "Team_Attributes"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 1,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 197,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "account",
+        "loan",
+        "trans"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "card",
+        "disp",
+        "district",
+        "loan",
+        "order"
+      ],
+      "retrieved_payload_bytes": 16694,
+      "raw_retrieval_packet_bytes": 16694,
+      "retrieved_context_bytes": 8938,
+      "context_ratio_to_full": 0.7774201965730191,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0019034170545637608,
+      "missing_tables": [
+        "trans"
+      ],
+      "extra_tables": [
+        "card",
+        "disp",
+        "district",
+        "order"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 198,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "account",
+        "district"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "disp",
+        "district",
+        "loan"
+      ],
+      "retrieved_payload_bytes": 12229,
+      "raw_retrieval_packet_bytes": 12229,
+      "retrieved_context_bytes": 6694,
+      "context_ratio_to_full": 0.582238844916065,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0012787079904228449,
+      "missing_tables": [],
+      "extra_tables": [
+        "disp",
+        "loan"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 206,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "account",
+        "district",
+        "loan"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "loan"
+      ],
+      "retrieved_payload_bytes": 7208,
+      "raw_retrieval_packet_bytes": 7208,
+      "retrieved_context_bytes": 3404,
+      "context_ratio_to_full": 0.2960772375402279,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0009521660394966602,
+      "missing_tables": [
+        "district"
+      ],
+      "extra_tables": [],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 208,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "account",
+        "client",
+        "disp",
+        "district"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "client",
+        "disp",
+        "district",
+        "loan",
+        "order"
+      ],
+      "retrieved_payload_bytes": 16659,
+      "raw_retrieval_packet_bytes": 16659,
+      "retrieved_context_bytes": 8929,
+      "context_ratio_to_full": 0.776637383665304,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0020952080376446247,
+      "missing_tables": [],
+      "extra_tables": [
+        "loan",
+        "order"
+      ],
+      "required_table_count": 4,
+      "matched_required_table_count": 4,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 210,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "client",
+        "disp",
+        "loan"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "card",
+        "client",
+        "disp",
+        "district",
+        "loan"
+      ],
+      "retrieved_payload_bytes": 16339,
+      "raw_retrieval_packet_bytes": 16339,
+      "retrieved_context_bytes": 8621,
+      "context_ratio_to_full": 0.7498477863790554,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002075333148241043,
+      "missing_tables": [],
+      "extra_tables": [
+        "account",
+        "card",
+        "district"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 3,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 212,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "account",
+        "client",
+        "disp",
+        "district",
+        "loan",
+        "trans"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "client",
+        "disp",
+        "district",
+        "loan",
+        "trans"
+      ],
+      "retrieved_payload_bytes": 15812,
+      "raw_retrieval_packet_bytes": 15812,
+      "retrieved_context_bytes": 9130,
+      "context_ratio_to_full": 0.7941202052709403,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002273334190249443,
+      "missing_tables": [],
+      "extra_tables": [],
+      "required_table_count": 6,
+      "matched_required_table_count": 6,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 223,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "account",
+        "district",
+        "loan"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "client",
+        "disp",
+        "district",
+        "loan"
+      ],
+      "retrieved_payload_bytes": 13949,
+      "raw_retrieval_packet_bytes": 13949,
+      "retrieved_context_bytes": 7598,
+      "context_ratio_to_full": 0.660868052535444,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002022207947447896,
+      "missing_tables": [],
+      "extra_tables": [
+        "client",
+        "disp"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 3,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 228,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "account",
+        "loan"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "client",
+        "disp",
+        "district",
+        "loan",
+        "order"
+      ],
+      "retrieved_payload_bytes": 16051,
+      "raw_retrieval_packet_bytes": 16051,
+      "retrieved_context_bytes": 8838,
+      "context_ratio_to_full": 0.7687222753761851,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0021780419629067183,
+      "missing_tables": [],
+      "extra_tables": [
+        "client",
+        "disp",
+        "district",
+        "order"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 238,
+      "database_id": "financial",
+      "full_compact_context_bytes": 11497,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "account",
+        "district",
+        "loan"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "account",
+        "client",
+        "district",
+        "loan"
+      ],
+      "retrieved_payload_bytes": 11971,
+      "raw_retrieval_packet_bytes": 11971,
+      "retrieved_context_bytes": 6478,
+      "context_ratio_to_full": 0.5634513351309037,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0016116658225655556,
+      "missing_tables": [],
+      "extra_tables": [
+        "client"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 3,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 241,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "drivers",
+        "races",
+        "results"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "circuits",
+        "constructorResults",
+        "driverStandings",
+        "drivers",
+        "races"
+      ],
+      "retrieved_payload_bytes": 15779,
+      "raw_retrieval_packet_bytes": 15779,
+      "retrieved_context_bytes": 8803,
+      "context_ratio_to_full": 0.40849187935034803,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.002010375028476119,
+      "missing_tables": [
+        "results"
+      ],
+      "extra_tables": [
+        "circuits",
+        "constructorResults",
+        "driverStandings"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 256,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "drivers",
+        "qualifying",
+        "races"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "constructors",
+        "drivers",
+        "qualifying",
+        "races",
+        "seasons"
+      ],
+      "retrieved_payload_bytes": 13243,
+      "raw_retrieval_packet_bytes": 13243,
+      "retrieved_context_bytes": 7916,
+      "context_ratio_to_full": 0.3673317865429234,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0018452079966664314,
+      "missing_tables": [],
+      "extra_tables": [
+        "constructors",
+        "seasons"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 3,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 268,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "drivers",
+        "qualifying"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "constructors",
+        "drivers",
+        "lapTimes",
+        "qualifying",
+        "races",
+        "results",
+        "status"
+      ],
+      "retrieved_payload_bytes": 20442,
+      "raw_retrieval_packet_bytes": 20442,
+      "retrieved_context_bytes": 12783,
+      "context_ratio_to_full": 0.5931786542923434,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.003151375101879239,
+      "missing_tables": [],
+      "extra_tables": [
+        "constructors",
+        "lapTimes",
+        "races",
+        "results",
+        "status"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 270,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "drivers",
+        "results"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "constructorStandings",
+        "constructors",
+        "driverStandings",
+        "drivers",
+        "races",
+        "results",
+        "status"
+      ],
+      "retrieved_payload_bytes": 21079,
+      "raw_retrieval_packet_bytes": 21079,
+      "retrieved_context_bytes": 12811,
+      "context_ratio_to_full": 0.5944779582366589,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0029227500781416893,
+      "missing_tables": [],
+      "extra_tables": [
+        "constructorStandings",
+        "constructors",
+        "driverStandings",
+        "races",
+        "status"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 273,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "drivers",
+        "results"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "constructorStandings",
+        "driverStandings",
+        "drivers",
+        "lapTimes",
+        "pitStops",
+        "races",
+        "seasons"
+      ],
+      "retrieved_payload_bytes": 19949,
+      "raw_retrieval_packet_bytes": 19949,
+      "retrieved_context_bytes": 11256,
+      "context_ratio_to_full": 0.5223201856148492,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0027701249346137047,
+      "missing_tables": [
+        "results"
+      ],
+      "extra_tables": [
+        "constructorStandings",
+        "driverStandings",
+        "lapTimes",
+        "pitStops",
+        "races",
+        "seasons"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 1,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 276,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "driverStandings",
+        "drivers",
+        "pitStops",
+        "races"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "drivers",
+        "pitStops",
+        "races",
+        "seasons"
+      ],
+      "retrieved_payload_bytes": 12050,
+      "raw_retrieval_packet_bytes": 12050,
+      "retrieved_context_bytes": 6471,
+      "context_ratio_to_full": 0.3002784222737819,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.001663000090047717,
+      "missing_tables": [
+        "driverStandings"
+      ],
+      "extra_tables": [
+        "seasons"
+      ],
+      "required_table_count": 4,
+      "matched_required_table_count": 3,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 277,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "qualifying",
+        "races"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "circuits",
+        "constructorResults",
+        "lapTimes",
+        "races",
+        "seasons"
+      ],
+      "retrieved_payload_bytes": 13388,
+      "raw_retrieval_packet_bytes": 13388,
+      "retrieved_context_bytes": 7522,
+      "context_ratio_to_full": 0.3490487238979118,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0017907919827848673,
+      "missing_tables": [
+        "qualifying"
+      ],
+      "extra_tables": [
+        "circuits",
+        "constructorResults",
+        "lapTimes",
+        "seasons"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 1,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 284,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "drivers",
+        "qualifying",
+        "races"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "circuits",
+        "constructorResults",
+        "constructors",
+        "qualifying",
+        "races",
+        "results"
+      ],
+      "retrieved_payload_bytes": 20192,
+      "raw_retrieval_packet_bytes": 20192,
+      "retrieved_context_bytes": 12321,
+      "context_ratio_to_full": 0.5717401392111369,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.00248354091309011,
+      "missing_tables": [
+        "drivers"
+      ],
+      "extra_tables": [
+        "circuits",
+        "constructorResults",
+        "constructors",
+        "results"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 286,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "races",
+        "results"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "circuits",
+        "constructorResults",
+        "races",
+        "seasons"
+      ],
+      "retrieved_payload_bytes": 11827,
+      "raw_retrieval_packet_bytes": 11827,
+      "retrieved_context_bytes": 6238,
+      "context_ratio_to_full": 0.28946635730858467,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0014233340043574572,
+      "missing_tables": [
+        "results"
+      ],
+      "extra_tables": [
+        "circuits",
+        "constructorResults",
+        "seasons"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 1,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 288,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "drivers",
+        "races",
+        "results"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "circuits",
+        "constructorResults",
+        "races"
+      ],
+      "retrieved_payload_bytes": 10363,
+      "raw_retrieval_packet_bytes": 10363,
+      "retrieved_context_bytes": 5595,
+      "context_ratio_to_full": 0.2596287703016241,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0013447499368339777,
+      "missing_tables": [
+        "drivers",
+        "results"
+      ],
+      "extra_tables": [
+        "circuits",
+        "constructorResults"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 1,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 294,
+      "database_id": "formula_1",
+      "full_compact_context_bytes": 21550,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "races",
+        "results"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "circuits",
+        "constructorResults",
+        "drivers",
+        "lapTimes",
+        "races",
+        "results"
+      ],
+      "retrieved_payload_bytes": 19241,
+      "raw_retrieval_packet_bytes": 19241,
+      "retrieved_context_bytes": 11970,
+      "context_ratio_to_full": 0.5554524361948956,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0025188331492245197,
+      "missing_tables": [],
+      "extra_tables": [
+        "circuits",
+        "constructorResults",
+        "drivers",
+        "lapTimes"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 297,
+      "database_id": "student_club",
+      "full_compact_context_bytes": 12544,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "income"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "budget",
+        "event",
+        "expense",
+        "income",
+        "member"
+      ],
+      "retrieved_payload_bytes": 15740,
+      "raw_retrieval_packet_bytes": 15740,
+      "retrieved_context_bytes": 9293,
+      "context_ratio_to_full": 0.7408322704081632,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0016615421045571566,
+      "missing_tables": [],
+      "extra_tables": [
+        "budget",
+        "event",
+        "expense",
+        "member"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 298,
+      "database_id": "student_club",
+      "full_compact_context_bytes": 12544,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "budget",
+        "event"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "attendance",
+        "budget",
+        "event",
+        "expense",
+        "member"
+      ],
+      "retrieved_payload_bytes": 15404,
+      "raw_retrieval_packet_bytes": 15404,
+      "retrieved_context_bytes": 8965,
+      "context_ratio_to_full": 0.7146843112244898,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0016347088385373354,
+      "missing_tables": [],
+      "extra_tables": [
+        "attendance",
+        "expense",
+        "member"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 299,
+      "database_id": "student_club",
+      "full_compact_context_bytes": 12544,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "budget",
+        "event"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "budget",
+        "event",
+        "expense"
+      ],
+      "retrieved_payload_bytes": 10767,
+      "raw_retrieval_packet_bytes": 10767,
+      "retrieved_context_bytes": 5986,
+      "context_ratio_to_full": 0.47720025510204084,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0009709580335766077,
+      "missing_tables": [],
+      "extra_tables": [
+        "expense"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 301,
+      "database_id": "student_club",
+      "full_compact_context_bytes": 12544,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "budget",
+        "expense",
+        "member"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "attendance",
+        "expense",
+        "income",
+        "member"
+      ],
+      "retrieved_payload_bytes": 12860,
+      "raw_retrieval_packet_bytes": 12860,
+      "retrieved_context_bytes": 7233,
+      "context_ratio_to_full": 0.5766103316326531,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0013348748907446861,
+      "missing_tables": [
+        "budget"
+      ],
+      "extra_tables": [
+        "attendance",
+        "income"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 319,
+      "database_id": "student_club",
+      "full_compact_context_bytes": 12544,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "attendance",
+        "event"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "attendance",
+        "budget",
+        "event",
+        "expense"
+      ],
+      "retrieved_payload_bytes": 13265,
+      "raw_retrieval_packet_bytes": 13265,
+      "retrieved_context_bytes": 7100,
+      "context_ratio_to_full": 0.5660076530612245,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.001450875075533986,
+      "missing_tables": [],
+      "extra_tables": [
+        "budget",
+        "expense"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 326,
+      "database_id": "student_club",
+      "full_compact_context_bytes": 12544,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "budget",
+        "expense"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "attendance",
+        "budget",
+        "event",
+        "expense",
+        "income",
+        "major",
+        "member"
+      ],
+      "retrieved_payload_bytes": 20135,
+      "raw_retrieval_packet_bytes": 20135,
+      "retrieved_context_bytes": 11421,
+      "context_ratio_to_full": 0.9104751275510204,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0025891249533742666,
+      "missing_tables": [],
+      "extra_tables": [
+        "attendance",
+        "event",
+        "income",
+        "major",
+        "member"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 331,
+      "database_id": "student_club",
+      "full_compact_context_bytes": 12544,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "major",
+        "member"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "attendance",
+        "expense",
+        "major",
+        "member"
+      ],
+      "retrieved_payload_bytes": 11857,
+      "raw_retrieval_packet_bytes": 11857,
+      "retrieved_context_bytes": 6795,
+      "context_ratio_to_full": 0.5416932397959183,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0012286659330129623,
+      "missing_tables": [],
+      "extra_tables": [
+        "attendance",
+        "expense"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 333,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "hero_power",
+        "publisher",
+        "superhero",
+        "superpower"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "attribute",
+        "hero_attribute",
+        "hero_power",
+        "superhero",
+        "superpower"
+      ],
+      "retrieved_payload_bytes": 13795,
+      "raw_retrieval_packet_bytes": 13795,
+      "retrieved_context_bytes": 7286,
+      "context_ratio_to_full": 0.7272182852580098,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0014628330245614052,
+      "missing_tables": [
+        "publisher"
+      ],
+      "extra_tables": [
+        "attribute",
+        "hero_attribute"
+      ],
+      "required_table_count": 4,
+      "matched_required_table_count": 3,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 340,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "colour",
+        "gender",
+        "superhero"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "alignment",
+        "colour",
+        "gender",
+        "hero_attribute",
+        "superhero"
+      ],
+      "retrieved_payload_bytes": 13289,
+      "raw_retrieval_packet_bytes": 13289,
+      "retrieved_context_bytes": 6875,
+      "context_ratio_to_full": 0.68619622716838,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0014288751408457756,
+      "missing_tables": [],
+      "extra_tables": [
+        "alignment",
+        "hero_attribute"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 3,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 346,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "alignment",
+        "superhero"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "alignment",
+        "colour",
+        "gender",
+        "superhero"
+      ],
+      "retrieved_payload_bytes": 11408,
+      "raw_retrieval_packet_bytes": 11408,
+      "retrieved_context_bytes": 5829,
+      "context_ratio_to_full": 0.5817945902784709,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0012405409943312407,
+      "missing_tables": [],
+      "extra_tables": [
+        "colour",
+        "gender"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 353,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "gender",
+        "hero_power",
+        "race",
+        "superhero"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "hero_power",
+        "superhero",
+        "superpower"
+      ],
+      "retrieved_payload_bytes": 9800,
+      "raw_retrieval_packet_bytes": 9800,
+      "retrieved_context_bytes": 5617,
+      "context_ratio_to_full": 0.560634793891606,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.000935249961912632,
+      "missing_tables": [
+        "gender",
+        "race"
+      ],
+      "extra_tables": [
+        "superpower"
+      ],
+      "required_table_count": 4,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 354,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "hero_power",
+        "superpower"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "hero_power",
+        "superhero",
+        "superpower"
+      ],
+      "retrieved_payload_bytes": 9800,
+      "raw_retrieval_packet_bytes": 9800,
+      "retrieved_context_bytes": 5617,
+      "context_ratio_to_full": 0.560634793891606,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0009663340169936419,
+      "missing_tables": [],
+      "extra_tables": [
+        "superhero"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 359,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "alignment",
+        "publisher",
+        "superhero"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "alignment",
+        "colour",
+        "gender",
+        "superhero"
+      ],
+      "retrieved_payload_bytes": 11403,
+      "raw_retrieval_packet_bytes": 11403,
+      "retrieved_context_bytes": 5829,
+      "context_ratio_to_full": 0.5817945902784709,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0012231250293552876,
+      "missing_tables": [
+        "publisher"
+      ],
+      "extra_tables": [
+        "colour",
+        "gender"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 362,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "race",
+        "superhero"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "alignment",
+        "colour",
+        "gender",
+        "race",
+        "superhero"
+      ],
+      "retrieved_payload_bytes": 13304,
+      "raw_retrieval_packet_bytes": 13304,
+      "retrieved_context_bytes": 6390,
+      "context_ratio_to_full": 0.6377882024154107,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0019311250653117895,
+      "missing_tables": [],
+      "extra_tables": [
+        "alignment",
+        "colour",
+        "gender"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 364,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "attribute",
+        "hero_attribute",
+        "hero_power",
+        "superhero",
+        "superpower"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "attribute",
+        "hero_attribute",
+        "hero_power",
+        "superhero",
+        "superpower"
+      ],
+      "retrieved_payload_bytes": 13796,
+      "raw_retrieval_packet_bytes": 13796,
+      "retrieved_context_bytes": 7286,
+      "context_ratio_to_full": 0.7272182852580098,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0014862499665468931,
+      "missing_tables": [],
+      "extra_tables": [],
+      "required_table_count": 5,
+      "matched_required_table_count": 5,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 371,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "alignment",
+        "gender",
+        "superhero"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "alignment",
+        "colour",
+        "gender",
+        "hero_attribute",
+        "superhero"
+      ],
+      "retrieved_payload_bytes": 13934,
+      "raw_retrieval_packet_bytes": 13934,
+      "retrieved_context_bytes": 6977,
+      "context_ratio_to_full": 0.696376883920551,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0015817908570170403,
+      "missing_tables": [],
+      "extra_tables": [
+        "colour",
+        "hero_attribute"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 3,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 378,
+      "database_id": "superhero",
+      "full_compact_context_bytes": 10019,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "alignment",
+        "publisher",
+        "superhero"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "alignment",
+        "colour",
+        "gender",
+        "superhero"
+      ],
+      "retrieved_payload_bytes": 11425,
+      "raw_retrieval_packet_bytes": 11425,
+      "retrieved_context_bytes": 5836,
+      "context_ratio_to_full": 0.5824932628006787,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0014355829916894436,
+      "missing_tables": [
+        "publisher"
+      ],
+      "extra_tables": [
+        "colour",
+        "gender"
+      ],
+      "required_table_count": 3,
+      "matched_required_table_count": 2,
+      "all_required_covered": false
+    },
+    {
+      "question_id": 387,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 14188,
+      "raw_retrieval_packet_bytes": 14188,
+      "retrieved_context_bytes": 8886,
+      "context_ratio_to_full": 1.0716353111432706,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0015306249260902405,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 393,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 13478,
+      "raw_retrieval_packet_bytes": 13478,
+      "retrieved_context_bytes": 8787,
+      "context_ratio_to_full": 1.0596960926193921,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0016132080927491188,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 397,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 14134,
+      "raw_retrieval_packet_bytes": 14134,
+      "retrieved_context_bytes": 8885,
+      "context_ratio_to_full": 1.0715147129763627,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0014924169518053532,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 398,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 14209,
+      "raw_retrieval_packet_bytes": 14209,
+      "retrieved_context_bytes": 8889,
+      "context_ratio_to_full": 1.0719971056439943,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0016448330134153366,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 400,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 13622,
+      "raw_retrieval_packet_bytes": 13622,
+      "retrieved_context_bytes": 8799,
+      "context_ratio_to_full": 1.0611432706222865,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0015853748191148043,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 402,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 12958,
+      "raw_retrieval_packet_bytes": 12958,
+      "retrieved_context_bytes": 8699,
+      "context_ratio_to_full": 1.0490834539315002,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.001292959088459611,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination",
+        "Laboratory"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 409,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Examination"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 14215,
+      "raw_retrieval_packet_bytes": 14215,
+      "retrieved_context_bytes": 8900,
+      "context_ratio_to_full": 1.0733236854799808,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0015394999645650387,
+      "missing_tables": [],
+      "extra_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 412,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Examination",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 13617,
+      "raw_retrieval_packet_bytes": 13617,
+      "retrieved_context_bytes": 8800,
+      "context_ratio_to_full": 1.0612638687891944,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0014404579997062683,
+      "missing_tables": [],
+      "extra_tables": [
+        "Laboratory"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 414,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 12872,
+      "raw_retrieval_packet_bytes": 12872,
+      "retrieved_context_bytes": 8688,
+      "context_ratio_to_full": 1.0477568740955137,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.001649957848712802,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 418,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 13554,
+      "raw_retrieval_packet_bytes": 13554,
+      "retrieved_context_bytes": 8793,
+      "context_ratio_to_full": 1.0604196816208393,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0014828750863671303,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 422,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 13626,
+      "raw_retrieval_packet_bytes": 13626,
+      "retrieved_context_bytes": 8804,
+      "context_ratio_to_full": 1.0617462614568258,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.001457249978557229,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination",
+        "Patient"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 426,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 14200,
+      "raw_retrieval_packet_bytes": 14200,
+      "retrieved_context_bytes": 8886,
+      "context_ratio_to_full": 1.0716353111432706,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0017053750343620777,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 428,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 11260,
+      "raw_retrieval_packet_bytes": 11260,
+      "retrieved_context_bytes": 6806,
+      "context_ratio_to_full": 0.8207911239749156,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0012760830577462912,
+      "missing_tables": [],
+      "extra_tables": [
+        "Patient"
+      ],
+      "required_table_count": 1,
+      "matched_required_table_count": 1,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 430,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 14253,
+      "raw_retrieval_packet_bytes": 14253,
+      "retrieved_context_bytes": 8889,
+      "context_ratio_to_full": 1.0719971056439943,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.001622459152713418,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 435,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 13560,
+      "raw_retrieval_packet_bytes": 13560,
+      "retrieved_context_bytes": 8786,
+      "context_ratio_to_full": 1.0595754944524842,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.001491165952757001,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 438,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 13539,
+      "raw_retrieval_packet_bytes": 13539,
+      "retrieved_context_bytes": 8784,
+      "context_ratio_to_full": 1.0593342981186686,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0016754157841205597,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 443,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 12958,
+      "raw_retrieval_packet_bytes": 12958,
+      "retrieved_context_bytes": 8699,
+      "context_ratio_to_full": 1.0490834539315002,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0013817499857395887,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 463,
+      "database_id": "thrombosis_prediction",
+      "full_compact_context_bytes": 8292,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "Examination",
+        "Laboratory",
+        "Patient"
+      ],
+      "retrieved_payload_bytes": 14173,
+      "raw_retrieval_packet_bytes": 14173,
+      "retrieved_context_bytes": 8880,
+      "context_ratio_to_full": 1.0709117221418234,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0016423750203102827,
+      "missing_tables": [],
+      "extra_tables": [
+        "Examination"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 469,
+      "database_id": "toxicology",
+      "full_compact_context_bytes": 4720,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "bond",
+        "molecule"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "atom",
+        "bond",
+        "connected",
+        "molecule"
+      ],
+      "retrieved_payload_bytes": 10141,
+      "raw_retrieval_packet_bytes": 10141,
+      "retrieved_context_bytes": 4591,
+      "context_ratio_to_full": 0.9726694915254237,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0009859998244792223,
+      "missing_tables": [],
+      "extra_tables": [
+        "atom",
+        "connected"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 475,
+      "database_id": "toxicology",
+      "full_compact_context_bytes": 4720,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "atom",
+        "connected"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "atom",
+        "bond",
+        "connected",
+        "element",
+        "molecule"
+      ],
+      "retrieved_payload_bytes": 10716,
+      "raw_retrieval_packet_bytes": 10716,
+      "retrieved_context_bytes": 4875,
+      "context_ratio_to_full": 1.0328389830508475,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0011177081614732742,
+      "missing_tables": [],
+      "extra_tables": [
+        "bond",
+        "element",
+        "molecule"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 478,
+      "database_id": "toxicology",
+      "full_compact_context_bytes": 4720,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "atom",
+        "molecule"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "atom",
+        "bond",
+        "connected",
+        "molecule"
+      ],
+      "retrieved_payload_bytes": 9520,
+      "raw_retrieval_packet_bytes": 9520,
+      "retrieved_context_bytes": 4498,
+      "context_ratio_to_full": 0.9529661016949152,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0009260419756174088,
+      "missing_tables": [],
+      "extra_tables": [
+        "bond",
+        "connected"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 487,
+      "database_id": "toxicology",
+      "full_compact_context_bytes": 4720,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "atom",
+        "bond",
+        "connected",
+        "molecule"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "atom",
+        "bond",
+        "connected",
+        "molecule"
+      ],
+      "retrieved_payload_bytes": 8823,
+      "raw_retrieval_packet_bytes": 8823,
+      "retrieved_context_bytes": 4405,
+      "context_ratio_to_full": 0.9332627118644068,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0009628329426050186,
+      "missing_tables": [],
+      "extra_tables": [],
+      "required_table_count": 4,
+      "matched_required_table_count": 4,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 493,
+      "database_id": "toxicology",
+      "full_compact_context_bytes": 4720,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "atom",
+        "connected"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "atom",
+        "bond",
+        "connected",
+        "molecule"
+      ],
+      "retrieved_payload_bytes": 9529,
+      "raw_retrieval_packet_bytes": 9529,
+      "retrieved_context_bytes": 4501,
+      "context_ratio_to_full": 0.9536016949152543,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.000965791055932641,
+      "missing_tables": [],
+      "extra_tables": [
+        "bond",
+        "molecule"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    },
+    {
+      "question_id": 499,
+      "database_id": "toxicology",
+      "full_compact_context_bytes": 4720,
+      "reference_label_status": "resolved",
+      "required_tables": [
+        "atom",
+        "connected"
+      ],
+      "retrieval_status": "ok",
+      "retrieved_tables": [
+        "atom",
+        "bond",
+        "connected",
+        "molecule"
+      ],
+      "retrieved_payload_bytes": 9450,
+      "raw_retrieval_packet_bytes": 9450,
+      "retrieved_context_bytes": 4497,
+      "context_ratio_to_full": 0.9527542372881356,
+      "truncated": false,
+      "dropped_tables": [],
+      "retrieval_seconds": 0.0009999170433729887,
+      "missing_tables": [],
+      "extra_tables": [
+        "bond",
+        "molecule"
+      ],
+      "required_table_count": 2,
+      "matched_required_table_count": 2,
+      "all_required_covered": true
+    }
+  ]
+}

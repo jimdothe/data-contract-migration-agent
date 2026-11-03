@@ -1,0 +1,35 @@
+{
+  "event": "operator_phase_cap_worker_sigterm",
+  "utc": "2026-11-02T23:24:57.434877+00:00",
+  "parent_pid": 75798,
+  "worker_pid": 77374,
+  "validated_worker_state": "77374 75798 75798 /opt/homebrew/Cellar/python@3.11/3.11.15_1/Frameworks/Python.framework/Versions/3.11/Resources/Python.app/Contents/MacOS/Python -c from multiprocessing.spawn import spawn_main; spawn_main(tracker_fd=6, pipe_handle=8) --multiprocessing-fork",
+  "validated_parent_cwd": "/Users/jimhe/Documents/Data Contract Migration Agent RAG MCP/.runs/experiments/qwen-v3-20261102/workflow-snapshot.fbbYvE",
+  "reason": "Authorized phase wall cap; preserve saved outcomes and reserve fixed remaining holdout allowance",
+  "possible_unsaved_model_attempt": true,
+  "unsaved_usage": "unknown; not fabricated as a saved outcome",
+  "global_deadline_utc": "2026-11-02T23:52:00Z",
+  "phase_cap_requested_utc": "2026-11-02T23:24:30Z",
+  "actual_signal_delay_seconds": 27.434877,
+  "parent_exit_observed_utc": "2026-11-02T23:24:59.544106+00:00",
+  "process_group_termination_performed": false,
+  "recorded_at_utc": "2026-11-02 23:25:27 UTC",
+  "daemon_cancellation_evidence": {
+    "server_pid": 10745,
+    "log_path": "/Users/jimhe/.ollama/logs/server.log",
+    "request_log": "[GIN] 2026/11/02 - 15:24:57 | 500 | 50.495653709s | 127.0.0.1 | POST /api/chat",
+    "lines": [
+      "srv          stop: cancel task, id_task = 90575",
+      "slot      release: id  0 | task 90575 | stop processing: n_tokens = 3862, truncated = 0",
+      "srv  update_slots: all slots are idle"
+    ],
+    "tcp_evidence": "lsof -nP -iTCP:11434 showed only the Ollama listener and no established client connections after termination."
+  },
+  "saved_outcomes_preserved": true,
+  "partial_accuracy_reported": false,
+  "unsaved_attempt_retried": false,
+  "limitations": [
+    "Recorded usage remains a lower bound because interrupted unsaved work may have consumed unreported tokens.",
+    "The signal occurred after the requested phase cap because of tool/validation latency; the absolute 23:52 UTC experiment deadline was not extended."
+  ]
+}

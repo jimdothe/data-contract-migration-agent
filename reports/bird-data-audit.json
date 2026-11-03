@@ -1,0 +1,76 @@
+{
+  "dataset": "birdsql/bird_mini_dev",
+  "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "question_count": 500,
+  "database_count": 11,
+  "databases": [
+    {
+      "id": "california_schools",
+      "tables": 3,
+      "sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983",
+      "bytes": 11116544
+    },
+    {
+      "id": "card_games",
+      "tables": 6,
+      "sha256": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227",
+      "bytes": 261820416
+    },
+    {
+      "id": "codebase_community",
+      "tables": 8,
+      "sha256": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d",
+      "bytes": 481419264
+    },
+    {
+      "id": "debit_card_specializing",
+      "tables": 5,
+      "sha256": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691",
+      "bytes": 34635776
+    },
+    {
+      "id": "european_football_2",
+      "tables": 7,
+      "sha256": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536",
+      "bytes": 597754880
+    },
+    {
+      "id": "financial",
+      "tables": 8,
+      "sha256": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e",
+      "bytes": 71294976
+    },
+    {
+      "id": "formula_1",
+      "tables": 13,
+      "sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d",
+      "bytes": 22360064
+    },
+    {
+      "id": "student_club",
+      "tables": 8,
+      "sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77",
+      "bytes": 2641920
+    },
+    {
+      "id": "superhero",
+      "tables": 10,
+      "sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1",
+      "bytes": 237568
+    },
+    {
+      "id": "thrombosis_prediction",
+      "tables": 3,
+      "sha256": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00",
+      "bytes": 7327744
+    },
+    {
+      "id": "toxicology",
+      "tables": 5,
+      "sha256": "4df4094208e0799d5e5f0e2b5bc5c415cf87b1208ebaf8f4c14c7af445b682c5",
+      "bytes": 2678784
+    }
+  ],
+  "generated_benchmark_records": 0,
+  "references_available_only_to_evaluator": true
+}

@@ -1,0 +1,77 @@
+{
+  "event": "bird-v3-holdout-inference-stopped",
+  "session": 95789,
+  "exit_code": 2,
+  "stopped_utc": "2026-11-02T23:48:51Z",
+  "reason": "shared_deadline_before_next_question",
+  "baseline_saved": 12,
+  "agent_saved": 4,
+  "daemon_idle_verified_utc": "2026-11-02T23:48:59Z",
+  "daemon_idle_evidence": [
+    "lsof11434 listeneronly; no established clients",
+    "Ollama task104392 canceled; all slots idle"
+  ],
+  "hard_deadline_utc": "2026-11-02T23:52:00Z",
+  "additional_inference_authorized": false,
+  "recorded_at_utc": "2026-11-02 23:50:52 UTC",
+  "stop_mechanism": "Frozen runner declined to start the next question because the full195s reserve no longer fit; no manual holdout termination and no retry.",
+  "manual_holdout_termination": false,
+  "paired_accuracy_available": false,
+  "holdout_audit_path": "reports/bird-v3-holdout-final-audit.json",
+  "holdout_audit_sha256": "7f923c8144e26219839c49f94898ae7682891733e750a5b6d0a34fab2f5d68b6",
+  "profile_selection_path": "reports/bird-v3-profile-selection.json",
+  "profile_selection_sha256": "0979a69f7d4eff0dbc9b91b8aa2b03d116d9ea8b61aaf92b77c8932e2bb50c7a",
+  "unused_question_ids": [
+    21,
+    92,
+    134,
+    189,
+    220,
+    257,
+    285,
+    321,
+    335,
+    385,
+    391,
+    498
+  ],
+  "error_accounting": {
+    "single_pass": {
+      "recorded_final_output_truncated_runs": 0,
+      "recorded_trace_output_truncated_events": 0,
+      "unknown_usage_calls": 10
+    },
+    "agent": {
+      "recorded_final_output_truncated_runs": 0,
+      "recorded_trace_output_truncated_events": 0,
+      "unknown_usage_calls": 3
+    }
+  },
+  "global_recorded_usage_lower_bound": {
+    "embedding_input_tokens": 0,
+    "embedding_usage_unavailable_calls": 0,
+    "input_tokens": 13394,
+    "output_tokens": 1915,
+    "reported_run_seconds": 1337.271,
+    "total_inference_tokens": 15309,
+    "usage_unavailable_calls": 13
+  },
+  "daemon_cancellation_evidence": {
+    "server_pid": 10745,
+    "log_path": "/Users/jimhe/.ollama/logs/server.log",
+    "cancelled_task": 104392,
+    "request_finished_local_timestamp": "2026/11/02 - 15:48:51 -0800",
+    "last_lines": [
+      "srv          stop: cancel task, id_task = 104392",
+      "slot      release: id  0 | task 104392 | stop processing: n_tokens = 6310, truncated = 0",
+      "srv  update_slots: all slots are idle"
+    ],
+    "tcp_evidence": "At23:48:59UTC lsof -nP -iTCP:11434 showed only the Ollama listener; no established inference client connections."
+  },
+  "limitations": [
+    "Saved known-token totals are lower bounds because13 calls have unknown usage; unknown calls are not assigned invented token counts.",
+    "Recorded OUTPUT_TRUNCATED counts are zero; absent final responses for unknown-usage calls do not prove that server-side work could not eventually have truncated.",
+    "The completed baseline has a valid full12-question quality denominator; the4-outcome agent prefix has no accuracy or paired comparison.",
+    "No further inference calls are authorized under this completed measurement task; the global23:52UTC deadline was not extended."
+  ]
+}
