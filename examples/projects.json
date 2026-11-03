@@ -1,0 +1,13 @@
+{
+  "projects": [
+    {
+      "id": "customer-warehouse",
+      "project_root": "/absolute/path/to/customer-dbt-project",
+      "manifest": "target/manifest.json",
+      "catalog": "target/catalog.json",
+      "connection_env": "CUSTOMER_DATABASE_URL",
+      "dialect": "postgres",
+      "models": ["stg_subscriptions", "customer_revenue"]
+    }
+  ]
+}

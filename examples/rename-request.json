@@ -1,0 +1,9 @@
+{
+  "request_id": "review-customer-id-rename",
+  "project_id": "mrr001",
+  "schema_name": "main",
+  "table": "subscription_periods",
+  "column": "customer_id",
+  "kind": "rename",
+  "new_name": "subscriber_customer_id"
+}

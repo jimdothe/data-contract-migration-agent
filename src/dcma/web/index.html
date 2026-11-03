@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Contract Migration Agent</title>
+  <link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <aside>
+    <div class="brand"><span class="brand-mark">D</span><strong>Data Contract<br>Migration Agent</strong></div>
+    <div class="workspace-label">WORKSPACE</div><div class="nav-current">◈ &nbsp; Impact investigation</div>
+    <div class="aside-bottom"><span class="dot"></span> Local workspace<br><small>Read-only database access</small></div>
+  </aside>
+  <main>
+    <header><span>Workspace / Investigations</span><span class="badge">READ ONLY</span></header>
+    <section class="page-intro"><div class="eyebrow">DBT CHANGE-RISK REVIEW</div><h1>Know what changes downstream.</h1><p>Review source-column renames, type changes and nullability changes before planning a migration.</p></section>
+    <div class="scope-banner">Read-only assessment · No DDL, migration execution or automatic approval · Registered dbt models only</div>
+    <div class="layout">
+      <section class="panel request-panel">
+        <div class="panel-heading"><h2>New investigation</h2><span class="step-number">01</span></div>
+        <form id="request-form">
+          <label>Project<select id="project" required></select></label>
+          <p id="project-status" class="hint" aria-live="polite"></p>
+          <label>Source dataset<select id="source" required></select></label>
+          <label>Column<select id="column" required></select></label>
+          <div id="column-info" class="hint"></div>
+          <label>Proposed change<select id="kind"><option value="rename">Rename column</option><option value="type">Change data type</option><option value="nullability">Change nullability</option></select></label>
+          <label id="value-label">New column name<input id="new-value" placeholder="e.g. customer_key" required maxlength="128"></label>
+          <label id="nullable-label" hidden>New constraint<select id="nullable"><option value="true">Allow NULL values</option><option value="false">Require non-NULL values</option></select></label>
+          <label>Investigation strategy<select id="strategy"><option value="rules">Deterministic rules · no model / network</option><option value="workflow">Local model · staged evidence workflow</option><option value="react">Local model · adaptive investigation</option></select></label>
+          <p id="llm-status" class="hint"></p>
+          <details id="model-profile"><summary>Local model configuration</summary><dl id="profile-values" class="profile-values"></dl><p class="hint">Configuration is not a model-health check. Readiness and model identity are checked only for a consented model run. No download is initiated.</p></details>
+          <label class="check" id="consent-label" hidden><input type="checkbox" id="consent">For this run, allow the configured local model to receive the proposed change, selected model SQL, metadata and bounded source-profile statistics. No raw profile rows are sent.</label>
+          <button id="submit" type="submit">Investigate impact <span>↗</span></button>
+        </form>
+        <p class="fineprint">A completed investigation is not migration approval. Review the evidence, unresolved risks and required checks with a data engineer.</p>
+        <details><summary>Local access token</summary><label>Optional server token<input id="token" type="password" autocomplete="off" placeholder="Only if DCMA_TOKEN is configured"></label><button id="reconnect" type="button" class="secondary">Reconnect</button></details>
+      </section>
+      <section class="results-column">
+        <div class="panel report-panel">
+          <div class="panel-heading"><h2>Impact assessment</h2><span id="status" class="status">Ready</span></div>
+          <div id="empty-state"><div class="graph-glyph">◌ — ◇ — ◌</div><h3>Follow the change, not the guesswork.</h3><p>Select a source column to inspect downstream models, SQL usage, and supporting evidence.</p><div class="empty-tags"><span>dbt lineage</span><span>Column usage</span><span>SQL citations</span></div></div>
+          <div id="progress" aria-live="polite" hidden></div><div id="error" role="alert" hidden></div>
+          <div id="report" hidden>
+            <div id="review-summary" class="review-summary"><div id="review-verdict" class="eyebrow"></div><h3 id="review-action"></h3><p class="hint">Deterministic review of the assessment—not an independent AI opinion or execution permission.</p></div>
+            <p id="source-constraint-status" class="hint"></p>
+            <p id="change-summary" class="change-summary"></p>
+            <div id="metrics" class="metrics"></div><p id="conclusion"></p>
+            <section class="required-checks"><h3>Before a migration is approved</h3><ul id="required-checks"></ul></section>
+            <div id="findings"></div>
+            <details class="limitations"><summary>Coverage, uncertainty and provenance</summary><ul id="limitations"></ul><dl id="provenance" class="profile-values"></dl></details>
+            <details><summary>Investigation trace and budgets</summary><dl id="run-metrics" class="profile-values"></dl><ol id="trace"></ol></details>
+            <button type="button" id="download" class="secondary">Download assessment + review JSON ↓</button>
+          </div>
+        </div>
+        <div class="panel history-panel"><div class="panel-heading"><h2>Recent investigations</h2><span class="muted">Local history</span></div><div id="history"><p class="hint">No investigations yet.</p></div></div>
+      </section>
+    </div>
+    <footer>Evidence-backed change review <span>DuckDB validated · PostgreSQL integration not verified · dbt artifacts</span></footer>
+  </main>
+</body>
+</html>
