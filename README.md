@@ -1,75 +1,254 @@
 # Data Contract Migration Agent
 
-Assess how a proposed source-column rename, type change, or nullability change affects downstream dbt datasets. Each assessment will identify affected models, explain their SQL usage, and cite dependency paths and source files.
+[![Integration checks](https://github.com/jimdothe/data-contract-migration-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/jimdothe/data-contract-migration-agent/actions/workflows/ci.yml)
 
-Phases 1 and 2 provide the investigation contract, two benchmark-derived DuckDB environments, and an independent evaluator. Agent reasoning, database connection management, an API, and a web interface belong to later phases.
+Assess the downstream risk of a proposed source-column **rename, type change or
+nullability change** before an engineer deploys it. The agent inspects registered
+dbt lineage, compiled SQL, schema-only counterfactual checks and read-only source
+constraint checks, then returns model-level findings with dependency paths,
+source citations and explicit uncertainty.
 
-## Start the benchmark environment
+This is a **read-only change-risk assessment tool**, not a migration executor.
+The validated local environment is DuckDB. A PostgreSQL read-only adapter exists
+but live PostgreSQL integration and snapshot-wide consistency remain unverified.
 
-Install [uv](https://docs.astral.sh/uv/), then run these commands from this repository:
+For a quick review, start with the [five-minute demo](docs/portfolio.md),
+[measured results and limitations](reports/migration-refocus.md), and
+[development guide](docs/development.md). The main product is migration-risk
+assessment; the BIRD text-to-SQL work is a separate auxiliary experiment.
+
+## Main workflow
+
+```text
+Proposed contract change
+  -> strict request and dbt/source consistency validation
+  -> complete registered-model lineage and column-usage investigation
+  -> conservative rules + isolated schema-only binding for rename/type changes
+  -> registered read-only current-value comparison where policy permits widening
+  -> current-source NOT NULL check when tightening nullability
+  -> optional local LLM explanation with cited evidence
+  -> validated assessment and deterministic engineer-review gate
+```
+
+| Finding | Meaning | Review consequence |
+| --- | --- | --- |
+| confirmed_breaking | A supported failure mechanism was identified | Block and resolve findings |
+| potentially_breaking | Permitted values or changed behavior can affect consumers | Engineer review required |
+| unknown | SQL, lineage, conversion or profiling evidence is incomplete | Engineer review required |
+| compatible | No impact identified within the inspected scope/assumptions | Still requires deployment checks; never execution approval |
+
+Review summaries are deterministic application policy, not a second LLM, an
+execution oracle or proof of production safety. Unknown must not become safe.
+The source-constraint gate is separate from model counts: an existing source NULL
+blocks a NOT NULL change even if every registered model is independent and
+compatible. A missing, malformed or incomplete source check requires review.
+
+## What the checks establish
+
+For supported DuckDB rename/type changes, the agent constructs **private, empty
+in-memory catalogs** for the baseline and proposed source schema, then uses
+`DESCRIBE` to bind registered compiled model SQL. Baseline output names, order
+and types must first match the registered catalog; an invalid baseline is not
+attributed to the proposed change. No customer rows are copied, no model query
+results are generated from customer data and no customer DDL is applied.
+
+The check distinguishes an actual binding failure from a changed output contract.
+A changed output name/type does not mean the parent SQL failed to build or that
+every child breaks. Descendants are checked against the resulting parent schema.
+Successful binding alone does not prove value equality, cast feasibility,
+NULL behavior or production safety. Unsupported constructs remain unknown.
+
+The default per-project policy can accept **verified lossless signed integer
+widening for the current snapshot** only after completed output-schema and
+current-value checks. This is not blanket approval of integer/type changes,
+decimal conversions, future values or fixed external type contracts. Set the
+server-side project field `allow_lossless_integer_widening` to `false` for strict
+output-contract review. The selected policy is visible in the UI and saved with
+the run; the browser cannot override it.
+
+The value probe is distinct from `DESCRIBE`: it runs allowlisted registered
+queries read-only against current rows, comparing original/counterfactual results
+with bidirectional `EXCEPT ALL` inside the database. It applies no migration or
+customer DDL and copies no source rows. Only completion/difference facts—not raw
+result rows—are exposed to the application/model. Incomplete checks do not
+establish equality, and current equality is not a production-safety guarantee.
+
+NULL inspection is a separate, fixed **read-only query** against the current
+source. The existing bounded sample is still reported as a sample. A completed
+`EXISTS(... WHERE column IS NULL ...)` check can establish current absence or
+find a violation beyond that sample; it returns only a Boolean and count lower
+bound, never source rows. Timeout/resource failure is incomplete, not clean.
+Neither result proves future ingestion compatibility.
+
+## Run locally without a model
 
 ```sh
 uv sync --locked
+# First-time fixture setup downloads original upstream data; it makes no LLM calls.
 uv run python -m dcma.acquire
 uv run python -m dcma.prepare
-uv run python -m dcma.oracle
-uv run pytest -q
-uv run ruff check src tests
+uv run dcma investigate --request examples/rename-request.json --strategy rules
+uv run dcma serve --port 8863
 ```
 
-Acquisition downloads the approximately 378 MB starting-database archive linked by Spider 2.0-DBT, extracts only the selected databases, verifies recorded SHA256 checksums, and retrieves the selected project files at a pinned Git revision. No cloud database, LLM account, Docker daemon, or GPU is required. Generated databases and runtime files are ignored by Git.
+Open <http://127.0.0.1:8863>. Select the project, source column and proposed change.
+The rules strategy works without a model service or API key. Inspect risk counts,
+dependency paths, SQL citations, source-constraint status, required checks,
+limitations, traces and history. JSON exports retain structured verification
+checks alongside the assessment, review and run metrics. Per-model expandable
+verification separates binding/output-contract facts from recorded current-value
+comparison facts. Missing historical checks are not treated as successful.
+No customer databases are altered. First-time setup and cached integrity checks
+are documented in [the migration environment guide](docs/legacy-migration.md).
 
-`prepare` builds source-only databases, runs dbt builds and upstream tests, and generates `manifest.json` and `catalog.json`. Completed baselines are reused only after their integrity and preparation scope are checked. An interrupted preparation fails explicitly rather than overwriting an existing directory; preserve that directory under `.runs/` before retrying.
+## Optional local Qwen explanations
 
-## Selected benchmark scope
-
-| Project | Source data | Executable models |
-| --- | --- | --- |
-| `tpch001` | Original `lineitem`, `orders`, `supplier`, and `part` tables | `order_line_items`, `monthly_return_revenue`, `SUPPLIER_RETURNS` |
-| `mrr001` | Original `subscription_periods` table | `util_months`, `customer_revenue_by_month`, `customer_churn_month` |
-
-Data and SQL come from [Spider 2.0-DBT](https://github.com/xlang-ai/Spider2/tree/cafb867313aab4e674652054198f383cf4018943/spider2-dbt), revision `cafb867313aab4e674652054198f383cf4018943`.
-
-The incomplete final `mrr.sql` is excluded, along with the prebuilt result tables bundled in the starting MRR database. No replacement MRR calculation is invented. The prepared TPCH supplier report adds stable tie-break keys; the MRR date spine uses a fixed cutoff. Every included source file and preparation change is fingerprinted in the baseline provenance.
-
-These are project-authored impact-analysis cases on benchmark data, not original Spider tasks or official Spider leaderboard scores. The 12 cases are development fixtures, not a held-out generalization benchmark.
-
-## Files and outputs
-
-- [Version one specification](docs/v1-spec.md): supported behavior and investigation contract.
-- [Evaluation plan](docs/evaluation-plan.md): cases, ground truth, metrics, and limitations.
-- [Benchmark environment](docs/benchmark-environment.md): exact source locations and preparation decisions.
-- `benchmarks/selection.json`: selected projects and pinned revision.
-- `benchmarks/environment.json`: executable subgraphs and preparation recipe.
-- `benchmarks/cases.json`: evaluator-only requests, expected labels, and observations.
-- `schemas/`: generated JSON Schemas for requests and assessments.
-- `reports/`: source checksums, baseline build evidence, and execution-oracle results.
-- `.data/baselines/<project>/`: local databases, prepared dbt projects, and generated metadata.
-- `.runs/`: disposable execution and evaluator control outputs.
-
-## Use the evaluator
+Use a trusted local Ollama service with an already installed model. This project
+does not download a model or silently fall back to a paid provider.
 
 ```sh
-uv run python -m dcma.oracle --case mrr-nullability-relax
-uv run python -m dcma.evaluate --reports path/to/assessments.json
+export DCMA_PROVIDER=ollama
+export OLLAMA_MODEL=qwen3:8b
+export OLLAMA_HOST=http://127.0.0.1:11434
+uv run dcma investigate --request examples/rename-request.json \
+  --strategy workflow --provider ollama --model qwen3:8b
+uv run dcma serve --port 8863
 ```
 
-Assessments must be a JSON array matching `schemas/assessment.schema.json`, with one report for each case. Missing cases count as failures. The scorer checks classifications, provenance, coverage, authentic SQL citations, and valid dependency paths. Citation authenticity does not establish that every natural-language explanation is correct.
+Both the staged `workflow` and adaptive `react` strategy use strict typed decisions
+and the same read-only allowlisted tools. The UI requires per-run model-data
+consent. Local model configuration is reported without making a model call.
+Model availability is checked only for a consented run.
 
-After running tests, `.runs/evaluator-controls/correct.json` contains label-supplied control reports for exercising the scorer. They are not agent predictions:
+Final risk labels must agree with conservative mechanical analysis. The model
+explains mechanisms and selects authentic source evidence; it cannot override
+unknowns, invent a dependency path, approve a deployment or execute a migration.
+Local-model integration has offline protocol/regression coverage; no new live
+Qwen migration-risk accuracy is claimed.
+
+Default migration-local settings: 16,384 allocated context tokens, thinking off,
+2,400 output tokens/request, 90 seconds/request, 180 seconds/investigation and
+60,000 total reported tokens. These are **unmeasured migration defaults**, not
+the profile or scores from the separate BIRD analytics experiments.
+Use `uv run dcma investigate --help` for explicit context, provider and budget options.
+The app reads exported process variables; it does not automatically load `.env`.
+
+## Evidence retrieval and MCP
+
+Migration evidence retrieval is **lineage-first**: every registered model is
+inspected before source-line selection. Compaction keeps every model's policy
+finding, path, usage/uncertainty and authentic citations. If mandatory coverage
+does not fit, it fails explicitly rather than quietly dropping a consumer.
+Per-model `schema_check` facts retain binding status, output-contract changes
+and the separate `build_failed` flag when the schema probe ran. Retrieval cannot
+turn a changed output contract into a fabricated parent build failure.
+When performed, separate typed `value_check` facts retain completion and
+difference Booleans with sanitized reasons, never customer result rows.
+No dense embeddings or vector service is required. Full evidence remains an
+explicit comparison option; retrieval has no demonstrated accuracy gain.
+
+An optional official-SDK stdio MCP server exposes registered migration inspection
+and deterministic assessment tools, not the analytics agent's SQL execution tools:
 
 ```sh
-uv run python -m dcma.evaluate --reports .runs/evaluator-controls/correct.json
+uv sync --locked --extra mcp
+uv run --extra mcp dcma-mcp
+# For a registered customer project:
+uv run --extra mcp dcma-mcp --config /absolute/path/projects.json
 ```
 
-## Development sequence
+Tools include schema inspection, lineage, column tracing, source SQL, compact
+evidence and `assess_change`. Source counts, the complete current-source NOT NULL
+predicate and implicit registered current-value comparisons require separate
+operator opt-in (`--allow-source-profile`). Without it, eligible default-policy
+integer-to-BIGINT assessments/retrieval are rejected before a value query, while
+metadata-only tools and strict-policy widening review remain available. Project
+policy and source-read capabilities are discoverable through `list_projects`.
+No raw rows, arbitrary SQL, file browser,
+connection-string input, model generation or migration execution tool exists.
+Built-in CLI/UI calls the same inspection components directly, not through MCP.
 
-1. Investigation contract and boundaries.
-2. Reproducible benchmark environment and independent evaluator.
-3. Read-only investigation tools.
-4. Agent workflow and CLI.
-5. Comparative agent evaluation and held-out projects.
-6. Application backend and database adapters.
-7. Web interface.
+## Register existing customer dbt metadata
 
-See [third-party provenance](THIRD_PARTY.md) before redistributing upstream files or data.
+Use [examples/projects.json](examples/projects.json) with the project's existing
+compiled `target/manifest.json`, `target/catalog.json`, source SQL and a server-side
+connection environment variable. Then run:
+
+```sh
+uv run dcma serve --config /absolute/path/projects.json --port 8863
+```
+
+The browser selects registered IDs; it never receives or saves connection
+strings. The app does not execute dbt macros, upload arbitrary projects, connect
+to production from the browser or apply DDL. See [security boundaries](docs/security.md).
+
+## Verification and evaluation
+
+```sh
+uv run --extra mcp pytest -q
+uv run ruff check src tests scripts
+uv run ruff format --check src tests scripts
+node --check src/dcma/web/app.js
+uv run python -m dcma.benchmark --strategy rules \
+  --output .runs/migration-rules-new-run.json
+```
+
+Tests establish software behavior, not risk-prediction accuracy. Migration
+evaluation measures exact assessment success, impact precision/recall, false-safe
+findings, unknowns, source-evidence validity and coverage. The evaluator can alter
+**disposable copies only** to establish outcomes; runtime inspection cannot.
+
+Existing migration suites contain 12 development cases and a separate frozen
+320-case expansion. Their SQL/data come from Spider2-DBT, but migration requests
+and execution-derived labels are project-authored—not original Spider tasks or
+official leaderboard scores. No new benchmark questions or labels are generated
+by the migration refocus. Old reports are preserved. The current default accepts
+only verified lossless current-snapshot signed integer widening, while projects
+can opt out for strict output-contract review. Record that policy with every
+measurement; do not reuse a score from a different source/policy configuration.
+See the [migration focus report](reports/migration-refocus.md).
+
+Current rules checkpoint: **289/320 exact migration assessments (90.3%)** and
+**1,295/1,340 model classifications (96.6%)**, with zero known-breaking impacts
+labeled compatible. Five compatible findings have unknown reference labels.
+This is a tuned, project-authored catalog result, not unseen customer validation
+or independent LLM accuracy; see the report for split scores and policy provenance.
+
+## Scope and limitations
+
+- dbt paths are model-level; column tracing is conservative and not complete
+  cross-dialect lineage. Unsupported constructs and missing graph edges remain unknown.
+- Supported tracing includes explicit static, single-value DuckDB `UNPIVOT`
+  columns, duplicate/cardinality dependencies through `DISTINCT`, `GROUP BY ALL`
+  and derived `COUNT(*)`, and named-window controls. Physical table references
+  must resolve uniquely; ambiguous identities and subquery/parameter
+  `LIMIT`/`OFFSET` remain unknown. Ordinary `PIVOT`, dynamic and multi-value
+  `UNPIVOT` are outside supported coverage.
+- Schema-only binding supports allowlisted DuckDB syntax, including narrowly
+  recognized bounded literal integer series and source-independent literal
+  date-spine recursion. General recursive SQL, dynamic table functions, external
+  files and unregistered relations are not supported.
+- Non-dbt consumers, production ingestion, dashboards and external services are
+  outside the registered scope unless explicitly integrated later.
+- Source profiles remain bounded samples. Only a completed full-source NULL
+  predicate establishes current absence; neither samples nor that predicate
+  prove future ingestion or migration safety.
+- Citations prove source authenticity, not the semantic entailment of an explanation.
+- No automated dbt patching, migration execution, remote multi-tenant deployment
+  or production-readiness claim is made.
+
+## Preserved auxiliary analytics experiment
+
+The BIRD read-only text-to-SQL implementation remains under `src/dcma/nlq/`, with
+its `bird-agent` and `bird-agent-mcp` entry points and unchanged data/results.
+It is **not** the migration-risk product, and BIRD result-match EX is **not**
+migration-risk accuracy. See [analytics architecture](docs/bird-project.md),
+[its frozen measurements](reports/bird-v3-measurement.md) and
+[metadata RAG/MCP](docs/rag-mcp.md). No new analytics/model experiments are started
+as part of this refocus.
+
+Further detail: [specification](docs/v1-spec.md),
+[implementation status](docs/implementation-status.md),
+[migration architecture](docs/migration-workflow.md),
+[portfolio walkthrough](docs/portfolio.md), [evaluation policy](docs/evaluation-plan.md),
+[third-party provenance](THIRD_PARTY.md).
