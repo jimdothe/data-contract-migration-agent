@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "dataset": "birdsql/bird_mini_dev",
+  "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "release": "2026 update / Mini-Dev 1024",
+  "dialect": "sqlite",
+  "expected_questions": 500,
+  "license": "CC-BY-SA-4.0",
+  "source_policy": "Download publisher artifacts verbatim. No generated questions, data, gold SQL, dbt metadata, or migration labels.",
+  "files": {
+    "README.md": "ca606afa71af7ed78b6cb72dccb9108d28ff8e3eaefc521cec044337b5e2d639",
+    "data/manifest.json": "66ddb0e39e4ee6a443abff8e8f915674ec1602a36e9f1c763f4750414bcf4611",
+    "data/mini_dev_sqlite.jsonl": "926af2a0d1b47e5d0d15a7aa8a34d4721007f4550a881555b6a89496b54a2606",
+    "baseline_inference/schemas/sqlite.json": "5176e324a72e80a8a37a12285596d123e0ba6c310dceaa9f13a1e413ee88ff5b",
+    "baseline_inference/prompt_template.txt": "62b75a140957583fb04f9cfa8962f704332f3e3cb437ddd2784783e9ee7b176a"
+  },
+  "database_source": {
+    "repository": "3036197201/bird-mini-dev-sqlite",
+    "source_url": "https://hub.docker.com/r/3036197201/bird-mini-dev-sqlite",
+    "policy": "Extract only publisher seed.sqlite from digest-pinned OCI data layers; do not run image scripts or create substitute rows.",
+    "images": {
+      "toxicology": {
+        "tag": "harbor-minidev1024-r1-toxicology-4df4094208e0-1e876b3a",
+        "image_index_digest": "sha256:45cd9fe1cf8a131af3bc009e30092864c30038c0981c47a75616f982ac0feaa8",
+        "image_manifest_digest": "sha256:e20f6303e7cac2b67b3762f2bbb67ba0db84231cea4e513306a19fa957187944",
+        "layer_digest": "sha256:dfa769ba787e8003e444ba2019bcbfa097c78d83aaaefcf55edd08f0a50819d0",
+        "layer_bytes": 653334,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "4df4094208e0799d5e5f0e2b5bc5c415cf87b1208ebaf8f4c14c7af445b682c5"
+      },
+      "thrombosis_prediction": {
+        "tag": "harbor-minidev1024-r1-thrombosis_prediction-87583183c3dc-1e876b3a",
+        "image_index_digest": "sha256:78c9cac364191a9f69541816094b96a3283135bfd3b48117b93b9f9e156f34aa",
+        "image_manifest_digest": "sha256:fe7374bcc52aa57868f4ab6616b0438d0a8caf0b0c2ad30f5fdea7e5f0bc35c8",
+        "layer_digest": "sha256:c9007761505cc68325aec6a284e7faa90c4d9d146a24c258044110476b973ea8",
+        "layer_bytes": 3049532,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "87583183c3dc472fba04de702965560a9d7c0a548836613f242317e0eeb83f00"
+      },
+      "superhero": {
+        "tag": "harbor-minidev1024-r1-superhero-75e94a2c3236-1e876b3a",
+        "image_index_digest": "sha256:047c2c31643ccd07381777b7ceecccf7074a5735cad564c586cbfbca9aee99c2",
+        "image_manifest_digest": "sha256:ca4a6df83866ab8e03111a7c16d06f2b6f653df788a3bdb8755c5de002e011be",
+        "layer_digest": "sha256:bf11d2ad5ab8d00e1c111bd2239f180e9e22472709870e580f6a8840513f55d8",
+        "layer_bytes": 105380,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "75e94a2c3236ee3bb2c01fb97a1c4b4c1c269bcefd4eab1d04be323d2d0825b1"
+      },
+      "student_club": {
+        "tag": "harbor-minidev1024-r1-student_club-eb89bcfe97ee-1e876b3a",
+        "image_index_digest": "sha256:a62c4a2ba595b800a0200194495327e80cd7874a83f7a2b1c0b95fdb65e7f385",
+        "image_manifest_digest": "sha256:899494ce775e8a4e547ff005e2c2aa126da0152e8272e864d92dd65b0c2e7ad8",
+        "layer_digest": "sha256:81f8874ee6d00791217056c3157794740e3c3ffda581b866a1c2089c8dff3b6f",
+        "layer_bytes": 618325,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "eb89bcfe97eefa386a27904ec5aa15159811a7eac894ec659a36e48fa9f76b77"
+      },
+      "formula_1": {
+        "tag": "harbor-minidev1024-r1-formula_1-79770caf9667-1e876b3a",
+        "image_index_digest": "sha256:25d76864a497cafdc8e58aaec7553107b82a28cd0edbfea4f3369a86e7c4addd",
+        "image_manifest_digest": "sha256:f7e03a95d74096f127c931645cd4988a1ddbe2de3f4b772d74a30b6df4d496f9",
+        "layer_digest": "sha256:67c5058c0fe3f62e3bb51968bdf60e7801270241d94adeed4d46f61d518891a6",
+        "layer_bytes": 9811016,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "79770caf966707e35516fa566e24b40ae515c74ec1ec4631235245645b87b24d"
+      },
+      "european_football_2": {
+        "tag": "harbor-minidev1024-r1-european_football_2-f72f5c9b9903-1e876b3a",
+        "image_index_digest": "sha256:630db78e1d9d7f1259ecd9a97a3fff99932b24d075a349c8745f5f1a2f16b9d9",
+        "image_manifest_digest": "sha256:b1a187d7491e4cd5ef1f0f428b2d9e88b69d8662fd11627f79f7583ff200d2be",
+        "layer_digest": "sha256:1001a51e0dd6701b329f9161b65dc7e23537aff67f1f6f596d634bbcc169f4d5",
+        "layer_bytes": 61079142,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "f72f5c9b990371417288a67b27a02e601ef904d45525c2c9f7931fb01001c536"
+      },
+      "financial": {
+        "tag": "harbor-minidev1024-r1-financial-d15d89cdb068-1e876b3a",
+        "image_index_digest": "sha256:c678e1edaa17fe22bb9d4bf45e6621f4750eaa28bba5cdbdda2970e358ecf5ca",
+        "image_manifest_digest": "sha256:4d1afd322a12c5455452f014f51e8a184d6caa5e0178feaa349775bcb7f366d2",
+        "layer_digest": "sha256:2e2a5d3104182d7bc2e20440db6b05f16444d1483d933265dde629905188e7df",
+        "layer_bytes": 21869722,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "d15d89cdb068a202b6f2b99342af44dffc1d52545b39ceaf62efdc0ba570101e"
+      },
+      "codebase_community": {
+        "tag": "harbor-minidev1024-r1-codebase_community-92101be6d2a9-1e876b3a",
+        "image_index_digest": "sha256:c5b556a03d347f5db7400cf0d508dcdcd7e4a2b8d49acb9da33388f4fffa6a20",
+        "image_manifest_digest": "sha256:efe903d16cba6164dc6b1324a442290f23cb366144caacbe5068c8aa6908acbd",
+        "layer_digest": "sha256:d6acae2fda50a77f27b3b8bef190af338928862f199a6201d2ee481aac6ff8cc",
+        "layer_bytes": 143885611,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "92101be6d2a9f6adceea59d38f6d1c556087f9eea1432432a21268cb1348036d"
+      },
+      "card_games": {
+        "tag": "harbor-minidev1024-r1-card_games-c98bdb57fe74-1e876b3a",
+        "image_index_digest": "sha256:c9345f39f69480bd17d9e5356fbaa6f1cda89a069301346fb2460bf18deffb72",
+        "image_manifest_digest": "sha256:87279f2258d44263c1e58a9e5fd14c59316af500fbf7c4e1d57b4b5bbdcffdba",
+        "layer_digest": "sha256:47c67bb49be0617092f98a2a1e03ddf495ff107ca10ba41fa7a59ae1dfe3f979",
+        "layer_bytes": 92285876,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "c98bdb57fe7474da798b407785544b9af0daaad5d61fd21e2a73309493bc1227"
+      },
+      "debit_card_specializing": {
+        "tag": "harbor-minidev1024-r1-debit_card_specializing-b3d149ad0574-1e876b3a",
+        "image_index_digest": "sha256:166de7abfaa4c0b8c60af1a7898abc04c62ff0418935e53191f04adae95d03f8",
+        "image_manifest_digest": "sha256:017ee97eab927342b1937f456a5945e99f46a6c1fcdbe977221ffb08b00b6a13",
+        "layer_digest": "sha256:18da32c5673156a295aab771e5125b073c12ddd8ad50cac3e20f4a12dad8ec8e",
+        "layer_bytes": 13070921,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "b3d149ad05746dbbe5116e229e17e18f09c39db43cf117d9ef3441753608b691"
+      },
+      "california_schools": {
+        "tag": "harbor-minidev1024-r1-california_schools-c0903eec662e-1e876b3a",
+        "image_index_digest": "sha256:b8ea3a7fe04f58759b7fe98644e7058b8c4ff525355cb7586febeeb63a0c121a",
+        "image_manifest_digest": "sha256:89d24441aa7c58f5668fbb7259886b9f5de4226504ae9dd90eeebe84ddc59c1c",
+        "layer_digest": "sha256:47ddaaf11cf716413a48d74b4aaa07c83c5ae942be2f3d0ab1ac6eedb620ad21",
+        "layer_bytes": 2780403,
+        "member": "opt/dii/seed.sqlite",
+        "database_sha256": "c0903eec662e63068fd1d14403d3d6c1d473287fc10c4356333ea58f878db983"
+      }
+    }
+  },
+  "evaluator": {
+    "repository": "bird-bench/mini_dev",
+    "revision": "1c49a375e76c471e218564da3f4617513d33e371",
+    "path": "evaluation/evaluation_ex.py",
+    "sha256": "da1bbcd4530be83692d7c650c814ea9704bb710d0c953eb75d02ccb38233cf89",
+    "metric": "strict EX: set(predicted_rows) == set(reference_rows); no tolerance, row order or duplicate multiplicity."
+  }
+}
