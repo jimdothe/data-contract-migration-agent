@@ -167,6 +167,69 @@ def test_distinct_does_not_invent_dependency_on_unselected_source_column():
     assert usage.uncertainty is None and not usage.used
 
 
+@pytest.mark.parametrize("column,used", [("a", True), ("c", False)])
+def test_distinct_on_retains_unprojected_key_dependency(column, used):
+    sql = (
+        "WITH dedup AS (SELECT DISTINCT ON (a) id FROM unit.main.source) "
+        "SELECT COUNT(*) AS count_rows FROM dedup"
+    )
+    usage = analyzer(sql, column).inspect("result")
+    assert usage.uncertainty is None and usage.used is used
+    if used:
+        assert any("DISTINCT ON" in context for context in usage.contexts)
+
+
+@pytest.mark.parametrize(
+    "expression,used",
+    [
+        ("UNNEST(STRING_SPLIT(CAST(a AS VARCHAR), ','))", True),
+        ("UNNEST([a,b]) + 1", True),
+        ("UNNEST([1,2])", False),
+        ("STRING_SPLIT(CAST(a AS VARCHAR), ',')", False),
+    ],
+)
+def test_dropped_unnest_output_still_controls_rows_but_scalar_projection_does_not(expression, used):
+    sql = (
+        f"WITH expanded AS (SELECT {expression} AS value FROM unit.main.source) "
+        "SELECT COUNT(*) AS count_rows FROM expanded"
+    )
+    usage = analyzer(sql).inspect("result")
+    assert usage.uncertainty is None and usage.used is used
+    if used:
+        assert any("UNNEST" in context for context in usage.contexts)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    [
+        "SELECT UNNEST(a, recursive := true) AS value FROM unit.main.source",
+        "SELECT UNNEST(a, max_depth := 2) AS value FROM unit.main.source",
+        "SELECT UNNEST(UNNEST(a)) AS value FROM unit.main.source",
+        "SELECT x.value FROM unit.main.source, UNNEST([a]) AS x(value)",
+    ],
+)
+def test_unsupported_unnest_shapes_are_unknown_even_when_output_is_dropped(sql):
+    usage = analyzer(f"SELECT COUNT(*) AS count_rows FROM ({sql}) expanded").inspect("result")
+    assert usage.uncertainty
+
+
+def test_projection_unnest_semantics_are_not_assumed_for_other_engines():
+    sql = (
+        "SELECT COUNT(*) AS count_rows FROM "
+        "(SELECT UNNEST(a) AS value FROM unit.main.source) expanded"
+    )
+    assert analyzer(sql, dialect="postgres").inspect("result").uncertainty
+
+
+def test_unused_unnest_cte_does_not_invent_row_dependency():
+    sql = (
+        "WITH unused AS (SELECT UNNEST([a,b]) AS value FROM unit.main.source) "
+        "SELECT COUNT(*) AS count_rows FROM unit.main.source"
+    )
+    usage = analyzer(sql).inspect("result")
+    assert usage.uncertainty is None and not usage.used
+
+
 def test_cte_distinct_star_changes_child_cardinality_even_when_key_is_dropped():
     sql = "WITH dedup AS (SELECT DISTINCT * FROM unit.main.source) SELECT id FROM dedup"
     usage = analyzer(sql, "a").inspect("result")
