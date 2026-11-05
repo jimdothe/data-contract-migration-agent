@@ -1,5 +1,16 @@
 # Measurement index
 
+## November 4 review followups
+
+- [Changes, verification and remaining boundaries](migration-review-followups.md)
+- [Fresh unchanged 320-case catalog measurement](migration-review-rules320.json)
+- [Five unknown-reference disagreements, without relabeling](migration-review-unknown-audit.json)
+- [Separate pinned public-project smoke check](migration-review-external.json)
+
+The corrected runtime retains the same catalog score and records its own source
+identity. The new public-project check is an inspected tutorial fixture, not
+blind customer evaluation. Earlier measurements below remain preserved.
+
 ## Current migration checkpoint
 
 - [Human-readable measurement and limitations](migration-refocus.md)

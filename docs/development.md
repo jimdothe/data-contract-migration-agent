@@ -22,6 +22,42 @@ requires network access. Some integrations are skipped unless their separate
 dataset or live PostgreSQL connection is configured. Tests do not require a model
 or paid API calls. A skipped integration is not a successful integration check.
 
+The separate PostgreSQL CI job provides a disposable PostgreSQL 17 service and
+runs `tests/test_postgres_integration.py` and `tests/test_adapters.py`. To run
+those locally, set `DCMA_TEST_POSTGRES_URL` to a disposable test database. Tests
+create and remove only their own random schemas; runtime calls use the read-only
+adapter. Do not configure a customer database for these fixture-building tests.
+
+The optional pinned public-project smoke check is separate from the frozen
+Spider catalog:
+
+```sh
+uv run python scripts/validate_external_project.py \
+  --output .runs/external-project-new-run.json
+```
+
+Choose a fresh output path for every measurement. First-time setup downloads
+ten Git-blob-verified Jaffle Shop Classic files, preserves their Apache-2.0
+LICENSE, and runs installed dbt-duckdb against disposable local data. The lock
+declares five requests and their expectations before assessment. Separate
+generated metadata registers the project's original seeds as sources; the
+execution oracle mutates copies and compares rebuilt results. This inspected
+tutorial-project smoke check is not blind customer evaluation or LLM accuracy.
+Its report records source, runner, dependency, plan and fixture provenance.
+
+The historical five compatible/unknown-reference findings have a read-only
+artifact audit, with no reference relabeling or rescoring:
+
+```sh
+uv run python scripts/audit_migration_unknowns.py \
+  --run .runs/migration-verified-widening-final/rules320.json \
+  --output .runs/unknown-reference-new-audit.json
+```
+
+The benchmark host records setup in `end_to_end_seconds` separately from agent
+execution. Its fixture preparation and suite-wide provenance collection are not
+part of the runtime agent's deadline.
+
 ## Reviewable changes
 
 - Work on one behavior per branch and commit: a feature, a regression fix,

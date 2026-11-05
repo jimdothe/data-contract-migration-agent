@@ -9,8 +9,10 @@ constraint checks, then returns model-level findings with dependency paths,
 source citations and explicit uncertainty.
 
 This is a **read-only change-risk assessment tool**, not a migration executor.
-The validated local environment is DuckDB. A PostgreSQL read-only adapter exists
-but live PostgreSQL integration and snapshot-wide consistency remain unverified.
+The full migration evaluation uses DuckDB. Live PostgreSQL 17 tests cover
+read-only access, metadata/NULL inspection, cancellation and review gates.
+PostgreSQL snapshot-wide consistency and schema/value counterfactual verification
+remain unverified.
 
 For a quick review, start with the [five-minute demo](docs/portfolio.md),
 [measured results and limitations](reports/migration-refocus.md), and
@@ -89,7 +91,9 @@ current-value checks. This is not blanket approval of integer/type changes,
 decimal conversions, future values or fixed external type contracts. Set the
 server-side project field `allow_lossless_integer_widening` to `false` for strict
 output-contract review. The selected policy is visible in the UI and saved with
-the run; the browser cannot override it.
+CLI, web and MCP assessments, including a versioned configuration fingerprint;
+the browser cannot override it. The fingerprint identifies policy settings, not
+whether verification succeeded.
 
 The value probe is distinct from `DESCRIBE`: it runs allowlisted registered
 queries read-only against current rows, comparing original/counterfactual results
@@ -125,6 +129,10 @@ verification separates binding/output-contract facts from recorded current-value
 comparison facts. Missing historical checks are not treated as successful.
 No customer databases are altered. First-time setup and cached integrity checks
 are documented in [the migration environment guide](docs/legacy-migration.md).
+Project and column browsing do not hash the database. Assessment runs still
+establish and recheck complete local database fingerprints. Setup, source checks
+and schema/value probes share the investigation's remaining deadline; expiry
+cannot produce a validated assessment.
 
 ## Optional local Qwen explanations
 
@@ -238,6 +246,10 @@ Current rules checkpoint: **289/320 exact migration assessments (90.3%)** and
 labeled compatible. Five compatible findings have unknown reference labels.
 This is a tuned, project-authored catalog result, not unseen customer validation
 or independent LLM accuracy; see the report for split scores and policy provenance.
+The [November 4 followups](reports/migration-review-followups.md) fix two missed
+lineage cases, retain this score in a fresh source-bound run, add live PostgreSQL
+checks, and record a separate five-case public-project smoke check. The latter
+is an inspected tutorial fixture, not blind customer evaluation.
 
 ## Scope and limitations
 
@@ -245,7 +257,9 @@ or independent LLM accuracy; see the report for split scores and policy provenan
   cross-dialect lineage. Unsupported constructs and missing graph edges remain unknown.
 - Supported tracing includes explicit static, single-value DuckDB `UNPIVOT`
   columns, duplicate/cardinality dependencies through `DISTINCT`, `GROUP BY ALL`
-  and derived `COUNT(*)`, and named-window controls. Physical table references
+  and derived `COUNT(*)`, `DISTINCT ON` keys, simple DuckDB projection `UNNEST`
+  row expansion, and named-window controls. Recursive/nested `UNNEST` and
+  unresolved table/lateral expansion shapes remain unknown. Physical table references
   must resolve uniquely; ambiguous identities and subquery/parameter
   `LIMIT`/`OFFSET` remain unknown. Ordinary `PIVOT`, dynamic and multi-value
   `UNPIVOT` are outside supported coverage.

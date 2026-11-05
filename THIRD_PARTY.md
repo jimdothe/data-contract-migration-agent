@@ -1,5 +1,19 @@
 # Third-party attribution
 
+## Jaffle Shop Classic validation fixture
+
+The optional external-project smoke check downloads selected original SQL,
+CSV seeds, project configuration and LICENSE from
+[dbt-labs/jaffle-shop-classic](https://github.com/dbt-labs/jaffle-shop-classic)
+at revision `fd7bfacae4f497ff044a6a0275268676bf1b64c3` under Apache License 2.0.
+Git blob identities are recorded in `benchmarks/external-jaffle-shop-classic.lock.json`.
+Upstream files and their full LICENSE stay under ignored local `.data/`;
+they are not bundled or relicensed by this project. The evaluation adapter
+registers unchanged seed tables as sources in separate generated metadata.
+Migration requests and expected observations are project-authored. This small,
+inspected tutorial-project check is not blind customer validation or an official
+dbt benchmark.
+
 ## BIRD SQL Mini-Dev
 
 - Publisher: BIRD Team.

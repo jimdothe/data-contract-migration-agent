@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only explanation of historical compatible predictions against unknown references; no new inference or rescoring.",
+  "audit_script_sha256": "1c6748baaadacc65ec02e5de56fe4e914f0e4ffe32b3e1414f3ec927865244e9",
+  "sqlglot_version": "29.0.1",
+  "input_sha256": {
+    ".runs/migration-verified-widening-final/rules320.json": "48bfd66200c0b70330f6544f1c2f2572147dde1c8a2e1222bcdec36cd6179fa9",
+    "benchmarks/catalog-cases.json": "f915b3debc90d7e998c8f6197c9b08c198139def5edad96cfba22b4c0fd428ed",
+    "benchmarks/catalog-lock.json": "0e63f4df564356a805ac5a239c4bed86a3b4796d1924da12362e1d260c737901",
+    "reports/catalog-oracle.json": "569a011dbdbfdda648a8877904f2116b8a69a223f234d1886ef7185359114f89",
+    "src/dcma/catalog_oracle.py": "2812fe0f521f38df31c00d17140b87b035d622ec6b88385c8e1281d2d7d67ce8",
+    ".data/catalog/baselines/retail001/target/manifest.json": "2fabf5a4c3b7185e3919540eaeeda8ce4048d1cf7e67a77d71ab0874cf1a0aa7",
+    ".data/catalog/baselines/retail001/target/catalog.json": "48bc89c0852ac3c39b8ffef7c34d628255d2c4691bf54d4706f8091f7ae320fe",
+    ".data/catalog/baselines/retail001/models/transform/dim_datetime.sql": "08567a366665928d75e8afd6e563aaf1ddabffbdcf381b30a3c4745e143d2080"
+  },
+  "historical_scores_preserved": {
+    "total_cases": 320,
+    "successful_cases": 289,
+    "false_safe_count": 0,
+    "unknown_ground_truth_count": 22,
+    "unwarranted_safe_count": 5
+  },
+  "frozen_labels_edited": false,
+  "database_or_model_calls": 0,
+  "oracle_rule": {
+    "path": "src/dcma/catalog_oracle.py",
+    "function": "label_outcomes",
+    "start_line": 184,
+    "end_line": 204,
+    "explanation": "A challenged model reachable from the source receives unknown when the saved witness output is unchanged. This rule uses model reachability, not changed-column consumption."
+  },
+  "registered_model": {
+    "project_id": "retail001",
+    "model": "dim_datetime",
+    "source_relation": "main.raw_invoices",
+    "raw_source_columns_explicitly_referenced": [
+      "InvoiceDate"
+    ],
+    "compiled_sql_sha256": "5f14cd6ac8a7c0968c4c55392cc74da59cec15bdc282945acfbdfc6cfb88921a",
+    "source_path": ".data/catalog/baselines/retail001/models/transform/dim_datetime.sql"
+  },
+  "findings": [
+    {
+      "case_id": "retail001-allow_null-3845f111b672",
+      "column": "Country",
+      "prediction": "compatible",
+      "reference": "unknown",
+      "saved_observation": "unchanged",
+      "saved_challenge_sql": "UPDATE \"main\".\"raw_invoices\" SET \"Country\"=NULL WHERE rowid=0",
+      "saved_differing_rows_with_multiplicity": 0,
+      "model_reachable_from_source": true,
+      "changed_column_explicitly_referenced": false
+    },
+    {
+      "case_id": "retail001-allow_null-3dc7cc4d6754",
+      "column": "InvoiceNo",
+      "prediction": "compatible",
+      "reference": "unknown",
+      "saved_observation": "unchanged",
+      "saved_challenge_sql": "UPDATE \"main\".\"raw_invoices\" SET \"InvoiceNo\"=NULL WHERE rowid=0",
+      "saved_differing_rows_with_multiplicity": 0,
+      "model_reachable_from_source": true,
+      "changed_column_explicitly_referenced": false
+    },
+    {
+      "case_id": "retail001-allow_null-564e88633b54",
+      "column": "UnitPrice",
+      "prediction": "compatible",
+      "reference": "unknown",
+      "saved_observation": "unchanged",
+      "saved_challenge_sql": "UPDATE \"main\".\"raw_invoices\" SET \"UnitPrice\"=NULL WHERE rowid=0",
+      "saved_differing_rows_with_multiplicity": 0,
+      "model_reachable_from_source": true,
+      "changed_column_explicitly_referenced": false
+    },
+    {
+      "case_id": "retail001-allow_null-c64155f79a04",
+      "column": "Quantity",
+      "prediction": "compatible",
+      "reference": "unknown",
+      "saved_observation": "unchanged",
+      "saved_challenge_sql": "UPDATE \"main\".\"raw_invoices\" SET \"Quantity\"=NULL WHERE rowid=0",
+      "saved_differing_rows_with_multiplicity": 0,
+      "model_reachable_from_source": true,
+      "changed_column_explicitly_referenced": false
+    },
+    {
+      "case_id": "retail001-allow_null-d3633eb44a1a",
+      "column": "StockCode",
+      "prediction": "compatible",
+      "reference": "unknown",
+      "saved_observation": "unchanged",
+      "saved_challenge_sql": "UPDATE \"main\".\"raw_invoices\" SET \"StockCode\"=NULL WHERE rowid=0",
+      "saved_differing_rows_with_multiplicity": 0,
+      "model_reachable_from_source": true,
+      "changed_column_explicitly_referenced": false
+    }
+  ],
+  "interpretation": "All five saved disagreements pair unchanged NULL-witness results with model-level reachability. The registered SQL references InvoiceDate and does not explicitly reference the five changed columns; this explains the static engine/reference-policy disagreement without resolving the unknown reference labels.",
+  "limitations": [
+    "One unchanged permitted-NULL witness does not establish future-data safety.",
+    "A syntax reference inventory is explanatory evidence, not a general SQL-dependency proof or independent human adjudication.",
+    "The saved unwarranted_safe_count remains 5; no case, label, prediction or score is modified.",
+    "The historical run is a prior measurement. This audit does not remeasure the updated solver or establish live database behavior."
+  ]
+}
