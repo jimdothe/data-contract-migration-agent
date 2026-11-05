@@ -16,6 +16,7 @@ from sqlglot import exp
 
 from dcma.adapters import Database, sha256_file
 from dcma.contracts import ChangeRequest, Evidence
+from dcma.deadlines import deadline_options, remaining_seconds
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_ARTIFACT_BYTES = 32 * 1024 * 1024
@@ -91,10 +92,14 @@ def load_projects(config: Path | None = None) -> dict[str, Project]:
 
 
 class Workspace:
-    def __init__(self, project: Project):
+    def __init__(
+        self, project: Project, *, metadata_only: bool = False, deadline: float | None = None
+    ):
         self.project = project
-        self.manifest_hash = sha256_file(project.manifest_path)
-        self.catalog_hash = sha256_file(project.catalog_path)
+        self.deadline = deadline
+        self.metadata_only = metadata_only
+        self.manifest_hash = sha256_file(project.manifest_path, **deadline_options(deadline))
+        self.catalog_hash = sha256_file(project.catalog_path, **deadline_options(deadline))
         self.manifest = read_json(project.manifest_path)
         self.catalog = read_json(project.catalog_path)
         self.validate_artifacts()
@@ -121,40 +126,73 @@ class Workspace:
                 )
         self.sources = self.manifest.get("sources", {})
         self.models = {node["name"]: uid for uid, node in self.nodes.items()}
-        self.database_hash = project.database.fingerprint(
-            {
-                "manifest": self.manifest_hash,
-                "catalog": self.catalog_hash,
-            }
+        # Browsing registered metadata must not scan a multi-terabyte database.
+        # Such workspaces cannot produce assessments or snapshot-bound proofs.
+        self.database_hash = (
+            None
+            if metadata_only
+            else project.database.fingerprint(
+                {
+                    "manifest": self.manifest_hash,
+                    "catalog": self.catalog_hash,
+                },
+                **deadline_options(deadline),
+            )
         )
         # Only manifest-declared model files are addressable by inspection tools.
         self.files = {node["original_file_path"] for node in self.nodes.values()}
         self.model_source_hashes = {}
         self.schema = self._schema()
+        self.check_deadline()
 
-    def validate_artifacts(self) -> None:
+    def bind_deadline(self, deadline: float) -> None:
+        """Share an investigation budget; a later caller cannot extend it."""
+        remaining_seconds(deadline)
+        self.deadline = min(self.deadline, deadline) if self.deadline is not None else deadline
+        self.check_deadline()
+
+    def check_deadline(self, deadline: float | None = None) -> float | None:
+        active = self.deadline
+        if deadline is not None:
+            remaining_seconds(deadline)
+            active = min(active, deadline) if active is not None else deadline
+        remaining_seconds(active)
+        return active
+
+    def validate_artifacts(self, *, deadline: float | None = None) -> None:
         """Reject artifact changes instead of combining evidence from snapshots."""
-        if sha256_file(self.project.manifest_path) != self.manifest_hash:
+        deadline = self.check_deadline(deadline)
+        if (
+            sha256_file(self.project.manifest_path, **deadline_options(deadline))
+            != self.manifest_hash
+        ):
             raise ValueError(
                 "dbt manifest changed during investigation; retry against stable artifacts"
             )
-        if sha256_file(self.project.catalog_path) != self.catalog_hash:
+        if (
+            sha256_file(self.project.catalog_path, **deadline_options(deadline))
+            != self.catalog_hash
+        ):
             raise ValueError(
                 "dbt catalog changed during investigation; retry against stable artifacts"
             )
 
-    def validate_snapshot(self) -> None:
+    def validate_snapshot(self, *, deadline: float | None = None) -> None:
         """Recheck registered evidence and immutable local database provenance.
 
         PostgreSQL cannot be content-fingerprinted; its separate source-schema
         recheck and explicit assessment limitation do not imply snapshot isolation.
         """
-        self.validate_artifacts()
+        deadline = self.check_deadline(deadline)
+        if self.metadata_only:
+            raise ValueError("Metadata-only workspace cannot establish assessment provenance")
+        self.validate_artifacts(**deadline_options(deadline))
         for model in self.models:
             self.read_model(model)
         if (
             self.project.database.path
-            and self.project.database.fingerprint({}) != self.database_hash
+            and self.project.database.fingerprint({}, **deadline_options(deadline))
+            != self.database_hash
         ):
             raise ValueError(
                 "Database changed during investigation; retry against a stable snapshot"
@@ -186,11 +224,14 @@ class Workspace:
             raise ValueError("Source must match exactly one dbt source declaration")
         return matches[0]
 
-    def validate_source(self, request: ChangeRequest) -> dict:
+    def validate_source(self, request: ChangeRequest, *, deadline: float | None = None) -> dict:
+        deadline = self.check_deadline(deadline)
         if request.project_id != self.project.project_id:
             raise ValueError("Request belongs to another project")
         uid, _node = self.source(request)
-        columns = self.project.database.columns(request.schema_name, request.table)
+        columns = self.project.database.columns(
+            request.schema_name, request.table, **deadline_options(deadline)
+        )
         column = next((c for c in columns if c["name"] == request.column), None)
         if not column:
             raise ValueError("Source column does not exist")
@@ -230,6 +271,7 @@ class Workspace:
         return {name: visited.get(uid, []) for name, uid in self.models.items()}
 
     def read_model(self, name: str) -> dict:
+        self.check_deadline()
         node = self.nodes[self.models[name]]
         relative = node["original_file_path"]
         path = (self.project.root / relative).resolve(strict=True)
@@ -295,6 +337,7 @@ class Workspace:
 
     def check_evidence(self, findings) -> None:
         for finding in findings:
+            self.check_deadline()
             if finding.model not in self.models:
                 raise ValueError("Unknown model in assessment")
             for citation in finding.evidence:

@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import tempfile
+import time
 from pathlib import Path
 
 from dcma.agent import Budget, run_agent
@@ -83,8 +84,9 @@ def main():
         parser.error(str(exc))
     failed = False
     try:
+        deadline = time.monotonic() + budget.max_seconds
         result = run_agent(
-            Investigation(Workspace(projects[request.project_id]), request),
+            Investigation(Workspace(projects[request.project_id], deadline=deadline), request),
             args.strategy,
             provider,
             budget,

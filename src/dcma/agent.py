@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from dcma.contracts import Classification, Finding
 from dcma.investigation import Investigation
+from dcma.policy import compatibility_policy
 
 
 class DraftFinding(BaseModel):
@@ -287,10 +288,14 @@ def run_agent(
     try:
         return _run_agent(investigation, strategy, provider, budget, on_event, evidence_mode, state)
     except Exception as exc:
+        failure = exc
+        deadline = investigation.workspace.deadline
+        if isinstance(exc, TimeoutError) and deadline is not None and time.monotonic() >= deadline:
+            failure = BudgetExceeded("Investigation time budget exceeded")
         active = state.get("provider")
         # Exception metadata contains counters and sanitized events, not raw model text.
-        exc.trace = deepcopy(state["events"])
-        exc.metrics = {
+        failure.trace = deepcopy(state["events"])
+        failure.metrics = {
             "strategy": strategy,
             "seconds": round(time.monotonic() - state["started"], 3),
             "tool_calls": state.get("tool_calls", 0),
@@ -303,8 +308,10 @@ def run_agent(
             "usage_complete": getattr(active, "usage_unavailable_calls", 0) == 0,
             "cost_usd": 0 if strategy == "rules" else None,
             "provider_metadata": getattr(active, "metadata", {}),
-            "failure_code": getattr(exc, "code", "INVESTIGATION_FAILED"),
+            "failure_code": getattr(failure, "code", "INVESTIGATION_FAILED"),
         }
+        if failure is not exc:
+            raise failure from None
         raise
 
 
@@ -313,6 +320,7 @@ def _run_agent(investigation, strategy, provider, budget, on_event, evidence_mod
     if evidence_mode not in {"full", "retrieved"}:
         raise ValueError("evidence_mode must be full or retrieved")
     started = state["started"]
+    investigation.bind_deadline(started + budget.max_seconds)
     events = state["events"]
     calls = 0
     observed = set()
@@ -343,6 +351,7 @@ def _run_agent(investigation, strategy, provider, budget, on_event, evidence_mod
                 )
 
     def check_budget():
+        investigation.workspace.check_deadline()
         if time.monotonic() - started > budget.max_seconds:
             raise BudgetExceeded("Investigation time budget exceeded")
         if provider:
@@ -390,8 +399,10 @@ def _run_agent(investigation, strategy, provider, budget, on_event, evidence_mod
         ).model_dump(mode="json")
         check_budget()
         emit("completed", strategy=strategy)
+        check_budget()
         return {
             "assessment": report.model_dump(),
+            "compatibility_policy": compatibility_policy(investigation),
             "review": review,
             "checks": investigation.verification_checks(),
             "trace": events,
@@ -480,7 +491,6 @@ def _run_agent(investigation, strategy, provider, budget, on_event, evidence_mod
         check_budget()
         if sum(len(m["content"].encode()) for m in messages) > budget.max_context_chars:
             raise BudgetExceeded("Context-size budget exceeded")
-        remaining_seconds = budget.max_seconds - (time.monotonic() - started)
         remaining_tokens = budget.max_tokens - provider.input_tokens - provider.output_tokens
         estimate = (
             provider.estimate_input_tokens(messages)
@@ -495,10 +505,14 @@ def _run_agent(investigation, strategy, provider, budget, on_event, evidence_mod
         kwargs = {}
         if "max_output_tokens" in parameters or accepts_kwargs:
             kwargs["max_output_tokens"] = output_limit
+        provider_messages = deepcopy(messages)
+        check_budget()
         if "timeout_seconds" in parameters or accepts_kwargs:
-            kwargs["timeout_seconds"] = min(budget.max_request_seconds, remaining_seconds)
+            kwargs["timeout_seconds"] = min(
+                budget.max_request_seconds, investigation.workspace.deadline - time.monotonic()
+            )
         try:
-            decision = provider.decide(deepcopy(messages), **kwargs)
+            decision = provider.decide(provider_messages, **kwargs)
             # Revalidate even an already constructed or subsequently mutated object.
             decision = Decision.model_validate(decision)
         except ValueError:
@@ -580,8 +594,10 @@ def _run_agent(investigation, strategy, provider, budget, on_event, evidence_mod
         ).model_dump(mode="json")
         check_budget()
         emit("completed", strategy=strategy)
+        check_budget()
         return {
             "assessment": report.model_dump(),
+            "compatibility_policy": compatibility_policy(investigation),
             "review": review,
             "checks": investigation.verification_checks(),
             "trace": events,

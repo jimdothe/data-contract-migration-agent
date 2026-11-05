@@ -256,7 +256,11 @@ def probe_widening_values(
         request_sha256=_request_hash(request),
     )
     deadline = time.monotonic() + timeout_seconds
+    if getattr(workspace, "deadline", None) is not None:
+        deadline = min(deadline, workspace.deadline)
     try:
+        if workspace.database_hash is None or time.monotonic() >= deadline:
+            raise TimeoutError
         if (
             workspace.project.dialect != "duckdb"
             or workspace.project.database.kind != "duckdb"
@@ -276,8 +280,8 @@ def probe_widening_values(
             raise UnsupportedProbe(
                 "Schema proof does not match the registered snapshot and request"
             )
-        workspace.validate_snapshot()
-        source = workspace.validate_source(request)
+        workspace.validate_snapshot(deadline=deadline)
+        source = workspace.validate_source(request, deadline=deadline)
         if _type(source["column"]["type"]) not in {"TINYINT", "SMALLINT", "INT"}:
             raise UnsupportedProbe("Source widening is not in the validated signed integer domain")
         relations, uids = _relations(workspace)
@@ -328,7 +332,7 @@ def probe_widening_values(
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise TimeoutError
-                with workspace.project.database.connect() as con:
+                with workspace.project.database.connect(deadline=deadline) as con:
                     # Connection-local guard: never spill customer intermediate
                     # values to temporary disk storage during this internal check.
                     con.execute("SET max_temp_directory_size='0B'")
@@ -391,8 +395,8 @@ def probe_widening_values(
                     "incomplete",
                     "The bounded baseline/proposed comparison did not complete; no equality is inferred",
                 )
-        workspace.validate_snapshot()
-        if workspace.validate_source(request) != source:
+        workspace.validate_snapshot(deadline=deadline)
+        if workspace.validate_source(request, deadline=deadline) != source:
             raise UnsupportedProbe("Source schema changed during comparison")
         if time.monotonic() >= deadline:
             raise TimeoutError

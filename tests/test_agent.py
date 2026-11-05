@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import copy
+import json
+from hashlib import sha256
 
 import pytest
 
 from dcma.agent import Budget, BudgetExceeded, Decision, DraftFinding, run_agent
 from dcma.contracts import ChangeRequest
 from dcma.investigation import Investigation
+from dcma.policy import compatibility_policy
 from dcma.workspace import Project, Workspace
 
 
@@ -66,6 +69,52 @@ def test_workflow_collects_and_validates_evidence(investigation):
     assert result["metrics"]["cost_usd"] is None
     assert result["trace"][-1]["kind"] == "completed"
     assert not any("expected_observations" in m["content"] for m in provider.messages)
+
+
+@pytest.mark.parametrize("allow_widening", [True, False])
+@pytest.mark.parametrize("strategy", ["rules", "react", "workflow"])
+def test_all_agent_strategies_export_the_captured_policy(investigation, strategy, allow_widening):
+    project = investigation.workspace.project
+    project.allow_lossless_integer_widening = allow_widening
+    investigation = Investigation(Workspace(project), investigation.request)
+    decisions = []
+    if strategy == "react":
+        decisions.extend(
+            Decision(action=action, model_name=model, findings=None, conclusion=None)
+            for action, model in [("inspect_schema", None), ("lineage", None)]
+            + [
+                (action, model)
+                for model in investigation.workspace.models
+                for action in ("read_model", "trace_column")
+            ]
+        )
+    if strategy != "rules":
+        decisions.append(finish(investigation))
+    result = run_agent(
+        investigation,
+        strategy,
+        ScriptedProvider(decisions) if strategy != "rules" else None,
+        Budget(max_turns=12),
+    )
+    assert result["compatibility_policy"] == compatibility_policy(project)
+    assert result["compatibility_policy"]["allow_lossless_integer_widening"] is allow_widening
+
+
+def test_policy_fingerprint_is_stable_complete_and_changes_with_settings():
+    project = Project.benchmark("mrr001")
+    enabled = compatibility_policy(project)
+    assert enabled == compatibility_policy(Project.benchmark("tpch001"))
+    definition = {key: value for key, value in enabled.items() if key != "fingerprint_sha256"}
+    encoded = json.dumps(
+        definition, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    assert enabled["fingerprint_sha256"] == sha256(encoded).hexdigest()
+    project.allow_lossless_integer_widening = False
+    disabled = compatibility_policy(project)
+    assert disabled["fingerprint_sha256"] != enabled["fingerprint_sha256"]
+    assert disabled["name"] == "strict_output_contract"
+    assert disabled["scope"] == enabled["scope"]
+    assert str(project.root) not in json.dumps(enabled)
 
 
 def test_finish_without_required_tools_fails(investigation):
@@ -193,7 +242,13 @@ def test_invalid_structured_response_gets_bounded_repair(investigation):
     assert "Invalid model JSON" not in str(result["trace"])
 
 
-def test_remaining_deadline_and_token_reservations_passed(investigation):
+@pytest.mark.parametrize("earlier_deadline", [False, True])
+def test_remaining_deadline_and_token_reservations_passed(investigation, earlier_deadline):
+    import time
+
+    if earlier_deadline:
+        investigation.bind_deadline(time.monotonic() + 1)
+
     class BoundedProvider(ScriptedProvider):
         def estimate_input_tokens(self, messages):
             return 100
@@ -207,9 +262,56 @@ def test_remaining_deadline_and_token_reservations_passed(investigation):
         investigation,
         "workflow",
         BoundedProvider([finish(investigation)]),
-        Budget(max_tokens=500, max_seconds=1, max_request_seconds=90),
+        Budget(max_tokens=500, max_seconds=180 if earlier_deadline else 1, max_request_seconds=90),
     )
     assert result["metrics"]["input_reservation"] == "provider_estimate"
+
+
+def test_slow_token_estimation_cannot_start_a_request_after_deadline(monkeypatch, investigation):
+    from types import SimpleNamespace
+
+    from dcma import agent as migration_agent
+    from dcma import deadlines
+
+    clock = {"now": 0.0}
+    fake_time = SimpleNamespace(monotonic=lambda: clock["now"])
+
+    class SlowTokenizer(ScriptedProvider):
+        def estimate_input_tokens(self, messages):
+            clock["now"] = 2.0
+            return 100
+
+        def decide(self, messages, **kwargs):
+            pytest.fail("No provider request may start after token estimation exhausts the budget")
+
+    monkeypatch.setattr(migration_agent, "time", fake_time)
+    monkeypatch.setattr(deadlines, "time", fake_time)
+    with pytest.raises(BudgetExceeded, match="time budget"):
+        run_agent(investigation, "workflow", SlowTokenizer([]), Budget(max_seconds=1))
+
+
+@pytest.mark.parametrize("strategy", ["rules", "workflow"])
+def test_slow_completion_observer_cannot_return_an_expired_assessment(
+    monkeypatch, investigation, strategy
+):
+    from types import SimpleNamespace
+
+    from dcma import agent as migration_agent
+    from dcma import deadlines
+
+    provider = ScriptedProvider([finish(investigation)]) if strategy == "workflow" else None
+    clock = {"now": 0.0}
+    fake_time = SimpleNamespace(monotonic=lambda: clock["now"])
+
+    def listener(event):
+        if event["kind"] == "completed":
+            clock["now"] = 2.0
+
+    monkeypatch.setattr(migration_agent, "time", fake_time)
+    monkeypatch.setattr(deadlines, "time", fake_time)
+    with pytest.raises(BudgetExceeded, match="time budget") as failure:
+        run_agent(investigation, strategy, provider, Budget(max_seconds=1), listener)
+    assert failure.value.metrics["seconds"] == 2.0
 
 
 def test_failed_provider_preserves_usage_and_never_retries(investigation):

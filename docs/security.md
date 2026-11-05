@@ -32,9 +32,19 @@ These checks have distinct capabilities:
 Customer DuckDB connections are read-only, with external file/network access
 disabled, a memory limit and an interrupt timer. Private schema-probe connections
 also disable extension loading and temporary disk use. PostgreSQL uses read-only
-transactions, a connection timeout and statement timeout; its live integration
-and snapshot consistency remain unverified. Query timers and between-actions
+transactions, a connection timeout, statement timeout and a shared-deadline
+cancellation watchdog. Live PostgreSQL 17 integration tests exercise these bounds
+and refusal of writes; snapshot consistency remains unverified. Query timers and between-actions
 guards are not a hostile-process sandbox or a guarantee about arbitrary UDFs.
+
+CLI, web and MCP runtime operations share an absolute monotonic deadline, including
+initial local fingerprinting and final freshness checks. File hashes check expiry
+between 1 MiB reads; parsing and filesystem operations remain cooperative.
+PostgreSQL connection timeouts round to whole seconds, with a minimum of one;
+the cancellation watchdog starts after connection establishment. These are
+process-local bounds, not a hard real-time or operating-system isolation claim.
+Metadata browsing skips database hashing and explicitly reports its fingerprint
+as uncomputed; metadata-only workspaces are rejected by assessment/proof paths.
 
 Metadata and SQL are untrusted evidence. Prompts label them as data, not
 instructions; safety does not depend on the model following this reminder. The

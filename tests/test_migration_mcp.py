@@ -14,10 +14,11 @@ pytest.importorskip("mcp")
 from mcp import Client, StdioServerParameters
 
 from dcma.adapters import sha256_file
+from dcma.agent import run_agent
 from dcma.contracts import ChangeRequest
 from dcma.investigation import Investigation
 from dcma.mcp_server import create_mcp_server
-from dcma.workspace import Project
+from dcma.workspace import Project, Workspace
 
 REQUEST = ChangeRequest(
     request_id="mcp-interface-test",
@@ -72,6 +73,25 @@ def test_sdk_discovers_migration_only_tools_and_assesses_without_model_calls():
 
     asyncio.run(exercise())
     assert sha256_file(project.database.path) == before
+
+
+@pytest.mark.parametrize("allow_widening", [True, False])
+def test_mcp_discovery_and_assessment_export_the_same_policy_as_the_agent(allow_widening):
+    project = Project.benchmark("mrr001")
+    project.allow_lossless_integer_widening = allow_widening
+    expected = run_agent(Investigation(Workspace(project), ChangeRequest.model_validate(REQUEST)))[
+        "compatibility_policy"
+    ]
+
+    async def exercise():
+        async with Client(create_mcp_server({"mrr001": project}), raise_exceptions=True) as client:
+            info = (await client.call_tool("list_projects", {})).structured_content
+            result = await client.call_tool("assess_change", {"request": REQUEST})
+            assert not result.is_error, result
+            assert info["projects"][0]["compatibility_policy"] == expected
+            assert result.structured_content["compatibility_policy"] == expected
+
+    asyncio.run(exercise())
 
 
 def test_tools_reject_paths_unknown_projects_and_implicit_profiling():

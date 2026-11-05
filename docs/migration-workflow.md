@@ -109,7 +109,9 @@ supported widening; preserving the source values alone is insufficient. Decimal,
 narrowing or other conversions, incomplete checks, future data and fixed external
 type contracts are not automatically accepted. Set the per-project JSON field
 `allow_lossless_integer_widening=false` for strict output-contract review. The
-policy is server-side, exposed with the project and preserved with each run.
+policy is server-side, exposed with the project and preserved with each CLI,
+web and MCP assessment. The shared versioned description includes a SHA256
+fingerprint of its configuration; it is not a fingerprint of successful checks.
 An unchanged canonical type can still be compatible within the inspected scope.
 
 ## Read-only current-value comparison
@@ -205,6 +207,11 @@ calls, output limits and bounded repairs are enforced separately. Incomplete,
 identity-mismatched, over-budget or unaccounted responses fail closed. Known usage
 and unknown-call counts survive failed jobs. Unknown cost is not recorded as zero.
 Checks occur after final policy and freshness work, not only after generation.
+Runtime setup, chunked fingerprinting, source queries and schema/value probes
+share one absolute monotonic deadline. A shorter existing deadline is never
+extended by the agent, and model request timeouts use the remaining budget after
+token estimation and request preparation. Metadata navigation skips database
+fingerprinting; a metadata-only workspace cannot produce an assessment.
 Adapter timeouts and between-actions guards do not constitute OS-level process
 isolation or a hard billing guarantee for arbitrary custom providers.
 
@@ -232,9 +239,10 @@ source predicate's strict Boolean/consistent outcome fields before accepting
 The UI labels this source gate separately from model classification counts and
 shows historical records without a source check as not checked.
 
-PostgreSQL fingerprints are metadata-only. Repeated schema checks do not establish
-a transactionally consistent database snapshot, and live PostgreSQL validation
-remains outstanding. Do not infer production-wide compatibility from local checks.
+PostgreSQL fingerprints are metadata-only. Live PostgreSQL 17 integration checks
+cover read-only access, source metadata/NULL predicates, cancellation and review
+gates. Repeated schema checks do not establish a transactionally consistent
+database snapshot. Do not infer production-wide compatibility from local checks.
 
 ## MCP boundary
 

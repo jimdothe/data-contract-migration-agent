@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import os
+import time
 from contextlib import contextmanager
+from types import SimpleNamespace
 
 import duckdb
 import psycopg
@@ -249,3 +251,101 @@ def test_postgres_not_null_check_uses_only_mocked_read_only_connections(monkeypa
         None,
     )
     assert "private" not in str(check)
+
+
+def test_file_hash_checks_deadline_between_chunks(tmp_path, monkeypatch):
+    from dcma import deadlines
+
+    path = tmp_path / "large-database.bin"
+    path.write_bytes(b"x" * (3 * 1024 * 1024))
+    ticks = iter([0, 0.5, 1.5])
+    monkeypatch.setattr(deadlines, "time", SimpleNamespace(monotonic=lambda: next(ticks)))
+    with pytest.raises(TimeoutError, match="deadline"):
+        sha256_file(path, deadline=1)
+
+
+def test_expired_budget_never_opens_database(null_check_database, monkeypatch):
+    monkeypatch.setattr(
+        "dcma.adapters.duckdb.connect",
+        lambda *args, **kwargs: pytest.fail("Expired work must not open a connection"),
+    )
+    with pytest.raises(TimeoutError):
+        null_check_database.columns("main", "late_null", deadline=time.monotonic() - 1)
+    check = null_check_database.check_not_null(
+        "main", "late_null", "value", deadline=time.monotonic() - 1
+    )
+    assert check["error_code"] == "QUERY_TIMEOUT"
+    assert check["complete"] is False
+    assert check["current_rows_satisfy_not_null"] is None
+
+
+def test_shared_deadline_interrupts_duckdb_before_adapter_default(null_check_database):
+    with (
+        pytest.raises((TimeoutError, duckdb.InterruptException)),
+        null_check_database.connect(deadline=time.monotonic() + 0.03) as con,
+    ):
+        con.execute("SELECT SUM(i) FROM range(10000000000) r(i)").fetchone()
+
+
+def test_postgres_connect_and_statement_timeouts_use_remaining_budget(monkeypatch):
+    captured = {}
+
+    class Connection:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def execute(self, sql):
+            pass
+
+        def cancel(self):
+            pass
+
+    def connect(*args, **kwargs):
+        captured.update(kwargs)
+        return Connection()
+
+    monkeypatch.setattr("dcma.adapters.psycopg.connect", connect)
+    database = Database("postgresql://user:private@localhost/customer", timeout=5)
+    with database.connect(deadline=time.monotonic() + 0.5):
+        pass
+    assert captured["connect_timeout"] == 1
+    milliseconds = int(captured["options"].rsplit("=", 1)[1])
+    assert 0 < milliseconds <= 500
+
+
+def test_postgres_deadline_cancellation_failure_does_not_expose_private_diagnostics(monkeypatch):
+    callbacks, limits = [], []
+
+    class Connection:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            pass
+
+        def execute(self, statement):
+            pass
+
+        def cancel_safe(self, *, timeout):
+            limits.append(timeout)
+            raise psycopg.OperationalError("PRIVATE_CONNECTION_DETAIL")
+
+    class Timer:
+        def __init__(self, interval, callback):
+            callbacks.append(callback)
+
+        def start(self):
+            assert self.daemon
+
+        def cancel(self):
+            pass
+
+    monkeypatch.setattr("dcma.adapters.psycopg.connect", lambda *args, **kwargs: Connection())
+    monkeypatch.setattr("dcma.adapters.threading.Timer", Timer)
+    database = Database("postgresql://user:private@localhost/customer")
+    with database.connect(deadline=time.monotonic() + 1):
+        callbacks[0]()
+    assert limits == [1]

@@ -10,6 +10,8 @@ import pytest
 
 from dcma import cli
 from dcma.agent import ProviderError
+from dcma.policy import compatibility_policy
+from dcma.workspace import Project
 
 
 @pytest.fixture
@@ -40,6 +42,29 @@ def test_rules_cli_never_constructs_a_provider(monkeypatch, request_file, capsys
     assert result["metrics"]["strategy"] == "rules"
     assert result["metrics"]["input_tokens"] == 0
     assert result["review"]["migration_execution_authorized"] is False
+    assert result["compatibility_policy"] == compatibility_policy(Project.benchmark("mrr001"))
+
+
+@pytest.mark.parametrize("allow_widening", [True, False])
+def test_cli_widening_exports_the_policy_that_constrains_the_findings(
+    monkeypatch, request_file, capsys, allow_widening
+):
+    project = Project.benchmark("mrr001")
+    project.allow_lossless_integer_widening = allow_widening
+    request = json.loads(request_file.read_text())
+    request.pop("new_name")
+    request.update(kind="type", new_type="BIGINT")
+    request_file.write_text(json.dumps(request))
+    monkeypatch.setattr(cli, "load_projects", lambda _config: {"mrr001": project})
+    monkeypatch.setattr(sys, "argv", ["dcma", "investigate", "--request", str(request_file)])
+    cli.main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["compatibility_policy"] == compatibility_policy(project)
+    findings = [f for f in result["assessment"]["findings"] if f["dependency_path"]]
+    assert any(f["classification"] == "compatible" for f in findings) is allow_widening
+    if not allow_widening:
+        assert all(f["classification"] == "unknown" for f in findings)
+        assert result["checks"]["value_probe"] is None
 
 
 def test_workflow_defaults_to_local_qwen_and_passes_budgets(monkeypatch, request_file, capsys):
