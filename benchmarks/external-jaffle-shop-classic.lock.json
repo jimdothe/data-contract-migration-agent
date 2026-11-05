@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "purpose": "Pinned public-project smoke validation, not a blind customer-project or LLM accuracy evaluation.",
+  "repository": "dbt-labs/jaffle-shop-classic",
+  "revision": "fd7bfacae4f497ff044a6a0275268676bf1b64c3",
+  "license": "Apache-2.0",
+  "project_id": "external_jaffle_shop",
+  "files": {
+    "dbt_project.yml": "acdce4c57c23879832492555ec25e1fa3aba3c7a",
+    "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a",
+    "models/customers.sql": "016a004fe529365f247e9cd78e1c4ef42f42ff30",
+    "models/orders.sql": "cbb293491182131b5f630e619bcb74a70f08deda",
+    "models/staging/stg_customers.sql": "cad047269506e91574cba11bb19df50df6c256ec",
+    "models/staging/stg_orders.sql": "a654dcb9474a783aa8cb0aee566e87d9ad185421",
+    "models/staging/stg_payments.sql": "700cf7f4f657b7c42c679699d0005f97cec52f4b",
+    "seeds/raw_customers.csv": "b3e6747d69a20ff27f06e7513e13c0d377f6d5e6",
+    "seeds/raw_orders.csv": "7c2be078882c545e662356f865c0d3ca03060a80",
+    "seeds/raw_payments.csv": "a587baab5955d158a8892e0f79c3ace43d372828"
+  },
+  "model_order": ["stg_customers", "stg_orders", "stg_payments", "customers", "orders"],
+  "preparation_sql": ["ALTER TABLE raw_orders ALTER COLUMN user_id SET NOT NULL"],
+  "preparation_reason": "The seed loader creates nullable columns. Enforce the existing non-NULL order/user keys so the NULL-relaxation case represents a real contract change; preserve every seed row and upstream SQL/config byte.",
+  "compatibility_policy": {"allow_lossless_integer_widening": true},
+  "cases": [
+    {
+      "request": {"request_id": "external_customer_name_rename", "project_id": "external_jaffle_shop", "table": "raw_customers", "column": "first_name", "kind": "rename", "new_name": "given_name"},
+      "expectation_reason": "The staging SELECT still references first_name. Its customer descendant cannot rebuild; order/payment models are independent.",
+      "expected_classifications": {"stg_customers": "confirmed_breaking", "stg_orders": "compatible", "stg_payments": "compatible", "customers": "confirmed_breaking", "orders": "compatible"},
+      "expected_observations": {"stg_customers": "failed", "stg_orders": "unchanged", "stg_payments": "unchanged", "customers": "blocked", "orders": "unchanged"}
+    },
+    {
+      "request": {"request_id": "external_payment_amount_text", "project_id": "external_jaffle_shop", "table": "raw_payments", "column": "amount", "kind": "type", "new_type": "VARCHAR"},
+      "expectation_reason": "The staging amount/100 arithmetic cannot bind VARCHAR; both payment-consuming marts require that parent.",
+      "expected_classifications": {"stg_customers": "compatible", "stg_orders": "compatible", "stg_payments": "confirmed_breaking", "customers": "confirmed_breaking", "orders": "confirmed_breaking"},
+      "expected_observations": {"stg_customers": "unchanged", "stg_orders": "unchanged", "stg_payments": "failed", "customers": "blocked", "orders": "blocked"}
+    },
+    {
+      "request": {"request_id": "external_order_id_widen", "project_id": "external_jaffle_shop", "table": "raw_orders", "column": "id", "kind": "type", "new_type": "BIGINT"},
+      "expectation_reason": "Positive integer order IDs widen losslessly; the declared policy accepts INTEGER-to-BIGINT outputs while requiring exact bag equality of rows.",
+      "expected_classifications": {"stg_customers": "compatible", "stg_orders": "compatible", "stg_payments": "compatible", "customers": "compatible", "orders": "compatible"},
+      "expected_observations": {"stg_customers": "unchanged", "stg_orders": "unchanged", "stg_payments": "unchanged", "customers": "unchanged", "orders": "unchanged"}
+    },
+    {
+      "request": {"request_id": "external_payment_amount_not_null", "project_id": "external_jaffle_shop", "table": "raw_payments", "column": "amount", "kind": "nullability", "nullable": false},
+      "expectation_reason": "Every current seed amount is present. Adding NOT NULL preserves the current model outputs; future ingestion remains outside the observation.",
+      "expected_classifications": {"stg_customers": "compatible", "stg_orders": "compatible", "stg_payments": "compatible", "customers": "compatible", "orders": "compatible"},
+      "expected_observations": {"stg_customers": "unchanged", "stg_orders": "unchanged", "stg_payments": "unchanged", "customers": "unchanged", "orders": "unchanged"}
+    },
+    {
+      "request": {"request_id": "external_order_user_nullable", "project_id": "external_jaffle_shop", "table": "raw_orders", "column": "user_id", "kind": "nullability", "nullable": true},
+      "expectation_reason": "A permitted future NULL user key changes staging/order output and customer order/payment aggregation; DDL alone leaves current rows unchanged.",
+      "challenge_sql": "UPDATE raw_orders SET user_id=NULL WHERE id=(SELECT MIN(id) FROM raw_orders)",
+      "expected_classifications": {"stg_customers": "compatible", "stg_orders": "potentially_breaking", "stg_payments": "compatible", "customers": "potentially_breaking", "orders": "potentially_breaking"},
+      "expected_observations": {"stg_customers": "unchanged", "stg_orders": "changed", "stg_payments": "unchanged", "customers": "changed", "orders": "changed"}
+    }
+  ]
+}
