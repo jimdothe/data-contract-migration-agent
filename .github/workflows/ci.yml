@@ -8,6 +8,33 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: dcma_test
+          POSTGRES_PASSWORD: dcma_disposable_test
+          POSTGRES_DB: dcma_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dcma_test -d dcma_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DCMA_TEST_POSTGRES_URL: postgresql://dcma_test:dcma_disposable_test@127.0.0.1:5432/dcma_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.11'
+      - run: uv sync --locked
+      - name: Verify live PostgreSQL adapter and NOT NULL review boundaries
+        run: uv run pytest -q tests/test_postgres_integration.py tests/test_adapters.py
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30

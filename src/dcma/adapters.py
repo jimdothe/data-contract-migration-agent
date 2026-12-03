@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import threading
 from contextlib import contextmanager
 from pathlib import Path
@@ -12,6 +13,8 @@ from urllib.parse import unquote, urlparse
 import duckdb
 import psycopg
 
+from dcma.deadlines import deadline_options, remaining_seconds
+
 
 def identifier(value: str) -> str:
     if not value or "\x00" in value:
@@ -19,9 +22,15 @@ def identifier(value: str) -> str:
     return '"' + value.replace('"', '""') + '"'
 
 
-def sha256_file(path: Path) -> str:
+def sha256_file(path: Path, *, deadline: float | None = None) -> str:
+    digest = hashlib.sha256()
+    remaining_seconds(deadline)
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        while chunk := stream.read(1024 * 1024):
+            remaining_seconds(deadline)
+            digest.update(chunk)
+    remaining_seconds(deadline)
+    return digest.hexdigest()
 
 
 class Database:
@@ -32,6 +41,8 @@ class Database:
     """
 
     def __init__(self, connection: str, sample_rows: int = 10000, timeout: float = 5):
+        if type(timeout) not in (int, float) or not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("Database timeout must be finite and positive")
         self._connection = connection
         self.sample_rows = min(max(sample_rows, 1), 100000)
         self.timeout = timeout
@@ -48,48 +59,80 @@ class Database:
             raise ValueError("Supported connections are duckdb:///... and postgresql://...")
 
     @contextmanager
-    def connect(self):
+    def connect(self, *, deadline: float | None = None):
+        timeout = remaining_seconds(deadline, self.timeout)
         if self.kind == "duckdb":
             con = duckdb.connect(
                 str(self.path),
                 read_only=True,
                 config={"enable_external_access": False, "threads": 1, "memory_limit": "512MB"},
             )
-            timer = threading.Timer(self.timeout, con.interrupt)
-            timer.start()
+            timer = None
             try:
+                timeout = remaining_seconds(deadline, timeout)
+                timer = threading.Timer(timeout, con.interrupt)
+                timer.start()
                 yield con
+                remaining_seconds(deadline)
             finally:
-                timer.cancel()
+                if timer is not None:
+                    timer.cancel()
                 con.close()
         else:
             # Always override connection-string options that could remove safeguards.
             with psycopg.connect(
                 self._connection,
-                connect_timeout=max(1, int(self.timeout)),
-                options=f"-c default_transaction_read_only=on -c statement_timeout={int(self.timeout * 1000)}",
+                connect_timeout=max(1, math.ceil(timeout)),
+                options=f"-c default_transaction_read_only=on -c statement_timeout={max(1, int(timeout * 1000))}",
             ) as con:
-                con.execute("SET TRANSACTION READ ONLY")
-                yield con
+                timer = None
+                try:
+                    remaining = remaining_seconds(deadline)
+                    if remaining is not None:
+                        # PostgreSQL statement_timeout is per statement. This
+                        # shared watchdog also bounds multi-statement checks.
+                        def cancel():
+                            try:
+                                safe_cancel = getattr(con, "cancel_safe", None)
+                                if safe_cancel is not None:
+                                    safe_cancel(timeout=1)
+                                else:
+                                    con.cancel()
+                            except Exception:  # noqa: BLE001 -- private connection diagnostics
+                                return
 
-    def columns(self, schema: str, table: str) -> list[dict]:
+                        timer = threading.Timer(remaining, cancel)
+                        timer.daemon = True
+                        timer.start()
+                    con.execute("SET TRANSACTION READ ONLY")
+                    yield con
+                    remaining_seconds(deadline)
+                finally:
+                    if timer is not None:
+                        timer.cancel()
+
+    def columns(self, schema: str, table: str, *, deadline: float | None = None) -> list[dict]:
         placeholder = "?" if self.kind == "duckdb" else "%s"
         sql = (
             "SELECT column_name, data_type, is_nullable FROM information_schema.columns "
             f"WHERE table_schema={placeholder} AND table_name={placeholder} ORDER BY ordinal_position"
         )
-        with self.connect() as con:
+        with self.connect(**deadline_options(deadline)) as con:
             rows = con.execute(sql, (schema, table)).fetchall()
         if not rows:
             raise ValueError("Source relation is missing or inaccessible")
         return [{"name": n, "type": t, "nullable": null == "YES"} for n, t, null in rows]
 
-    def profile(self, schema: str, table: str, column: str) -> dict:
-        if column not in {c["name"] for c in self.columns(schema, table)}:
+    def profile(
+        self, schema: str, table: str, column: str, *, deadline: float | None = None
+    ) -> dict:
+        if column not in {
+            c["name"] for c in self.columns(schema, table, **deadline_options(deadline))
+        }:
             raise ValueError("Source column is missing")
         relation = f"{identifier(schema)}.{identifier(table)}"
         col = identifier(column)
-        with self.connect() as con:
+        with self.connect(**deadline_options(deadline)) as con:
             count, nulls = con.execute(
                 f"SELECT COUNT(*), COUNT(*) - COUNT({col}) FROM "
                 f"(SELECT {col} FROM {relation} LIMIT {self.sample_rows}) AS bounded_sample"
@@ -102,7 +145,9 @@ class Database:
             "warning": "Bounded unordered sample; no claim about unsampled or future rows.",
         }
 
-    def check_not_null(self, schema: str, table: str, column: str) -> dict:
+    def check_not_null(
+        self, schema: str, table: str, column: str, *, deadline: float | None = None
+    ) -> dict:
         """Check the current relation's NULL predicate without returning source rows.
 
         Unlike ``profile``, completed absence requires inspecting all current rows
@@ -140,13 +185,13 @@ class Database:
             return result
 
         try:
-            columns = self.columns(schema, table)
+            columns = self.columns(schema, table, **deadline_options(deadline))
         except Exception as exc:  # noqa: BLE001 -- database errors may include secrets or paths
             return incomplete(exc)
         if column not in {item["name"] for item in columns}:
             raise ValueError("Source column is missing")
         try:
-            with self.connect() as con:
+            with self.connect(**deadline_options(deadline)) as con:
                 row = con.execute(
                     f"SELECT EXISTS(SELECT 1 FROM {relation} WHERE {col} IS NULL LIMIT 1)"
                 ).fetchone()
@@ -163,8 +208,9 @@ class Database:
         )
         return result
 
-    def fingerprint(self, metadata: dict) -> str:
+    def fingerprint(self, metadata: dict, *, deadline: float | None = None) -> str:
+        remaining_seconds(deadline)
         if self.path:
-            return sha256_file(self.path)
+            return sha256_file(self.path, **deadline_options(deadline))
         # PostgreSQL has no portable content hash. Explicitly a metadata fingerprint.
         return hashlib.sha256(json.dumps(metadata, sort_keys=True).encode()).hexdigest()

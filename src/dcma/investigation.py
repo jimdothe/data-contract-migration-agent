@@ -12,6 +12,7 @@ from sqlglot.optimizer.scope import build_scope
 
 from dcma.analysis import ColumnAnalyzer
 from dcma.contracts import Assessment, ChangeRequest, Coverage, Finding
+from dcma.deadlines import deadline_options
 from dcma.schema_probe import normalize_static_unpivot_root, safe_literal_series_table
 from dcma.workspace import Workspace
 
@@ -30,6 +31,8 @@ def canonical_type(value: str, dialect: str) -> str:
 class Investigation:
     def __init__(self, workspace: Workspace, request: ChangeRequest):
         self.workspace = workspace
+        if workspace.metadata_only:
+            raise ValueError("Metadata-only workspace cannot be used for an investigation")
         self.request = request
         self.source = workspace.validate_source(request)
         self.paths = workspace.paths(request)
@@ -57,6 +60,7 @@ class Investigation:
             for uid, node in {**workspace.sources, **workspace.nodes}.items()
         }
         for model in workspace.models:
+            workspace.check_deadline()
             uid = workspace.models[model]
             declared = set(workspace.nodes[uid].get("depends_on", {}).get("nodes", []))
             try:
@@ -107,10 +111,15 @@ class Investigation:
             except (sqlglot.errors.SqlglotError, ValueError):
                 self.graph_uncertainty.add(model)
 
+    def bind_deadline(self, deadline: float) -> None:
+        self.workspace.bind_deadline(deadline)
+
     def inspect_schema(self) -> dict:
+        self.workspace.check_deadline()
         return self.source
 
     def lineage(self) -> dict:
+        self.workspace.check_deadline()
         return {"paths": self.paths, "models": list(self.workspace.models)}
 
     def read_model(self, model: str) -> dict:
@@ -121,6 +130,7 @@ class Investigation:
         return result
 
     def trace_column(self, model: str) -> dict:
+        self.workspace.check_deadline()
         if model not in self.workspace.models:
             raise ValueError("Model is outside registered scope")
         if model not in self.usage:
@@ -128,18 +138,24 @@ class Investigation:
         return asdict(self.usage[model])
 
     def profile_source(self) -> dict:
+        self.workspace.check_deadline()
         if self.profile_result is None:
-            self.profile_result = self.workspace.project.database.profile(
+            # Only publish the cache after every required check completes.
+            result = self.workspace.project.database.profile(
                 self.request.schema_name,
                 self.request.table,
                 self.request.column,
+                **deadline_options(self.workspace.deadline),
             )
             if self.request.kind == "nullability" and not self.request.nullable:
-                self.profile_result["not_null_check"] = (
-                    self.workspace.project.database.check_not_null(
-                        self.request.schema_name, self.request.table, self.request.column
-                    )
+                result["not_null_check"] = self.workspace.project.database.check_not_null(
+                    self.request.schema_name,
+                    self.request.table,
+                    self.request.column,
+                    **deadline_options(self.workspace.deadline),
                 )
+            self.workspace.check_deadline()
+            self.profile_result = result
         return self.profile_result
 
     def probe_schema(self):
@@ -148,6 +164,7 @@ class Investigation:
         A successful bind is not a value-equivalence or conversion-safety proof.
         The result is cached only within this snapshot-bound investigation.
         """
+        self.workspace.check_deadline()
         if self.schema_probe_result is None:
             from dcma.schema_probe import probe_workspace
 
@@ -166,6 +183,7 @@ class Investigation:
         A static unused-column path must not bypass this check. No model/source
         result query is executed here; adapter metadata operations remain bounded.
         """
+        self.workspace.check_deadline()
         if self.read_environment_result is not None:
             return
         if self.workspace.project.database.kind != "duckdb":
@@ -184,7 +202,9 @@ class Investigation:
             inputs = {uids[uid] for uid in self.workspace.sources}
             if len({key[0] for key in inputs}) > 1:
                 raise UnsupportedProbe("Multiple logical source catalogs are unsupported")
-            with self.workspace.project.database.connect() as con:
+            with self.workspace.project.database.connect(
+                **deadline_options(self.workspace.deadline)
+            ) as con:
                 _guard_opaque_objects(con, inputs)
             self.read_environment_result["supported"] = True
             self.read_environment_result["reason"] = (
@@ -195,6 +215,7 @@ class Investigation:
 
     def probe_values(self):
         """Compare registered current-query values without applying a migration."""
+        self.workspace.check_deadline()
         if self.value_probe_result is None:
             from dcma.value_probe import probe_widening_values
 
@@ -260,6 +281,7 @@ class Investigation:
         }
 
     def baseline(self) -> Assessment:
+        self.workspace.check_deadline()
         self.validate_policy()
         self.check_read_environment()
         self.build_failure_models = set()

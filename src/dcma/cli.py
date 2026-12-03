@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import tempfile
+import time
 from pathlib import Path
 
 from dcma.agent import Budget, run_agent
@@ -21,7 +22,9 @@ def main():
     investigate = commands.add_parser("investigate")
     investigate.add_argument("--request", type=Path, required=True)
     investigate.add_argument("--config", type=Path)
-    investigate.add_argument("--strategy", choices=["rules", "react", "workflow"], default="rules")
+    investigate.add_argument(
+        "--strategy", choices=["rules", "react", "workflow", "grounded"], default="rules"
+    )
     investigate.add_argument("--model")
     investigate.add_argument("--provider", choices=["ollama", "openai"], default="ollama")
     investigate.add_argument("--ollama-host")
@@ -83,8 +86,9 @@ def main():
         parser.error(str(exc))
     failed = False
     try:
+        deadline = time.monotonic() + budget.max_seconds
         result = run_agent(
-            Investigation(Workspace(projects[request.project_id]), request),
+            Investigation(Workspace(projects[request.project_id], deadline=deadline), request),
             args.strategy,
             provider,
             budget,

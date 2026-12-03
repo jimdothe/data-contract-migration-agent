@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import time
 from dataclasses import replace
 
 import duckdb
@@ -28,6 +29,21 @@ def request(project="mrr001", column="subscription_id", **change):
 @pytest.fixture
 def investigation():
     return Investigation(Workspace(Project.benchmark("mrr001")), request())
+
+
+def test_expired_deadline_rejects_cached_safe_probe_results(investigation):
+    investigation.profile_result = {"null_rows": 0, "complete_scan": True}
+    investigation.schema_probe_result = object()
+    investigation.value_probe_result = object()
+    investigation.workspace.deadline = time.monotonic() - 1
+    for operation in (
+        investigation.profile_source,
+        investigation.probe_schema,
+        investigation.probe_values,
+        investigation.baseline,
+    ):
+        with pytest.raises(TimeoutError, match="deadline"):
+            operation()
 
 
 def test_intermediate_star_does_not_make_unused_column_a_dependency(investigation):
@@ -454,7 +470,7 @@ def test_source_not_null_violation_gates_even_unused_column(monkeypatch, indepen
     workspace = Workspace(project)
     checks = []
 
-    def complete_violation(*args):
+    def complete_violation(*args, **kwargs):
         checks.append(args)
         return {
             "check": "not_null",
@@ -471,7 +487,7 @@ def test_source_not_null_violation_gates_even_unused_column(monkeypatch, indepen
     monkeypatch.setattr(
         workspace.project.database,
         "profile",
-        lambda *_: {
+        lambda *_, **kwargs: {
             "sample_rows": 10000,
             "null_rows": 0,
             "limit": 10000,

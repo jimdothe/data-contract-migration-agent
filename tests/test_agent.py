@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import copy
+import json
+from hashlib import sha256
 
 import pytest
 
 from dcma.agent import Budget, BudgetExceeded, Decision, DraftFinding, run_agent
 from dcma.contracts import ChangeRequest
 from dcma.investigation import Investigation
+from dcma.policy import compatibility_policy
 from dcma.workspace import Project, Workspace
 
 
@@ -66,6 +69,52 @@ def test_workflow_collects_and_validates_evidence(investigation):
     assert result["metrics"]["cost_usd"] is None
     assert result["trace"][-1]["kind"] == "completed"
     assert not any("expected_observations" in m["content"] for m in provider.messages)
+
+
+@pytest.mark.parametrize("allow_widening", [True, False])
+@pytest.mark.parametrize("strategy", ["rules", "react", "workflow"])
+def test_all_agent_strategies_export_the_captured_policy(investigation, strategy, allow_widening):
+    project = investigation.workspace.project
+    project.allow_lossless_integer_widening = allow_widening
+    investigation = Investigation(Workspace(project), investigation.request)
+    decisions = []
+    if strategy == "react":
+        decisions.extend(
+            Decision(action=action, model_name=model, findings=None, conclusion=None)
+            for action, model in [("inspect_schema", None), ("lineage", None)]
+            + [
+                (action, model)
+                for model in investigation.workspace.models
+                for action in ("read_model", "trace_column")
+            ]
+        )
+    if strategy != "rules":
+        decisions.append(finish(investigation))
+    result = run_agent(
+        investigation,
+        strategy,
+        ScriptedProvider(decisions) if strategy != "rules" else None,
+        Budget(max_turns=12),
+    )
+    assert result["compatibility_policy"] == compatibility_policy(project)
+    assert result["compatibility_policy"]["allow_lossless_integer_widening"] is allow_widening
+
+
+def test_policy_fingerprint_is_stable_complete_and_changes_with_settings():
+    project = Project.benchmark("mrr001")
+    enabled = compatibility_policy(project)
+    assert enabled == compatibility_policy(Project.benchmark("tpch001"))
+    definition = {key: value for key, value in enabled.items() if key != "fingerprint_sha256"}
+    encoded = json.dumps(
+        definition, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    assert enabled["fingerprint_sha256"] == sha256(encoded).hexdigest()
+    project.allow_lossless_integer_widening = False
+    disabled = compatibility_policy(project)
+    assert disabled["fingerprint_sha256"] != enabled["fingerprint_sha256"]
+    assert disabled["name"] == "strict_output_contract"
+    assert disabled["scope"] == enabled["scope"]
+    assert str(project.root) not in json.dumps(enabled)
 
 
 def test_finish_without_required_tools_fails(investigation):
@@ -193,7 +242,13 @@ def test_invalid_structured_response_gets_bounded_repair(investigation):
     assert "Invalid model JSON" not in str(result["trace"])
 
 
-def test_remaining_deadline_and_token_reservations_passed(investigation):
+@pytest.mark.parametrize("earlier_deadline", [False, True])
+def test_remaining_deadline_and_token_reservations_passed(investigation, earlier_deadline):
+    import time
+
+    if earlier_deadline:
+        investigation.bind_deadline(time.monotonic() + 1)
+
     class BoundedProvider(ScriptedProvider):
         def estimate_input_tokens(self, messages):
             return 100
@@ -207,9 +262,56 @@ def test_remaining_deadline_and_token_reservations_passed(investigation):
         investigation,
         "workflow",
         BoundedProvider([finish(investigation)]),
-        Budget(max_tokens=500, max_seconds=1, max_request_seconds=90),
+        Budget(max_tokens=500, max_seconds=180 if earlier_deadline else 1, max_request_seconds=90),
     )
     assert result["metrics"]["input_reservation"] == "provider_estimate"
+
+
+def test_slow_token_estimation_cannot_start_a_request_after_deadline(monkeypatch, investigation):
+    from types import SimpleNamespace
+
+    from dcma import agent as migration_agent
+    from dcma import deadlines
+
+    clock = {"now": 0.0}
+    fake_time = SimpleNamespace(monotonic=lambda: clock["now"])
+
+    class SlowTokenizer(ScriptedProvider):
+        def estimate_input_tokens(self, messages):
+            clock["now"] = 2.0
+            return 100
+
+        def decide(self, messages, **kwargs):
+            pytest.fail("No provider request may start after token estimation exhausts the budget")
+
+    monkeypatch.setattr(migration_agent, "time", fake_time)
+    monkeypatch.setattr(deadlines, "time", fake_time)
+    with pytest.raises(BudgetExceeded, match="time budget"):
+        run_agent(investigation, "workflow", SlowTokenizer([]), Budget(max_seconds=1))
+
+
+@pytest.mark.parametrize("strategy", ["rules", "workflow"])
+def test_slow_completion_observer_cannot_return_an_expired_assessment(
+    monkeypatch, investigation, strategy
+):
+    from types import SimpleNamespace
+
+    from dcma import agent as migration_agent
+    from dcma import deadlines
+
+    provider = ScriptedProvider([finish(investigation)]) if strategy == "workflow" else None
+    clock = {"now": 0.0}
+    fake_time = SimpleNamespace(monotonic=lambda: clock["now"])
+
+    def listener(event):
+        if event["kind"] == "completed":
+            clock["now"] = 2.0
+
+    monkeypatch.setattr(migration_agent, "time", fake_time)
+    monkeypatch.setattr(deadlines, "time", fake_time)
+    with pytest.raises(BudgetExceeded, match="time budget") as failure:
+        run_agent(investigation, strategy, provider, Budget(max_seconds=1), listener)
+    assert failure.value.metrics["seconds"] == 2.0
 
 
 def test_failed_provider_preserves_usage_and_never_retries(investigation):
@@ -306,3 +408,113 @@ def test_final_validation_cannot_complete_after_deadline(monkeypatch, investigat
         run_agent(investigation, strategy, provider, Budget(max_seconds=1))
     assert not any(event["kind"] == "completed" for event in failure.value.trace)
     assert failure.value.metrics["seconds"] == 2.0
+
+
+class GroundedProvider:
+    input_tokens = 0
+    output_tokens = 0
+
+    def __init__(self, outputs):
+        self.outputs = iter(outputs)
+        self.schemas = []
+        self.messages = []
+
+    def generate_json(self, messages, *, schema):
+        self.messages = copy.deepcopy(messages)
+        self.schemas.append(schema)
+        self.input_tokens += 100
+        self.output_tokens += 50
+        return next(self.outputs)
+
+
+def grounded_output(investigation):
+    return {
+        "findings": {
+            f.model: {
+                "reason": f"Model {f.model} explanation.",
+                "evidence_ids": [f"{f.model}:L{f.evidence[0].start_line}"] * 2,
+            }
+            for f in investigation.baseline().findings
+        },
+        "conclusion": "Scripted grounded explanation, not a live LLM.",
+    }
+
+
+def test_grounded_constrains_scope_and_citations(investigation):
+    provider = GroundedProvider([grounded_output(investigation)])
+    result = run_agent(investigation, "grounded", provider)
+    schema = provider.schemas[0]
+    models = list(investigation.workspace.models)
+    assert schema["properties"]["findings"]["required"] == models
+    assert schema["properties"]["findings"]["additionalProperties"] is False
+    allowed = schema["properties"]["findings"]["properties"][models[0]]["properties"][
+        "evidence_ids"
+    ]["items"]["enum"]
+    assert allowed and all(ref.split(":L")[0] in models for ref in allowed)
+    assert len(provider.messages) == 3
+    assert "evidence_context" in provider.messages[-1]["content"]
+    assert result["metrics"]["first_attempt_valid"] is True
+    assert result["metrics"]["turns"] == 1
+    mechanical = {f.model: f.classification for f in investigation.baseline().findings}
+    for finding in result["assessment"]["findings"]:
+        assert finding["classification"] == mechanical[finding["model"]]
+        assert len(finding["evidence"]) == 1  # duplicate IDs are collapsed
+
+
+def test_grounded_repairs_missing_model_once(investigation):
+    bad = grounded_output(investigation)
+    bad["findings"].pop(next(iter(bad["findings"])))
+    provider = GroundedProvider([bad, grounded_output(investigation)])
+    result = run_agent(investigation, "grounded", provider)
+    assert result["metrics"]["repairs"] == 1
+    assert result["metrics"]["first_attempt_valid"] is False
+    assert any(e["kind"] == "validation_failed" for e in result["trace"])
+
+
+def test_grounded_fails_closed_after_repair_budget(investigation):
+    provider = GroundedProvider([{"findings": {}, "conclusion": "x"}] * 2)
+    with pytest.raises(ValueError):
+        run_agent(investigation, "grounded", provider)
+
+
+def test_grounded_requires_constrained_provider(investigation):
+    with pytest.raises(ValueError, match="constrained JSON"):
+        run_agent(investigation, "grounded", ScriptedProvider([]))
+
+
+def test_native_local_grounded_sends_case_schema_offline(monkeypatch, investigation):
+    from dcma import providers
+
+    seen = []
+    monkeypatch.setattr(
+        providers,
+        "ollama_model_metadata",
+        lambda *a, **k: {
+            "model": "qwen3:8b",
+            "model_digest": "a" * 64,
+            "num_ctx": 32768,
+            "preflight_verified": True,
+            "capabilities": ["completion"],
+        },
+    )
+
+    def respond(host, endpoint, payload, timeout):
+        seen.append(payload)
+        return {
+            "model": "qwen3:8b",
+            "done": True,
+            "done_reason": "stop",
+            "prompt_eval_count": 1000,
+            "eval_count": 300,
+            "message": {"role": "assistant", "content": json.dumps(grounded_output(investigation))},
+        }
+
+    monkeypatch.setattr(providers, "_request_json", respond)
+    provider = providers.OllamaProvider(num_ctx=32768)
+    result = run_agent(investigation, "grounded", provider)
+    assert len(seen) == 1
+    assert seen[0]["format"]["properties"]["findings"]["required"] == list(
+        investigation.workspace.models
+    )
+    assert result["metrics"]["evidence_mode"] == "retrieved"
+    assert result["trace"][-1]["kind"] == "completed"

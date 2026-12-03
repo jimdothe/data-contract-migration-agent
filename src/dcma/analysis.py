@@ -345,7 +345,16 @@ class ColumnAnalyzer:
             if not isinstance(scope.expression, exp.Select):
                 raise UnsupportedSQL("Unsupported relational query scope")
             result = set()
-            for name in ("where", "group", "having", "qualify", "order", "limit", "offset"):
+            for name in (
+                "where",
+                "group",
+                "having",
+                "qualify",
+                "order",
+                "limit",
+                "offset",
+                "distinct",
+            ):
                 control = scope.expression.args.get(name)
                 if control is not None:
                     if name in {"limit", "offset"} and any(
@@ -356,6 +365,25 @@ class ColumnAnalyzer:
                             "Subquery or parameter LIMIT/OFFSET requires separate analysis"
                         )
                     result |= self.expression_dependencies(scope, control)
+            # DuckDB permits UNNEST in a SELECT expression. It changes the
+            # number of rows even when an outer query discards that output.
+            # SQLGlot represents projection UNNEST as Explode, whereas FROM
+            # UNNEST is an Unnest relation and needs its own binding analysis.
+            for projection in scope.expression.selects:
+                for expansion in projection.find_all(exp.Explode):
+                    if expansion.find_ancestor(exp.Select) is not scope.expression:
+                        raise UnsupportedSQL("Nested scalar subqueries require separate analysis")
+                    if (
+                        self.workspace.project.dialect != "duckdb"
+                        or type(expansion) is not exp.Explode
+                        or expansion.this is None
+                        or expansion.args.get("expressions")
+                        or any(expansion.this.find_all(exp.Explode))
+                    ):
+                        raise UnsupportedSQL(
+                            "Only nonrecursive single-input DuckDB projection UNNEST is supported"
+                        )
+                    result |= self.expression_dependencies(scope, expansion)
             for join in scope.expression.args.get("joins", []):
                 if join.args.get("on") is not None:
                     result |= self.expression_dependencies(scope, join.args["on"])
@@ -397,6 +425,10 @@ class ColumnAnalyzer:
                     model = self._registered_model(relation)
                     if model and self.paths[model]:
                         result |= self.relational_dependencies(self.scope(model))
+                else:
+                    raise UnsupportedSQL(
+                        "Table-valued or lateral sources require separate dependency analysis"
+                    )
             self.control_memo[key] = result
             return result
         finally:

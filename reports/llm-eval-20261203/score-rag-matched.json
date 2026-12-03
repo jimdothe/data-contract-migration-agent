@@ -1,0 +1,1118 @@
+[
+  {
+    "run_file": ".runs/llm-eval-20261202/grounded-retrieved-qwen3-8b-matched290.json",
+    "model": "qwen3:8b",
+    "strategy": "grounded",
+    "evidence_mode": "retrieved",
+    "num_ctx": 32768,
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "think": false,
+    "measurement_integrity_valid": false,
+    "cases": 290,
+    "completed": 290,
+    "failed_closed": 0,
+    "failure_codes": {},
+    "first_attempt_valid_rate": 1.0,
+    "cases_needing_repair": 0,
+    "validation_events": {},
+    "cases_with_event": {},
+    "label_disagreement_case_rate": 0.0,
+    "invented_model_or_citation_case_rate": 0.0,
+    "guarded_application": {
+      "success_rate": 0.903125,
+      "classification_accuracy": 0.9664179104477612,
+      "false_safe_count": 0,
+      "micro_impact_recall": 1.0
+    },
+    "findings": 950,
+    "citations_per_finding_median": 1.0,
+    "column_citation_relevance": {
+      "eligible": 295,
+      "hit": 295,
+      "rate": 1.0
+    },
+    "rules_citation_overlap": {
+      "eligible": 189,
+      "hit": 166,
+      "rate": 0.8783
+    },
+    "prose_unverifiable_name_findings": {
+      "count": 11,
+      "rate": 0.0116
+    },
+    "prose_contradicts_sql": {
+      "count": 80,
+      "rate": 0.0842
+    },
+    "latency_seconds": {
+      "completed_p50": 11.133,
+      "completed_p95": 29.15,
+      "all_cases_p50": 11.133,
+      "all_cases_p95": 29.15,
+      "max": 36.579
+    },
+    "tokens_median": {
+      "input": 1903.0,
+      "output": 235.0
+    },
+    "prose_contradicts_dependency": {
+      "count": 9,
+      "rate": 0.0095
+    },
+    "examples": {
+      "unverifiable_names": [
+        {
+          "case_id": "playbook001-allow_null-a005ec7b4001",
+          "model": "attribution_touches",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'attribution_touches' uses the 'utm_source' column from the 'sessions' table. Allowing NULL in 'utm_source' could change row membership or expressions involving this column, which may affect the model's behavior or results. The model's classification as 'potentially_breaking' reflects the "
+        },
+        {
+          "case_id": "biketheft001-allow_null-33a09c52f0d2",
+          "model": "stg_berlin_lor_geo",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model `stg_berlin_lor_geo` uses the column `bez_id` from the `berlin_bezirke` table in a join condition (`berlin_lor_geo.bezirk_id = berlin_bezirke.bez_id`). Allowing `bez_id` to be nullable could affect the join logic, potentially leading to incorrect or incomplete results. The classification i"
+        },
+        {
+          "case_id": "divvy001-allow_null-52bf9b3d34b9",
+          "model": "dim_neighbourhoods",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model `dim_neighbourhoods` uses the column `secondary_neighborhood` from the source table `divvy_stations_lookup`. Allowing NULL in this column could change the behavior of the model, as it may affect row membership or expressions that depend on this column. The classification is 'potentially_br"
+        },
+        {
+          "case_id": "divvy001-allow_null-7336533758cb",
+          "model": "dim_neighbourhoods",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model `dim_neighbourhoods` uses the column `primary_neighbourhood` from the source table `divvy_stations_lookup`. Allowing NULL in this column could change the behavior of the model, as it may affect row membership or expressions that depend on this column. The classification is 'potentially_bre"
+        },
+        {
+          "case_id": "divvy001-allow_null-dbb1eddf4eee",
+          "model": "dim_neighbourhoods",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model `dim_neighbourhoods` uses the `state` column from the `divvy_stations_lookup` source. Allowing NULL in the `state` column could change the behavior of the model, as it may now include rows where `state` is NULL, which could affect filtering or aggregation logic. The classification is 'pote"
+        },
+        {
+          "case_id": "airport001-rename-2cfa38432a71",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model 'base_arrivals__malaysia' depends on the column 'sorttime' from the source table 'raw_arrivals'. The renaming of 'sortTime' to 'dcma_renamed_2cfa38432a71' would break the model's SQL logic, as it uses 'sorttime' directly. The model's classification as 'confirmed_breaking' indicates that th"
+        },
+        {
+          "case_id": "airport001-allow_null-715aa7d21fb3",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'base_arrivals__malaysia' uses the 'sortTime' column in multiple expressions, including 'sorttime + interval '8 hour' as arrival_timestamp' and 'sorttime as sort_time_utc'. Allowing NULL in 'sortTime' could affect these calculations, potentially leading to errors or unexpected results. The"
+        },
+        {
+          "case_id": "airport001-allow_null-7928165a14a8",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'base_arrivals__malaysia' uses the column 'departureTime_time24' from the source table 'raw_arrivals'. Allowing NULL in this column could change the behavior of the model, as it may now include rows where this column is NULL, which could affect downstream logic or data integrity. The model"
+        },
+        {
+          "case_id": "airport001-allow_null-8c24966b99ee",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'base_arrivals__malaysia' uses the column 'arrivalTime_time24' from the source table 'raw_arrivals'. Allowing NULL in this column could change the behavior of expressions or row membership, as the model's logic may depend on non-NULL values for correctness. The classification is 'potential"
+        },
+        {
+          "case_id": "flicks001-allow_null-251d4d03ba7d",
+          "model": "stg_netflix__sale",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'stg_netflix__sale' uses the 'ORDERDATE' column from the source table 'sales'. Allowing NULL in this column could change the behavior of queries that depend on it, potentially leading to unexpected results or row membership changes. The classification is 'potentially_breaking' due to the r"
+        },
+        {
+          "case_id": "flicks001-allow_null-2887939a8e76",
+          "model": "stg_netflix__sale",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'stg_netflix__sale' uses the 'CUSTOMERNAME' column from the source table 'sales'. Allowing NULL in this column could change row membership or expressions that depend on it, which may break downstream logic. The classification is 'potentially_breaking' due to the risk of unexpected behavior"
+        }
+      ],
+      "contradictions": [
+        {
+          "case_id": "asset001-rename-0c9570914391",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "This model does not depend on the renamed column 'ticker' from the sentiment table. The model's SQL does not reference the 'ticker' column, so the rename has no impact."
+        },
+        {
+          "case_id": "asset001-rename-335074bcffbb",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "The model 'positions_shares' does not depend on the 'ticker' column from the 'quotes' source. The model's SQL does not reference the 'ticker' column, so the rename will not affect it."
+        },
+        {
+          "case_id": "asset001-not_null-2bd459b604a8",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "This model does not use the 'ticker' column from the sentiment source. The model's SQL does not reference the 'ticker' column, so changes to its nullability will not affect this model."
+        },
+        {
+          "case_id": "asset001-rename-3ee31ec4eac9",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "This model does not depend on the 'date' column from the 'quotes' source. The model's usage does not reference the column, so the rename has no impact."
+        },
+        {
+          "case_id": "airbnb001-not_null-0a3a641dbd56",
+          "model": "dim_hosts",
+          "classification": "compatible",
+          "reason": "The model `dim_hosts` does not use the `UPDATED_AT` column, so it is unaffected by the change."
+        },
+        {
+          "case_id": "airbnb001-not_null-0a3a641dbd56",
+          "model": "src_hosts",
+          "classification": "compatible",
+          "reason": "The model `src_hosts` does not use the `UPDATED_AT` column, so it is unaffected by the change."
+        },
+        {
+          "case_id": "airbnb001-not_null-1463dc1a9272",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "The model `dim_listings` does not use the `UPDATED_AT` column from the source. It is not dependent on the column, so changes to its nullability will not affect this model."
+        },
+        {
+          "case_id": "airbnb001-not_null-1463dc1a9272",
+          "model": "src_listings",
+          "classification": "compatible",
+          "reason": "The model `src_listings` does not use the `UPDATED_AT` column from the source. It is not dependent on the column, so changes to its nullability will not affect this model."
+        },
+        {
+          "case_id": "airbnb001-allow_null-409877f90a80",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "The model `dim_listings` does not use the `CREATED_AT` column from the `RAW_HOSTS` source. Therefore, allowing NULL in this column has no impact on this model."
+        },
+        {
+          "case_id": "airbnb001-allow_null-409877f90a80",
+          "model": "src_listings",
+          "classification": "compatible",
+          "reason": "The `src_listings` model does not use the `CREATED_AT` column from the `RAW_HOSTS` source. Therefore, allowing NULL in this column has no impact on this model."
+        },
+        {
+          "case_id": "airbnb001-integer_widening-79c819d5c62c",
+          "model": "src_hosts",
+          "classification": "compatible",
+          "reason": "The model `src_hosts` does not depend on the `ID` column from `RAW_LISTINGS`, as it is not used in any of its queries. Therefore, the type change has no impact on this model."
+        },
+        {
+          "case_id": "airbnb001-not_null-369cb9bba39e",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "The model 'dim_listings' does not use the 'LISTING_ID' column from the source. It is not dependent on the 'RAW_REVIEWS' table or the 'LISTING_ID' column, so changes to its nullability will not affect this model."
+        }
+      ],
+      "dependency_contradictions": [
+        {
+          "case_id": "retail001-not_null-7422fce03cc9",
+          "model": "dim_datetime",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model `dim_datetime` does not use the `Country` column from the `raw_invoices` source table. The SQL query for this model references the source table but does not include the `Country` column in its logic. Therefore, the change to the `Country` column's nullability does not affect this model."
+        },
+        {
+          "case_id": "retail001-not_null-7c7840d7a915",
+          "model": "dim_datetime",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model `dim_datetime` does not use the `StockCode` column from the `raw_invoices` source. The model's SQL query references the source table but does not include or process the `StockCode` column. Therefore, the change to `StockCode`'s nullability does not affect this model."
+        },
+        {
+          "case_id": "retail001-not_null-ab081feecf51",
+          "model": "dim_datetime",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model `dim_datetime` does not use the `UnitPrice` column from the `raw_invoices` source table. The SQL for this model references the source table but does not include the `UnitPrice` column in its logic. Therefore, the change to `UnitPrice` being non-nullable does not affect this model."
+        },
+        {
+          "case_id": "retail001-not_null-b6f68c9f1a0a",
+          "model": "dim_datetime",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model `dim_datetime` does not directly use the `Quantity` column from `raw_invoices`. It relies on the `source('retail', 'raw_invoices')` call, but the SQL logic does not reference the `Quantity` column. Therefore, the change to `Quantity` being non-nullable does not affect this model."
+        },
+        {
+          "case_id": "asset001-not_null-3ebfefb475d3",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not use the 'price' column from the 'trades' table. It aggregates 'aggregate_qty' and does not depend on the 'price' column for any calculations or transformations."
+        },
+        {
+          "case_id": "asset001-not_null-3ebfefb475d3",
+          "model": "stg_executions",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model uses the 'trades' table, but it does not directly reference the 'price' column. It selects all columns from the source table, and the 'price' column is not used in any downstream calculations."
+        },
+        {
+          "case_id": "asset001-not_null-3ebfefb475d3",
+          "model": "bar_executions",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not use the 'price' column from the 'trades' table. It is sourced from the 'stg_executions' model, which does not reference the 'price' column directly."
+        },
+        {
+          "case_id": "airbnb001-not_null-0189b43e0249",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not use the LISTING_URL column directly. The column is not referenced in any SQL line of the model, so changes to its nullability will not affect this model."
+        },
+        {
+          "case_id": "maturity001-not_null-0767016b663e",
+          "model": "int_billed_claim_amounts",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model int_billed_claim_amounts does not use the 'created' column from the source. It is not dependent on the claim_line table, so changes to the 'created' column's nullability do not affect this model."
+        }
+      ]
+    }
+  },
+  {
+    "run_file": ".runs/llm-eval-20261202/grounded-full-qwen3-8b.json",
+    "model": "qwen3:8b",
+    "strategy": "grounded",
+    "evidence_mode": "full",
+    "num_ctx": 32768,
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "think": false,
+    "measurement_integrity_valid": true,
+    "cases": 320,
+    "completed": 290,
+    "failed_closed": 30,
+    "failure_codes": {
+      "ContextBudgetError:INVESTIGATION_FAILED": 30
+    },
+    "first_attempt_valid_rate": 0.9062,
+    "cases_needing_repair": 0,
+    "validation_events": {},
+    "cases_with_event": {},
+    "label_disagreement_case_rate": 0.0,
+    "invented_model_or_citation_case_rate": 0.0,
+    "guarded_application": {
+      "success_rate": 0.84375,
+      "classification_accuracy": 0.6895522388059702,
+      "false_safe_count": 0,
+      "micro_impact_recall": 0.7813953488372093
+    },
+    "findings": 950,
+    "citations_per_finding_median": 1.0,
+    "column_citation_relevance": {
+      "eligible": 295,
+      "hit": 224,
+      "rate": 0.7593
+    },
+    "rules_citation_overlap": {
+      "eligible": 189,
+      "hit": 148,
+      "rate": 0.7831
+    },
+    "prose_unverifiable_name_findings": {
+      "count": 9,
+      "rate": 0.0095
+    },
+    "prose_contradicts_sql": {
+      "count": 95,
+      "rate": 0.1
+    },
+    "latency_seconds": {
+      "completed_p50": 17.379,
+      "completed_p95": 43.549,
+      "all_cases_p50": 16.853,
+      "all_cases_p95": 42.832,
+      "max": 51.233
+    },
+    "tokens_median": {
+      "input": 2642.0,
+      "output": 242.0
+    },
+    "prose_contradicts_dependency": {
+      "count": 11,
+      "rate": 0.0116
+    },
+    "examples": {
+      "unverifiable_names": [
+        {
+          "case_id": "playbook001-allow_null-53e316202c27",
+          "model": "attribution_touches",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'attribution_touches' depends on the 'session_id' column from the 'sessions' source table. Allowing NULL in 'session_id' could affect row membership and the correctness of derived fields like 'session_index' and 'total_sessions', which are used in calculations for touchpoint attribution. T"
+        },
+        {
+          "case_id": "playbook001-rename-83e37dc24857",
+          "model": "attribution_touches",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model 'attribution_touches' depends on the column 'converted_at' from the source 'customer_conversions'. The renaming of 'converted_at' to 'dcma_renamed_83e37dc24857' will break the model's SQL logic, as it uses the original column name. The model's classification as 'confirmed_breaking' indicat"
+        },
+        {
+          "case_id": "biketheft001-allow_null-56adfbb3bca6",
+          "model": "stg_berlin_lor_geo",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'stg_berlin_lor_geo' uses the 'bezirk_id' column from the 'mapping_berlin_lor' source. Allowing NULL in this column could affect the join operation with 'berlin_bezirke' and potentially change row membership or expression behavior. The model's classification as 'potentially_breaking' refle"
+        },
+        {
+          "case_id": "divvy001-allow_null-172972306584",
+          "model": "dim_neighbourhoods",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model `dim_neighbourhoods` uses the `lng` column from the `divvy_stations_lookup` source. Allowing NULL in the `lng` column could change the behavior of the model, as it may now include rows with missing longitude values, which could affect downstream logic or data integrity. The classification "
+        },
+        {
+          "case_id": "divvy001-allow_null-52bf9b3d34b9",
+          "model": "dim_neighbourhoods",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model `dim_neighbourhoods` uses the column `secondary_neighborhood` from the source table `divvy_stations_lookup`. Allowing NULL on this column could change the behavior of the model, as it may affect row membership or expressions that depend on this column. The classification is 'potentially_br"
+        },
+        {
+          "case_id": "divvy001-allow_null-7336533758cb",
+          "model": "dim_neighbourhoods",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model `dim_neighbourhoods` uses the column `primary_neighbourhood` from the source table `divvy_stations_lookup`. Allowing NULL in this column could change the behavior of the model, as it may affect row membership or expressions that depend on this column. The classification is 'potentially_bre"
+        },
+        {
+          "case_id": "airport001-rename-17cfaa7b007f",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model 'base_arrivals__malaysia' depends on the column 'operatedby' from the source table 'raw_arrivals'. The renaming of 'operatedBy' to 'dcma_renamed_17cfaa7b007f' would break the model because it uses the original column name in its SQL logic. The model's classification as 'confirmed_breaking'"
+        },
+        {
+          "case_id": "airport001-rename-4ce5e3fee705",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model 'base_arrivals__malaysia' depends on the column 'departuretime_time24' from the source table 'raw_arrivals'. The renaming of this column to 'dcma_renamed_4ce5e3fee705' would break the model's SQL logic, as the column name is used directly in the query. The model's classification as 'confir"
+        },
+        {
+          "case_id": "airport001-allow_null-7928165a14a8",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "potentially_breaking"
+          ],
+          "reason": "The model 'base_arrivals__malaysia' uses the column 'departuretime_time24' from the source table 'raw_arrivals'. Allowing NULL on this column could affect the model's behavior, as it may now include rows where this column is NULL, which could change the logic or data integrity of the model. The clas"
+        }
+      ],
+      "contradictions": [
+        {
+          "case_id": "biketheft001-allow_null-98756a653895",
+          "model": "stg_berlin_lor_geo",
+          "classification": "potentially_breaking",
+          "reason": "The model 'stg_berlin_lor_geo' uses the 'pgr_name' column from the source table 'mapping_berlin_lor'. Allowing NULL in 'pgr_name' could affect the cast operation to string, potentially introducing NULL values where previously they were not present. This change may impact downstream consumers expecti"
+        },
+        {
+          "case_id": "airport001-rename-45840bd5f24f",
+          "model": "base_arrivals__malaysia",
+          "classification": "confirmed_breaking",
+          "reason": "The model 'base_arrivals__malaysia' depends on the 'icao' column from the 'raw_arrivals' source. The renaming of 'icao' to 'dcma_renamed_45840bd5f24f' would break the binding in the SQL query, as the column name is used directly in the SELECT clause and not referenced through an alias or transformat"
+        },
+        {
+          "case_id": "asset001-rename-0c9570914391",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "This model does not depend on the renamed column 'ticker' from the sentiment table. The model's SQL does not reference the 'ticker' column, so the rename has no impact."
+        },
+        {
+          "case_id": "asset001-rename-335074bcffbb",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "The model 'positions_shares' does not depend on the 'ticker' column from the 'quotes' source. It is not referenced in any of the SQL lines, so the rename has no impact on this model."
+        },
+        {
+          "case_id": "asset001-numeric_to_text-94cec9059e4b",
+          "model": "benchmarks",
+          "classification": "compatible",
+          "reason": "The model uses the 'stg_market_trades' model, which does not use the 'price' column. Therefore, the type change has no impact on this model."
+        },
+        {
+          "case_id": "asset001-not_null-3ebfefb475d3",
+          "model": "benchmarks",
+          "classification": "compatible",
+          "reason": "The model uses 'stg_market_trades', which does not depend on the 'trades' table or the 'price' column. The 'price' column is not used in any of the SQL lines for this model."
+        },
+        {
+          "case_id": "airbnb001-not_null-0a3a641dbd56",
+          "model": "dim_hosts",
+          "classification": "compatible",
+          "reason": "The model `dim_hosts` does not depend on the `UPDATED_AT` column, as it is sourced from `src_hosts`, which does not use the `UPDATED_AT` column from `RAW_LISTINGS`. Therefore, the model is unaffected by the change."
+        },
+        {
+          "case_id": "airbnb001-not_null-0a3a641dbd56",
+          "model": "src_hosts",
+          "classification": "compatible",
+          "reason": "The model `src_hosts` does not use the `UPDATED_AT` column, as it is sourced from a different table (`hosts`) and does not reference the `RAW_LISTINGS` table. Therefore, it is unaffected by the change."
+        },
+        {
+          "case_id": "airbnb001-numeric_to_text-41984ce88f30",
+          "model": "src_listings",
+          "classification": "compatible",
+          "reason": "The model does not depend on the ID column from RAW_HOSTS, as it does not reference any source tables that include this column. The classification is compatible because there is no dependency on the source column."
+        },
+        {
+          "case_id": "airbnb001-not_null-1463dc1a9272",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "The model `dim_listings` does not use the `UPDATED_AT` column from the source `RAW_HOSTS`. It only references columns from `src_listings`, which does not include `UPDATED_AT`."
+        },
+        {
+          "case_id": "airbnb001-not_null-1463dc1a9272",
+          "model": "src_listings",
+          "classification": "compatible",
+          "reason": "The model `src_listings` does not use the `UPDATED_AT` column from the source `RAW_HOSTS`. It is unrelated to the source table and does not reference any columns from it."
+        },
+        {
+          "case_id": "airbnb001-allow_null-409877f90a80",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "The model `dim_listings` does not use the `CREATED_AT` column from the source `RAW_HOSTS`, so the change in nullability does not affect it. The model only depends on `src_listings`, which does not reference the `CREATED_AT` column directly."
+        }
+      ],
+      "dependency_contradictions": [
+        {
+          "case_id": "biketheft001-allow_null-98756a653895",
+          "model": "stg_berlin_lor_geo",
+          "classification": "potentially_breaking",
+          "rules_reason": "Permitting NULL can change consumed expressions or row membership; unchanged current rows do not establish future safety.",
+          "reason": "The model 'stg_berlin_lor_geo' uses the 'pgr_name' column from the source table 'mapping_berlin_lor'. Allowing NULL in 'pgr_name' could affect the cast operation to string, potentially introducing NULL values where previously they were not present. This change may impact downstream consumers expecti"
+        },
+        {
+          "case_id": "retail001-not_null-7422fce03cc9",
+          "model": "dim_datetime",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model `dim_datetime` does not use the `Country` column from `raw_invoices`, so changes to its nullability do not affect this model. The model relies on `InvoiceDate` and processes it into datetime components, which are unaffected by the `Country` column's nullability change."
+        },
+        {
+          "case_id": "retail001-not_null-7c7840d7a915",
+          "model": "dim_datetime",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model `dim_datetime` does not use the `StockCode` column from the `raw_invoices` source. Its logic depends solely on the `InvoiceDate` column, which is not affected by the nullability change to `StockCode`. Therefore, the model remains unaffected by this change."
+        },
+        {
+          "case_id": "retail001-not_null-ab081feecf51",
+          "model": "dim_datetime",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model `dim_datetime` does not use the `UnitPrice` column from the `raw_invoices` table. Its logic is based on `InvoiceDate`, and the `UnitPrice` column is not referenced in any of the SQL lines. Therefore, the change to `UnitPrice` does not affect this model."
+        },
+        {
+          "case_id": "retail001-not_null-b6f68c9f1a0a",
+          "model": "dim_datetime",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model `dim_datetime` does not use the `Quantity` column from `raw_invoices`, so changes to its nullability do not affect this model. The model relies on `InvoiceDate` instead, which is not impacted by the proposed change."
+        },
+        {
+          "case_id": "airport001-rename-45840bd5f24f",
+          "model": "base_arrivals__malaysia",
+          "classification": "confirmed_breaking",
+          "rules_reason": "An isolated schema-only DuckDB check bound the original SQL but the proposed schema cannot bind this model: The proposed source/parent schema fails SELECT bindi",
+          "reason": "The model 'base_arrivals__malaysia' depends on the 'icao' column from the 'raw_arrivals' source. The renaming of 'icao' to 'dcma_renamed_45840bd5f24f' would break the binding in the SQL query, as the column name is used directly in the SELECT clause and not referenced through an alias or transformat"
+        },
+        {
+          "case_id": "asset001-integer_widening-21b645338017",
+          "model": "positions_shares",
+          "classification": "unknown",
+          "rules_reason": "A required parent has unresolved analysis or lineage; compatibility cannot be established.",
+          "reason": "The model does not depend on the 'id' column from the 'trades' table, as it aggregates 'aggregate_qty' and does not reference the 'id' column in its logic."
+        },
+        {
+          "case_id": "asset001-not_null-3ebfefb475d3",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not use the 'price' column directly. It aggregates 'aggregate_qty' from 'bar_executions', which is derived from 'stg_executions', which in turn depends on 'trades'. The 'price' column is not used in any of the SQL lines for this model."
+        },
+        {
+          "case_id": "asset001-not_null-3ebfefb475d3",
+          "model": "bar_executions",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model uses 'stg_executions', which depends on 'trades', but the 'price' column is not used in any of the SQL lines for this model. The model aggregates 'aggregate_qty' and does not reference 'price'."
+        },
+        {
+          "case_id": "maturity001-not_null-0767016b663e",
+          "model": "int_billed_claim_amounts",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not use the 'created' column from the source. It is not referenced in any SQL lines or transformations."
+        },
+        {
+          "case_id": "maturity001-not_null-0ab917d98ebf",
+          "model": "int_billed_claim_amounts",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not use the 'cpt' column from the source, so changes to its nullability will not affect this model."
+        }
+      ]
+    }
+  },
+  {
+    "run_file": ".runs/llm-eval-20261202/grounded-retrieved-llama3.1-8b-matched290.json",
+    "model": "llama3.1:8b",
+    "strategy": "grounded",
+    "evidence_mode": "retrieved",
+    "num_ctx": 32768,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "think": false,
+    "measurement_integrity_valid": true,
+    "cases": 290,
+    "completed": 290,
+    "failed_closed": 0,
+    "failure_codes": {},
+    "first_attempt_valid_rate": 1.0,
+    "cases_needing_repair": 0,
+    "validation_events": {},
+    "cases_with_event": {},
+    "label_disagreement_case_rate": 0.0,
+    "invented_model_or_citation_case_rate": 0.0,
+    "guarded_application": {
+      "success_rate": 0.903125,
+      "classification_accuracy": 0.9664179104477612,
+      "false_safe_count": 0,
+      "micro_impact_recall": 1.0
+    },
+    "findings": 950,
+    "citations_per_finding_median": 1.0,
+    "column_citation_relevance": {
+      "eligible": 295,
+      "hit": 287,
+      "rate": 0.9729
+    },
+    "rules_citation_overlap": {
+      "eligible": 189,
+      "hit": 175,
+      "rate": 0.9259
+    },
+    "prose_unverifiable_name_findings": {
+      "count": 5,
+      "rate": 0.0053
+    },
+    "prose_contradicts_sql": {
+      "count": 36,
+      "rate": 0.0379
+    },
+    "latency_seconds": {
+      "completed_p50": 9.786,
+      "completed_p95": 21.609,
+      "all_cases_p50": 9.786,
+      "all_cases_p95": 21.609,
+      "max": 28.935
+    },
+    "tokens_median": {
+      "input": 1696.5,
+      "output": 192.0
+    },
+    "prose_contradicts_dependency": {
+      "count": 22,
+      "rate": 0.0232
+    },
+    "examples": {
+      "unverifiable_names": [
+        {
+          "case_id": "playbook001-rename-bb068a985c33",
+          "model": "attribution_touches",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model depends on the `started_at` column in the `sessions` table, which is being renamed to `dcma_renamed_bb068a985c33`. The model's mechanical reason for being classified as `confirmed_breaking` is that an isolated schema-only DuckDB check bound the original SQL but the proposed schema cannot b"
+        },
+        {
+          "case_id": "playbook001-rename-c0d1153366a5",
+          "model": "attribution_touches",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model depends on the `customer_id` column in the `sessions` table, which is being renamed to `dcma_renamed_c0d1153366a5`. The model's mechanical reason for being classified as `confirmed_breaking` is that an isolated schema-only DuckDB check bound the original SQL but the proposed schema cannot "
+        },
+        {
+          "case_id": "airport001-rename-1164575bac57",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model base_arrivals__malaysia uses the column 'departureTime_timeAMPM' in line L18, which is being renamed to 'dcma_renamed_1164575bac57'. The model's classification is 'confirmed_breaking' due to a schema-only DuckDB check that failed to bind the proposed schema."
+        },
+        {
+          "case_id": "airport001-rename-4ce5e3fee705",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model base_arrivals__malaysia uses the column 'departureTime_time24' in line L19, which is being renamed to 'dcma_renamed_4ce5e3fee705'. The model's classification as 'confirmed_breaking' is due to a schema-only DuckDB check that failed to bind the proposed schema, indicating that the model's be"
+        },
+        {
+          "case_id": "airport001-rename-79793edc7ee2",
+          "model": "base_arrivals__malaysia",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model base_arrivals__malaysia uses the column 'carrier_name' in line 23, which is being renamed. The proposed schema fails SELECT binding that succeeds in the baseline, indicating that the model's classification as 'confirmed_breaking' is due to the schema change."
+        }
+      ],
+      "contradictions": [
+        {
+          "case_id": "provider001-not_null-0280a135927d",
+          "model": "taxonomy_unpivot",
+          "classification": "compatible",
+          "reason": "The model taxonomy_unpivot does not depend on the column 'npi' because it is not used in any of the SQL queries. The column is used in the source data, but the model only uses the source data to create new columns, not to perform any operations on the 'npi' column."
+        },
+        {
+          "case_id": "playbook001-not_null-378702fbc048",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "reason": "The model attribution_touches is compatible with the change in nullability of the column started_at because it does not use the column in a way that would be affected by the change. The column is used in a subquery to calculate the session index, but the subquery is filtered to only include rows whe"
+        },
+        {
+          "case_id": "playbook001-not_null-47e3328d79b2",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "reason": "The model attribution_touches is compatible with the nullability change to column converted_at because it does not use the column in a way that would be affected by the change. The model's SQL is unchanged and a completed current-source check found no NULLs."
+        },
+        {
+          "case_id": "airport001-rename-84575d1404a0",
+          "model": "base_arrivals__malaysia",
+          "classification": "confirmed_breaking",
+          "reason": "The model base_arrivals__malaysia uses the column 'url' in line 13 to construct a full URL, but the proposed schema change does not affect this line. The model does not depend on the column 'url' because it is not used in any other line."
+        },
+        {
+          "case_id": "asset001-rename-0c9570914391",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "This model does not depend on the changed column 'ticker' as it is not used in the model."
+        },
+        {
+          "case_id": "asset001-not_null-232e8a2d3100",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "positions_shares does not depend on the 'date' column in the 'trades' table, as it does not reference it in its SQL code. The model's classification as 'compatible' is based on a completed current-source check that found no NULLs."
+        },
+        {
+          "case_id": "asset001-rename-335074bcffbb",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "This model does not depend on the changed column 'ticker' as it does not use it in its SQL code."
+        },
+        {
+          "case_id": "airbnb001-numeric_to_text-0670371dad85",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "This model does not depend on the changed column LISTING_ID because it does not use it in its SQL code."
+        },
+        {
+          "case_id": "airbnb001-integer_widening-3680f81484d4",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "This model does not depend on the changed column LISTING_ID because it does not use it in its SQL closure."
+        },
+        {
+          "case_id": "airbnb001-integer_widening-3680f81484d4",
+          "model": "src_listings",
+          "classification": "compatible",
+          "reason": "This model does not depend on the changed column LISTING_ID because it uses it in a SELECT statement, but the changed column is not used in the main query."
+        },
+        {
+          "case_id": "airbnb001-rename-30db85151088",
+          "model": "src_reviews",
+          "classification": "confirmed_breaking",
+          "reason": "This model uses the RAW_REVIEWS table, but the rename of REVIEWER_NAME will not affect its functionality because it does not use the column in a way that would be impacted by the rename."
+        },
+        {
+          "case_id": "airbnb001-not_null-369cb9bba39e",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "This model does not depend on the changed column LISTING_ID because it does not reference it in its SQL code."
+        }
+      ],
+      "dependency_contradictions": [
+        {
+          "case_id": "provider001-not_null-0280a135927d",
+          "model": "taxonomy_unpivot",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model taxonomy_unpivot does not depend on the column 'npi' because it is not used in any of the SQL queries. The column is used in the source data, but the model only uses the source data to create new columns, not to perform any operations on the 'npi' column."
+        },
+        {
+          "case_id": "playbook001-not_null-07b5f40913ef",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model attribution_touches is classified as compatible because it does not use the changed column session_id in a way that would be affected by its new nullability. The model's SQL is unchanged, and the mechanical reason for the classification is that a current-source check found no NULLs."
+        },
+        {
+          "case_id": "playbook001-not_null-378702fbc048",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model attribution_touches is compatible with the change in nullability of the column started_at because it does not use the column in a way that would be affected by the change. The column is used in a subquery to calculate the session index, but the subquery is filtered to only include rows whe"
+        },
+        {
+          "case_id": "playbook001-not_null-47e3328d79b2",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model attribution_touches is compatible with the nullability change to column converted_at because it does not use the column in a way that would be affected by the change. The model's SQL is unchanged and a completed current-source check found no NULLs."
+        },
+        {
+          "case_id": "playbook001-not_null-5886b5c73cac",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model attribution_touches is classified as compatible because it does not use the changed column 'ended_at' in a way that would be affected by its nullability. The model's SQL is unchanged, and a completed current-source check found no NULLs."
+        },
+        {
+          "case_id": "biketheft001-not_null-51dcf064c877",
+          "model": "stg_berlin_lor_geo",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model stg_berlin_lor_geo does not depend on the bzr_id column because it does not use it in its SQL. The column is used in the source table mapping_berlin_lor, but the model only selects from this table without referencing the bzr_id column."
+        },
+        {
+          "case_id": "divvy001-not_null-0158060600bd",
+          "model": "dim_neighbourhoods",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model dim_neighbourhoods does not depend on the column lng because it does not use it in its SQL. The column lng is not used in the select statement or from clause."
+        },
+        {
+          "case_id": "divvy001-not_null-1ee13cbb9b53",
+          "model": "dim_neighbourhoods",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model dim_neighbourhoods does not depend on the 'state' column because it does not use it in its SQL. The model's classification as 'compatible' is due to a completed current-source check that found no NULLs, and the downstream SQL is unchanged."
+        },
+        {
+          "case_id": "divvy001-not_null-2c343abd6e23",
+          "model": "dim_neighbourhoods",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model dim_neighbourhoods does not depend on the column station_id because it does not use it in its SQL. The column's nullability change will not affect the model's behavior."
+        },
+        {
+          "case_id": "divvy001-not_null-6e994e6c3d4d",
+          "model": "dim_neighbourhoods",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model dim_neighbourhoods is classified as compatible because it does not use the changed column 'primary_neighbourhood' in a way that would be affected by its new nullability. The model's SQL is unchanged, and a current-source check found no NULLs."
+        },
+        {
+          "case_id": "divvy001-not_null-b7443ddb5836",
+          "model": "dim_neighbourhoods",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model dim_neighbourhoods does not depend on the column 'lat' because it does not use it in its SQL. The column 'lat' is nullable, but the model's classification is 'compatible' because a current-source check found no NULLs."
+        },
+        {
+          "case_id": "divvy001-not_null-d612747d260b",
+          "model": "dim_neighbourhoods",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model dim_neighbourhoods does not depend on the column station_name because it does not use it in its SQL. The column's nullability change will not affect the model's behavior."
+        }
+      ]
+    }
+  },
+  {
+    "run_file": ".runs/llm-eval-20261202/grounded-full-llama3.1-8b.json",
+    "model": "llama3.1:8b",
+    "strategy": "grounded",
+    "evidence_mode": "full",
+    "num_ctx": 32768,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "think": false,
+    "measurement_integrity_valid": true,
+    "cases": 320,
+    "completed": 290,
+    "failed_closed": 30,
+    "failure_codes": {
+      "ContextBudgetError:INVESTIGATION_FAILED": 30
+    },
+    "first_attempt_valid_rate": 0.9062,
+    "cases_needing_repair": 0,
+    "validation_events": {},
+    "cases_with_event": {},
+    "label_disagreement_case_rate": 0.0,
+    "invented_model_or_citation_case_rate": 0.0,
+    "guarded_application": {
+      "success_rate": 0.84375,
+      "classification_accuracy": 0.6895522388059702,
+      "false_safe_count": 0,
+      "micro_impact_recall": 0.7813953488372093
+    },
+    "findings": 950,
+    "citations_per_finding_median": 1.0,
+    "column_citation_relevance": {
+      "eligible": 295,
+      "hit": 198,
+      "rate": 0.6712
+    },
+    "rules_citation_overlap": {
+      "eligible": 189,
+      "hit": 152,
+      "rate": 0.8042
+    },
+    "prose_unverifiable_name_findings": {
+      "count": 5,
+      "rate": 0.0053
+    },
+    "prose_contradicts_sql": {
+      "count": 55,
+      "rate": 0.0579
+    },
+    "latency_seconds": {
+      "completed_p50": 14.285,
+      "completed_p95": 36.046,
+      "all_cases_p50": 13.667,
+      "all_cases_p95": 35.732,
+      "max": 39.301
+    },
+    "tokens_median": {
+      "input": 2423.5,
+      "output": 187.5
+    },
+    "prose_contradicts_dependency": {
+      "count": 61,
+      "rate": 0.0642
+    },
+    "examples": {
+      "unverifiable_names": [
+        {
+          "case_id": "playbook001-numeric_to_text-3032030a0038",
+          "model": "attribution_touches",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model depends on the `revenue` column in the `customer_conversions` table, which is being changed from INTEGER to VARCHAR. The model's mechanical reason for being classified as 'confirmed_breaking' is that the proposed schema fails SELECT binding that succeeds in the baseline."
+        },
+        {
+          "case_id": "playbook001-rename-bb068a985c33",
+          "model": "attribution_touches",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model depends on the 'started_at' column in the 'sessions' table, which is being renamed to 'dcma_renamed_bb068a985c33'. The model's mechanical reason for being classified as 'confirmed_breaking' is that an isolated schema-only DuckDB check bound the original SQL, but the proposed schema cannot "
+        },
+        {
+          "case_id": "biketheft001-rename-1fceef8f817d",
+          "model": "stg_berlin_lor_geo",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model stg_berlin_lor_geo uses the column 'pgr_id' from the table 'mapping_berlin_lor' in its SELECT statement. The proposed schema change to rename 'pgr_id' to 'dcma_renamed_1fceef8f817d' would break the binding that succeeds in the baseline, causing a classification of 'confirmed_breaking'."
+        },
+        {
+          "case_id": "biketheft001-rename-4eead3f2d6d4",
+          "model": "stg_berlin_lor_geo",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model stg_berlin_lor_geo uses the column 'bezirk_id' from the table 'mapping_berlin_lor' in its SELECT statement. The proposed schema change to rename this column to 'dcma_renamed_4eead3f2d6d4' would break the binding that succeeds in the baseline, causing a classification of 'confirmed_breaking"
+        },
+        {
+          "case_id": "biketheft001-rename-61e233bb0b19",
+          "model": "stg_berlin_lor_geo",
+          "names": [
+            "confirmed_breaking"
+          ],
+          "reason": "The model stg_berlin_lor_geo uses the column 'stand' in line 25, which is being renamed. The proposed schema fails SELECT binding that succeeds in the baseline, indicating that the model's classification as 'confirmed_breaking' is due to the schema change."
+        }
+      ],
+      "contradictions": [
+        {
+          "case_id": "provider001-not_null-0280a135927d",
+          "model": "taxonomy_unpivot",
+          "classification": "compatible",
+          "reason": "The model taxonomy_unpivot does not depend on the column 'npi' because it is not used in the SQL. The column 'npi' is not used in the unpivoted table, which is the final result of the model."
+        },
+        {
+          "case_id": "playbook001-integer_widening-7402e0a0812e",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "reason": "The model does not depend on the customer_id column because it is not used in any of the calculations. The column is used in the join between sessions and customer_conversions, but the join is not necessary for the model's calculations."
+        },
+        {
+          "case_id": "playbook001-not_null-378702fbc048",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "reason": "The model does not depend on the 'started_at' column because it is not used in any of the SQL queries. The column is used in the 'sessions_before_conversion' CTE, but only as a column alias, and not in any calculations or joins."
+        },
+        {
+          "case_id": "playbook001-numeric_to_text-758bc461e20f",
+          "model": "attribution_touches",
+          "classification": "unknown",
+          "reason": "The model does not depend on the changed column 'customer_id' because it is not used in any of the SQL queries. The column is used in the 'customer_conversions' table, but the model only uses the 'sessions' and 'sessions_before_conversion' tables."
+        },
+        {
+          "case_id": "playbook001-not_null-47e3328d79b2",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "reason": "The model does not depend on the 'converted_at' column because it is not used in any of the SQL queries. The column is used in the 'customer_conversions' table, but the model only uses the 'sessions_before_conversion' table, which does not have this column."
+        },
+        {
+          "case_id": "playbook001-not_null-a476d4ead429",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "reason": "The model does not depend on the revenue column because it is not used in any of the calculations. The column is used in the customer_conversions table, but the model only uses the sessions_before_conversion table, which does not have a revenue column."
+        },
+        {
+          "case_id": "playbook001-not_null-d45ceceda784",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "reason": "The model does not depend on the `customer_id` column because it is not used in any of the SQL queries. The column is not referenced in the `with` clauses or in the `select` statements."
+        },
+        {
+          "case_id": "biketheft001-integer_widening-37a0459a803b",
+          "model": "stg_berlin_lor_geo",
+          "classification": "compatible",
+          "reason": "The model stg_berlin_lor_geo does not depend on the column bezirk_id because it is not used in the model's SQL. The column is used in the source table mapping_berlin_lor, but the model only selects from berlin_lor_geo and berlin_bezirke, and does not use the bezirk_id column in its SELECT statement."
+        },
+        {
+          "case_id": "biketheft001-not_null-016eae9213dd",
+          "model": "stg_berlin_lor_geo",
+          "classification": "compatible",
+          "reason": "The model stg_berlin_lor_geo does not depend on the column pgr_name because it is not used in the SQL. The column pgr_name is not used in the model stg_berlin_lor_geo."
+        },
+        {
+          "case_id": "biketheft001-not_null-03ed38deaa78",
+          "model": "stg_berlin_lor_geo",
+          "classification": "compatible",
+          "reason": "The model stg_berlin_lor_geo does not depend on the column pgr_id because it is not used in the SQL. The column pgr_id is not used in the model stg_berlin_lor_geo."
+        },
+        {
+          "case_id": "biketheft001-numeric_to_text-6f0ca99df1fb",
+          "model": "stg_berlin_lor_geo",
+          "classification": "unknown",
+          "reason": "The model stg_berlin_lor_geo does not depend on the column object_id because it is not used in the model's SQL. The column object_id is being changed from INTEGER to VARCHAR, but the model's usage of the column is not affected by this change."
+        },
+        {
+          "case_id": "biketheft001-integer_widening-60974f2e8492",
+          "model": "stg_berlin_lor_geo",
+          "classification": "compatible",
+          "reason": "The model stg_berlin_lor_geo does not depend on the column bez_id because it is not used in the SELECT statement. The column bez_id is used in the ON clause of the LEFT JOIN, but this is not a dependency."
+        }
+      ],
+      "dependency_contradictions": [
+        {
+          "case_id": "provider001-not_null-0280a135927d",
+          "model": "taxonomy_unpivot",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model taxonomy_unpivot does not depend on the column 'npi' because it is not used in the SQL. The column 'npi' is not used in the unpivoted table, which is the final result of the model."
+        },
+        {
+          "case_id": "playbook001-integer_widening-7402e0a0812e",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "The configured policy accepts lossless signed-integer widening. The isolated schema check found only allowed output types, and a read-only comparison preserved ",
+          "reason": "The model does not depend on the customer_id column because it is not used in any of the calculations. The column is used in the join between sessions and customer_conversions, but the join is not necessary for the model's calculations."
+        },
+        {
+          "case_id": "playbook001-not_null-07b5f40913ef",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not depend on the changed column 'session_id' because it is used in a subquery to calculate points and revenue, but the column is not used in the final SELECT statement. The model's classification as 'compatible' is based on a completed current-source check that found no NULLs."
+        },
+        {
+          "case_id": "playbook001-integer_widening-870b3300c43a",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "The configured policy accepts lossless signed-integer widening. The isolated schema check found only allowed output types, and a read-only comparison preserved ",
+          "reason": "The model does not depend on the session_id column because it is used in a subquery and the column is not referenced in the main query. The model's classification as compatible is due to the conservative mechanical policy accepting lossless signed-integer widening."
+        },
+        {
+          "case_id": "playbook001-not_null-378702fbc048",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not depend on the 'started_at' column because it is not used in any of the SQL queries. The column is used in the 'sessions_before_conversion' CTE, but only as a column alias, and not in any calculations or joins."
+        },
+        {
+          "case_id": "playbook001-numeric_to_text-758bc461e20f",
+          "model": "attribution_touches",
+          "classification": "unknown",
+          "rules_reason": "The schema-only check still binds with unchanged output types, so a numeric-operation heuristic cannot establish failure. Data-dependent cast/conversion behavio",
+          "reason": "The model does not depend on the changed column 'customer_id' because it is not used in any of the SQL queries. The column is used in the 'customer_conversions' table, but the model only uses the 'sessions' and 'sessions_before_conversion' tables."
+        },
+        {
+          "case_id": "playbook001-not_null-47e3328d79b2",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not depend on the 'converted_at' column because it is not used in any of the SQL queries. The column is used in the 'customer_conversions' table, but the model only uses the 'sessions_before_conversion' table, which does not have this column."
+        },
+        {
+          "case_id": "playbook001-not_null-5886b5c73cac",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not depend on the 'ended_at' column because it is not used in any of the SQL queries. The model's classification as 'compatible' is based on a completed current-source check that found no NULLs, and the downstream SQL is unchanged."
+        },
+        {
+          "case_id": "playbook001-allow_null-53e316202c27",
+          "model": "attribution_touches",
+          "classification": "potentially_breaking",
+          "rules_reason": "Permitting NULL can change consumed expressions or row membership; unchanged current rows do not establish future safety.",
+          "reason": "The model depends on the 'session_id' column in the 'sessions' table, which is being made nullable. This could change the behavior of the model, as it may now return rows that were previously filtered out due to the 'session_id' being NULL. The model does not use the 'session_id' column in a way tha"
+        },
+        {
+          "case_id": "playbook001-not_null-a476d4ead429",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not depend on the revenue column because it is not used in any of the calculations. The column is used in the customer_conversions table, but the model only uses the sessions_before_conversion table, which does not have a revenue column."
+        },
+        {
+          "case_id": "playbook001-not_null-d45ceceda784",
+          "model": "attribution_touches",
+          "classification": "compatible",
+          "rules_reason": "A completed current-source check found no NULLs; downstream SQL is unchanged. Future ingestion and external consumers remain outside this compatibility claim.",
+          "reason": "The model does not depend on the `customer_id` column because it is not used in any of the SQL queries. The column is not referenced in the `with` clauses or in the `select` statements."
+        },
+        {
+          "case_id": "biketheft001-integer_widening-37a0459a803b",
+          "model": "stg_berlin_lor_geo",
+          "classification": "compatible",
+          "rules_reason": "The configured policy accepts lossless signed-integer widening. The isolated schema check found only allowed output types, and a read-only comparison preserved ",
+          "reason": "The model stg_berlin_lor_geo does not depend on the column bezirk_id because it is not used in the model's SQL. The column is used in the source table mapping_berlin_lor, but the model only selects from berlin_lor_geo and berlin_bezirke, and does not use the bezirk_id column in its SELECT statement."
+        }
+      ]
+    }
+  }
+]

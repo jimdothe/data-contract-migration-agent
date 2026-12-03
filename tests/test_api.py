@@ -61,6 +61,7 @@ def test_full_web_to_database_investigation(client):
     assert (
         projects["projects"][0]["compatibility_policy"]["allow_lossless_integer_widening"] is True
     )
+
     assert "connection" not in str(projects).lower()
     columns = client.get(
         "/api/projects/mrr001/columns?schema=main&table=subscription_periods", headers=HEADERS
@@ -86,6 +87,27 @@ def test_full_web_to_database_investigation(client):
         client.get("/api/investigations", headers=HEADERS).json()["investigations"][0]["id"]
         == job_id
     )
+
+
+def test_metadata_routes_do_not_fingerprint_customer_database(client, monkeypatch):
+    from dcma.adapters import Database
+
+    monkeypatch.setattr(
+        Database,
+        "fingerprint",
+        lambda *args, **kwargs: pytest.fail("Metadata browsing must not hash the database"),
+    )
+    projects = client.get("/api/projects", headers=HEADERS)
+    assert projects.status_code == 200
+    metadata = projects.json()["projects"][0]
+    assert metadata["metadata_status"] == "ready"
+    assert metadata["database_fingerprint"] is None
+    assert metadata["database_fingerprint_status"] == "not_computed_for_metadata"
+    columns = client.get(
+        "/api/projects/mrr001/columns?schema=main&table=subscription_periods", headers=HEADERS
+    )
+    assert columns.status_code == 200
+    assert "customer_id" in {column["name"] for column in columns.json()["columns"]}
 
 
 def test_cross_origin_and_unknown_hosts_rejected(client):
@@ -664,7 +686,7 @@ def test_api_keeps_source_constraint_gate_separate_from_independent_model_counts
     project.model_names = ["util_months"]  # Existing model has no source dependency.
     observed = []
 
-    def mocked_source_check(self, schema, table, column):
+    def mocked_source_check(self, schema, table, column, **kwargs):
         observed.append((schema, table, column))
         return {
             "check": "not_null",

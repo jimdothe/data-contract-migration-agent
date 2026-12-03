@@ -5,6 +5,7 @@ from __future__ import annotations
 import hmac
 import os
 import threading
+import time
 import uuid
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
@@ -21,6 +22,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from dcma.agent import Budget, run_agent
 from dcma.contracts import Assessment, ChangeRequest
 from dcma.investigation import Investigation
+from dcma.policy import compatibility_policy as _compatibility_policy
 from dcma.review import build_review
 from dcma.store import JobStore
 from dcma.workspace import ROOT, Workspace, load_projects
@@ -29,25 +31,8 @@ from dcma.workspace import ROOT, Workspace, load_projects
 class Submission(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     request: ChangeRequest
-    strategy: Literal["rules", "react", "workflow"] = "rules"
+    strategy: Literal["rules", "react", "workflow", "grounded"] = "rules"
     consent_to_model: bool = False
-
-
-def _compatibility_policy(project) -> dict:
-    """Describe registered policy, not whether any proposed change passed its checks."""
-    allow_widening = getattr(project, "allow_lossless_integer_widening", True) is True
-    return {
-        "allow_lossless_integer_widening": allow_widening,
-        "name": "verified_lossless_current_integer_widening"
-        if allow_widening
-        else "strict_output_contract",
-        "scope": "registered_current_snapshot",
-        "description": (
-            "Lossless signed integer widening may be compatible only after completed output-schema and current-value checks; future data and fixed external type contracts remain unverified."
-            if allow_widening
-            else "Strict output-contract review: integer widening is not accepted merely because current values remain equal."
-        ),
-    }
 
 
 def _model_configuration() -> dict:
@@ -197,7 +182,7 @@ def create_app(
         result = []
         for name, project in registry.items():
             try:
-                workspace = Workspace(project)
+                workspace = Workspace(project, metadata_only=True, deadline=time.monotonic() + 5)
                 sources = [
                     {"schema": node["schema"], "table": node.get("identifier", node["name"])}
                     for node in workspace.sources.values()
@@ -211,6 +196,7 @@ def create_app(
                         "metadata_status": "ready",
                         "manifest_sha256": workspace.manifest_hash,
                         "database_fingerprint": workspace.database_hash,
+                        "database_fingerprint_status": "not_computed_for_metadata",
                         "compatibility_policy": _compatibility_policy(project),
                     }
                 )
@@ -239,13 +225,16 @@ def create_app(
         if project_id not in registry:
             raise HTTPException(404, "Project not registered")
         try:
-            workspace = Workspace(registry[project_id])
+            deadline = time.monotonic() + 5
+            workspace = Workspace(registry[project_id], metadata_only=True, deadline=deadline)
             if not any(
                 node["schema"] == schema and node.get("identifier", node["name"]) == table
                 for node in workspace.sources.values()
             ):
                 raise HTTPException(404, "Source is not registered in dbt")
-            return {"columns": registry[project_id].database.columns(schema, table)}
+            return {
+                "columns": registry[project_id].database.columns(schema, table, deadline=deadline)
+            }
         except HTTPException:
             raise
         except Exception:  # noqa: BLE001 -- HTTP boundary must not disclose connection errors
@@ -256,7 +245,10 @@ def create_app(
     def perform(job_id: str, submission: Submission, profile: dict):
         try:
             store.update(job_id, "running")
-            workspace = Workspace(registry[submission.request.project_id])
+            workspace = Workspace(
+                registry[submission.request.project_id],
+                deadline=time.monotonic() + profile["max_seconds"],
+            )
             investigation = Investigation(workspace, submission.request)
             provider = None
             if submission.strategy != "rules":
@@ -325,7 +317,11 @@ def create_app(
                     422, "Invalid local model configuration; inspect the server profile"
                 )
         try:
-            workspace = Workspace(registry[submission.request.project_id])
+            workspace = Workspace(
+                registry[submission.request.project_id],
+                metadata_only=True,
+                deadline=time.monotonic() + min(5, profile["max_seconds"]),
+            )
             workspace.validate_source(submission.request)
         except Exception:  # noqa: BLE001 -- conceal server paths and connection details
             raise HTTPException(

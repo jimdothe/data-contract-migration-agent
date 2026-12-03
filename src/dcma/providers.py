@@ -153,6 +153,49 @@ class OllamaProvider:
     def decide(
         self, messages: list[dict], *, max_output_tokens: int, timeout_seconds: float
     ) -> Decision:
+        content = self._chat(
+            messages,
+            decision_schema(),
+            max_output_tokens=max_output_tokens,
+            timeout_seconds=timeout_seconds,
+        )
+        try:
+            return Decision.model_validate_json(content)
+        except (ValidationError, ValueError):
+            raise ValueError("Local model did not return a valid migration decision") from None
+
+    def generate_json(
+        self,
+        messages: list[dict],
+        *,
+        schema: dict,
+        max_output_tokens: int,
+        timeout_seconds: float,
+    ) -> dict:
+        """Decode one JSON object under a caller-supplied, case-specific schema."""
+        if not isinstance(schema, dict) or schema.get("type") != "object":
+            raise TypeError("Constrained output requires an object JSON schema")
+        content = self._chat(
+            messages, schema, max_output_tokens=max_output_tokens, timeout_seconds=timeout_seconds
+        )
+        try:
+            value = json.loads(content)
+        except ValueError:
+            raise ValueError("Local model did not return valid constrained JSON") from None
+        if not isinstance(value, dict):
+            raise ValueError(  # noqa: TRY004 - invalid model output is explicitly repairable
+                "Local model did not return a JSON object"
+            )
+        return value
+
+    def _chat(
+        self,
+        messages: list[dict],
+        output_schema: dict,
+        *,
+        max_output_tokens: int,
+        timeout_seconds: float,
+    ) -> str:
         if self._invalid or self.usage_unavailable_calls:
             raise ProviderError(
                 "PROVIDER_INVALIDATED",
@@ -196,7 +239,7 @@ class OllamaProvider:
             "model": self.model,
             "messages": messages,
             "stream": False,
-            "format": decision_schema(),
+            "format": output_schema,
             "think": self.think,
             "keep_alive": "5m",
             "options": {
@@ -267,10 +310,7 @@ class OllamaProvider:
             raise ValueError(  # noqa: TRY004 - invalid model decisions are explicitly repairable
                 "Local model did not return a valid migration decision"
             )
-        try:
-            return Decision.model_validate_json(message["content"])
-        except (ValidationError, ValueError):
-            raise ValueError("Local model did not return a valid migration decision") from None
+        return message["content"]
 
 
 def create_provider(

@@ -1,0 +1,232 @@
+[
+  {
+    "run_file": ".runs/llm-eval-20261202/workflow-qwen3-8b.json",
+    "model": "qwen3:8b",
+    "strategy": "workflow",
+    "evidence_mode": "retrieved",
+    "num_ctx": 16384,
+    "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "think": false,
+    "measurement_integrity_valid": true,
+    "cases": 320,
+    "completed": 202,
+    "failed_closed": 118,
+    "failure_codes": {
+      "ValueError:INVESTIGATION_FAILED": 80,
+      "ContextBudgetError:INVESTIGATION_FAILED": 32,
+      "BudgetExceeded:INVESTIGATION_FAILED": 6
+    },
+    "first_attempt_valid_rate": 0.5375,
+    "cases_needing_repair": 30,
+    "validation_events": {
+      "invalid_structure": 85,
+      "invented_model_or_citation": 43,
+      "label_disagreement": 15,
+      "other_validation": 43,
+      "invalid_citation": 4
+    },
+    "cases_with_event": {
+      "invalid_structure": 52,
+      "invented_model_or_citation": 33,
+      "label_disagreement": 14,
+      "other_validation": 25,
+      "invalid_citation": 3
+    },
+    "label_disagreement_case_rate": 0.0437,
+    "invented_model_or_citation_case_rate": 0.1125,
+    "guarded_application": {
+      "success_rate": 0.603125,
+      "classification_accuracy": 0.4305970149253731,
+      "false_safe_count": 0,
+      "micro_impact_recall": 0.4790697674418605
+    },
+    "findings": 587,
+    "citations_per_finding_median": 1,
+    "column_citation_relevance": {
+      "eligible": 176,
+      "hit": 173,
+      "rate": 0.983
+    },
+    "rules_citation_overlap": {
+      "eligible": 108,
+      "hit": 98,
+      "rate": 0.9074
+    },
+    "prose_unverifiable_name_findings": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "prose_contradicts_sql": {
+      "count": 15,
+      "rate": 0.0256
+    },
+    "latency_seconds": {
+      "completed_p50": 14.229,
+      "completed_p95": 26.579,
+      "all_cases_p50": 17.355,
+      "all_cases_p95": 40.369,
+      "max": 50.847
+    },
+    "tokens_median": {
+      "input": 2474.0,
+      "output": 327.5
+    },
+    "examples": {
+      "unverifiable_names": [],
+      "contradictions": [
+        {
+          "case_id": "airport001-rename-2cfa38432a71",
+          "model": "base_arrivals__malaysia",
+          "classification": "confirmed_breaking",
+          "reason": "The proposed rename of the column 'sortTime' to 'dcma_renamed_2cfa38432a71' in the source table 'raw_arrivals' breaks the binding of the model 'base_arrivals__malaysia'. The model relies on the column 'sorttime' (lowercase) in the source table, which is not present in the renamed column. This leads "
+        },
+        {
+          "case_id": "asset001-not_null-2bd459b604a8",
+          "model": "positions_shares",
+          "classification": "compatible",
+          "reason": "No dependency on the sentiment.ticker column exists in the selected dbt graph. The column is not used in any downstream models, so changing its nullability will not affect any other models."
+        },
+        {
+          "case_id": "airbnb001-not_null-369cb9bba39e",
+          "model": "dim_listings",
+          "classification": "compatible",
+          "reason": "No dependency on the source column LISTING_ID exists in the selected dbt graph. The model does not use the column, so changes to its nullability do not affect it."
+        },
+        {
+          "case_id": "airbnb001-not_null-369cb9bba39e",
+          "model": "src_listings",
+          "classification": "compatible",
+          "reason": "No dependency on the source column LISTING_ID exists in the selected dbt graph. The model does not use the column, so changes to its nullability do not affect it."
+        },
+        {
+          "case_id": "maturity001-not_null-09b2c84a2490",
+          "model": "stg_doctors",
+          "classification": "compatible",
+          "reason": "The model 'stg_doctors' does not use the 'last_login' column from the source, so changes to its nullability will not affect this model."
+        },
+        {
+          "case_id": "maturity001-rename-149e59c78d8f",
+          "model": "stg_claims",
+          "classification": "compatible",
+          "reason": "No dependency on the source column '_fivetran_synced_at' exists in the selected dbt graph. The column is not used in any downstream models, and renaming it will not affect the schema or behavior of this model."
+        },
+        {
+          "case_id": "maturity001-rename-149e59c78d8f",
+          "model": "stg_claim_diagnosis",
+          "classification": "compatible",
+          "reason": "No dependency on the source column '_fivetran_synced_at' exists in the selected dbt graph. The column is not used in any downstream models, and renaming it will not affect the schema or behavior of this model."
+        },
+        {
+          "case_id": "maturity001-rename-149e59c78d8f",
+          "model": "stg_claim_lines",
+          "classification": "compatible",
+          "reason": "No dependency on the source column '_fivetran_synced_at' exists in the selected dbt graph. The column is not used in any downstream models, and renaming it will not affect the schema or behavior of this model."
+        },
+        {
+          "case_id": "maturity001-rename-149e59c78d8f",
+          "model": "stg_doc_specialties",
+          "classification": "compatible",
+          "reason": "No dependency on the source column '_fivetran_synced_at' exists in the selected dbt graph. The column is not used in any downstream models, and renaming it will not affect the schema or behavior of this model."
+        },
+        {
+          "case_id": "maturity001-rename-149e59c78d8f",
+          "model": "stg_patients",
+          "classification": "compatible",
+          "reason": "No dependency on the source column '_fivetran_synced_at' exists in the selected dbt graph. The column is not used in any downstream models, and renaming it will not affect the schema or behavior of this model."
+        },
+        {
+          "case_id": "maturity001-rename-17b022b028b8",
+          "model": "stg_claims",
+          "classification": "compatible",
+          "reason": "The model 'stg_claims' does not use the 'created' column from the source, so renaming it would not affect this model."
+        },
+        {
+          "case_id": "maturity001-rename-17b022b028b8",
+          "model": "stg_claim_diagnosis",
+          "classification": "compatible",
+          "reason": "The model 'stg_claim_diagnosis' does not use the 'created' column from the source, so renaming it would not affect this model."
+        }
+      ]
+    }
+  },
+  {
+    "run_file": ".runs/llm-eval-20261202/workflow-llama3.1-8b.json",
+    "model": "llama3.1:8b",
+    "strategy": "workflow",
+    "evidence_mode": "retrieved",
+    "num_ctx": 16384,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "think": false,
+    "measurement_integrity_valid": true,
+    "cases": 320,
+    "completed": 167,
+    "failed_closed": 153,
+    "failure_codes": {
+      "ProviderError:CONTEXT_LIMIT": 30,
+      "ProviderError:INCOMPLETE_RESPONSE": 42,
+      "ValueError:INVESTIGATION_FAILED": 43,
+      "BudgetExceeded:INVESTIGATION_FAILED": 5,
+      "ContextBudgetError:INVESTIGATION_FAILED": 32,
+      "ProviderError:REQUEST_FAILED": 1
+    },
+    "first_attempt_valid_rate": 0.45,
+    "cases_needing_repair": 23,
+    "validation_events": {
+      "invalid_structure": 25,
+      "invalid_citation": 5,
+      "label_disagreement": 9,
+      "other_validation": 86,
+      "invented_model_or_citation": 1
+    },
+    "cases_with_event": {
+      "invalid_structure": 24,
+      "invalid_citation": 3,
+      "label_disagreement": 9,
+      "other_validation": 61,
+      "invented_model_or_citation": 1
+    },
+    "label_disagreement_case_rate": 0.0281,
+    "invented_model_or_citation_case_rate": 0.0125,
+    "guarded_application": {
+      "success_rate": 0.48125,
+      "classification_accuracy": 0.2462686567164179,
+      "false_safe_count": 0,
+      "micro_impact_recall": 0.42790697674418604
+    },
+    "findings": 343,
+    "citations_per_finding_median": 1,
+    "column_citation_relevance": {
+      "eligible": 121,
+      "hit": 118,
+      "rate": 0.9752
+    },
+    "rules_citation_overlap": {
+      "eligible": 100,
+      "hit": 100,
+      "rate": 1.0
+    },
+    "prose_unverifiable_name_findings": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "prose_contradicts_sql": {
+      "count": 0,
+      "rate": 0.0
+    },
+    "latency_seconds": {
+      "completed_p50": 16.966,
+      "completed_p95": 41.726,
+      "all_cases_p50": 20.285,
+      "all_cases_p95": 86.334,
+      "max": 120.768
+    },
+    "tokens_median": {
+      "input": 13054,
+      "output": 342
+    },
+    "examples": {
+      "unverifiable_names": [],
+      "contradictions": []
+    }
+  }
+]

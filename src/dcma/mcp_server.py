@@ -22,6 +22,7 @@ from pydantic import Field
 from dcma.contracts import ChangeRequest
 from dcma.evidence_context import build_evidence_context, collect_observations
 from dcma.investigation import Investigation, canonical_type
+from dcma.policy import compatibility_policy
 from dcma.review import build_review
 from dcma.workspace import Project, Workspace, load_projects
 
@@ -105,7 +106,9 @@ def create_mcp_server(
             raise ToolError("Migration tools are busy; retry after the active calls finish")
         deadline = time.monotonic() + timeout_seconds
         try:
-            investigation = Investigation(Workspace(registry[request.project_id]), request)
+            investigation = Investigation(
+                Workspace(registry[request.project_id], deadline=deadline), request
+            )
             if may_read_values and not allow_source_profile and needs_current_values(investigation):
                 raise ToolError(
                     "This operation may compare current source values; operator consent via --allow-source-profile is disabled"
@@ -140,12 +143,7 @@ def create_mcp_server(
                     "id": name,
                     "engine": project.database.kind,
                     "dialect": project.dialect,
-                    "compatibility_policy": {
-                        "allow_lossless_integer_widening": project.allow_lossless_integer_widening,
-                        "name": "verified_lossless_current_integer_widening"
-                        if project.allow_lossless_integer_widening
-                        else "strict_output_contract",
-                    },
+                    "compatibility_policy": compatibility_policy(project),
                     "current_value_comparison_policy_enabled": (
                         project.allow_lossless_integer_widening
                         and project.database.kind == "duckdb"
@@ -211,6 +209,7 @@ def create_mcp_server(
             investigation.validate_assessment(assessment)
             return {
                 "assessment": assessment.model_dump(mode="json"),
+                "compatibility_policy": compatibility_policy(investigation),
                 "review": build_review(
                     assessment,
                     source_check=investigation.verification_checks()["not_null_check"],

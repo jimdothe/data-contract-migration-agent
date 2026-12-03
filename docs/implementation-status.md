@@ -16,6 +16,10 @@ Delivered:
   input columns, derived-row dependencies through `DISTINCT`, `GROUP BY ALL`
   and `COUNT(*)`, named-window controls, guarded `LIMIT`/`OFFSET`, and unique
   registered identity resolution for unqualified physical references.
+- `DISTINCT ON` keys and simple DuckDB projection `UNNEST` inputs retain
+  row-membership dependencies even when a child drops the projected value.
+  Unsupported expansion shapes remain unknown. Synthetic NULL witnesses cover
+  direct, CTE and registered-parent paths through downstream `COUNT(*)`.
 - Isolated schema-only DuckDB counterfactual binding for supported rename/type
   changes: private empty catalogs, strict baseline/output-catalog alignment,
   per-model binding/output-schema facts and no customer-row copy or migration.
@@ -50,9 +54,16 @@ Delivered:
   scope, fingerprints, trace and history/export with structured recorded checks.
 - A model-free migration evaluator and guarded-model comparison runner with explicit
   inference opt-in, current runtime/source provenance and create-only result files.
+- Shared, fingerprinted policy descriptions in CLI, web and MCP assessment
+  exports. Metadata-only navigation avoids database hashing and cannot produce
+  an assessment. Runtime hashing, probes and source queries share one deadline.
+- Live PostgreSQL 17 integration checks for metadata, bounded samples, full NULL
+  predicates, refused writes, cancellation and end-to-end source review gates,
+  with a dedicated PostgreSQL service in CI.
 
-The supported validation fixture is DuckDB. PostgreSQL adapter code exists, but
-live integration and stable transactional snapshot semantics remain unverified.
+The full evaluation fixture is DuckDB. Live PostgreSQL integration covers the
+read-only adapter and source review gates; stable transactional snapshot semantics
+and PostgreSQL schema/value counterfactual verification remain unverified.
 The schema probe binds/describes registered SQL over empty private relations;
 it does not run customer model queries, copy customer rows, prove conversion/value
 semantics or apply DDL to a customer database. Supported generator exceptions are

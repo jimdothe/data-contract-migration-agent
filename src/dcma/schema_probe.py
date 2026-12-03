@@ -698,7 +698,7 @@ def _table(con, relation, columns):
     con.execute(f"CREATE TABLE {_name(relation)} ({declarations})")
 
 
-def _connect(relations):
+def _connect(relations, *, deadline=None):
     con = duckdb.connect(
         ":memory:",
         config={
@@ -710,7 +710,14 @@ def _connect(relations):
             "max_temp_directory_size": "0B",
         },
     )
+    timer = None
     try:
+        if deadline is not None:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError
+            timer = threading.Timer(remaining, con.interrupt)
+            timer.start()
         databases = {relation[0] for relation in relations.values() if relation[0]}
         for database in sorted(databases):
             if database.lower() != "memory":
@@ -727,6 +734,9 @@ def _connect(relations):
     except Exception:
         con.close()
         raise
+    finally:
+        if timer is not None:
+            timer.cancel()
 
 
 def _describe(con, sql):
@@ -774,8 +784,13 @@ def probe_workspace(
         result.reason = "Registered model scope or project identity is unsupported"
         return result
     started = time.monotonic()
+    deadline = started + timeout_seconds
+    if getattr(workspace, "deadline", None) is not None:
+        deadline = min(deadline, workspace.deadline)
     connections, timers = [], []
     try:
+        if workspace.database_hash is None or time.monotonic() >= deadline:
+            raise TimeoutError
         relations, uids = _relations(workspace)
         source_uid, _ = workspace.source(request)
         source_key = uids[source_uid]
@@ -801,6 +816,8 @@ def probe_workspace(
         keys_to_models = {uids[uid]: name for name, uid in workspace.models.items()}
         total_sql_bytes = 0
         for model, uid in workspace.models.items():
+            if time.monotonic() >= deadline:
+                raise TimeoutError
             try:
                 sql = workspace.read_model(model)["compiled_sql"]
                 total_sql_bytes += len(sql.encode())
@@ -834,18 +851,16 @@ def probe_workspace(
             ordered.extend(ready)
             pending.difference_update(ready)
         for mapping in (relations, proposed):
-            if time.monotonic() - started >= timeout_seconds:
+            if time.monotonic() >= deadline:
                 raise UnsupportedProbe("Schema probe deadline exceeded")
-            con = _connect(mapping)
+            con = _connect(mapping, deadline=deadline)
             connections.append(con)
-            timer = threading.Timer(
-                max(0.001, timeout_seconds - (time.monotonic() - started)), con.interrupt
-            )
+            timer = threading.Timer(max(0.001, deadline - time.monotonic()), con.interrupt)
             timer.start()
             timers.append(timer)
         before, after = connections
         for model in ordered:
-            if time.monotonic() - started >= timeout_seconds:
+            if time.monotonic() >= deadline:
                 raise UnsupportedProbe("Schema probe deadline exceeded")
             if model in rejected:
                 result.models[model] = rejected[model]
@@ -926,13 +941,13 @@ def probe_workspace(
             )
             _table(before, relation, baseline_shape)
             _table(after, relation, proposed_shape)
-        if time.monotonic() - started >= timeout_seconds:
+        if time.monotonic() >= deadline:
             raise UnsupportedProbe("Schema probe deadline exceeded during final binding")
         result.supported = True
         result.reason = (
             "Schema-only counterfactual binding completed; this is not a migration-safety verdict"
         )
-    except (UnsupportedProbe, duckdb.Error, ValueError, KeyError, RecursionError):
+    except (TimeoutError, UnsupportedProbe, duckdb.Error, ValueError, KeyError, RecursionError):
         result.reason = "Schema probe is unsupported, incomplete or exceeded its budget"
         for model in workspace.models:
             previous = result.models.get(model)

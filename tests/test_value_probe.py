@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import time
 
 import duckdb
 import pytest
@@ -106,6 +107,71 @@ def run(item, request, **kwargs):
     return result
 
 
+def test_metadata_workspace_has_no_assessment_or_database_proof(tmp_path, monkeypatch):
+    from dcma.investigation import Investigation
+
+    item, request = fixture(
+        tmp_path,
+        {"model": "SELECT a FROM original_catalog.main.source"},
+        {"model": [("a", "INTEGER")]},
+    )
+    monkeypatch.setattr(
+        item.project.database,
+        "fingerprint",
+        lambda *args, **kwargs: pytest.fail("Metadata workspace must not hash database bytes"),
+    )
+    metadata = Workspace(item.project, metadata_only=True)
+    assert metadata.database_hash is None
+    assert metadata.validate_source(request)["column"]["name"] == "a"
+    with pytest.raises(ValueError, match="Metadata-only"):
+        metadata.validate_snapshot()
+    with pytest.raises(ValueError, match="Metadata-only"):
+        Investigation(metadata, request)
+    schema = probe_workspace(metadata, request)
+    assert not schema.supported
+    assert all(model.status == "unsupported" for model in schema.models.values())
+
+
+def test_expired_shared_deadline_invalidates_schema_and_value_proofs(tmp_path, monkeypatch):
+    item, request = fixture(
+        tmp_path,
+        {"model": "SELECT a FROM original_catalog.main.source"},
+        {"model": [("a", "INTEGER")]},
+    )
+    schema = probe_workspace(item, request)
+    assert schema.supported
+    item.deadline = time.monotonic() - 1
+    monkeypatch.setattr(
+        item.project.database,
+        "connect",
+        lambda **kwargs: pytest.fail("Expired probes must not open a database"),
+    )
+    expired_schema = probe_workspace(item, request)
+    assert not expired_schema.supported
+    assert expired_schema.models["model"].status == "unsupported"
+    values = probe_widening_values(item, request, schema_result=schema)
+    assert not values.supported
+    assert not values.models["model"].completed
+    assert values.models["model"].difference_exists is None
+
+
+def test_workspace_shared_deadline_cannot_be_extended(tmp_path):
+    item, request = fixture(
+        tmp_path,
+        {"model": "SELECT a FROM original_catalog.main.source"},
+        {"model": [("a", "INTEGER")]},
+    )
+    deadline = time.monotonic() + 10
+    item.bind_deadline(deadline)
+    item.bind_deadline(deadline + 100)
+    assert item.deadline == deadline
+    item.deadline = time.monotonic() - 1
+    with pytest.raises(TimeoutError):
+        item.validate_source(request)
+    with pytest.raises(TimeoutError):
+        item.validate_snapshot()
+
+
 def test_full_duplicate_and_null_multisets_equal_and_database_bytes_unchanged(tmp_path):
     item, request = fixture(
         tmp_path,
@@ -202,9 +268,9 @@ def test_blocked_function_never_reaches_the_read_only_value_query(tmp_path, monk
     original = item.project.database.connect
     calls = []
 
-    def counted():
+    def counted(**kwargs):
         calls.append(1)
-        return original()
+        return original(**kwargs)
 
     monkeypatch.setattr(item.project.database, "connect", counted)
     result = probe_widening_values(item, request, schema_result=schema)
@@ -236,14 +302,14 @@ def test_global_deadline_invalidates_partial_equalities(tmp_path, monkeypatch):
     )
     schema = probe_workspace(item, request)
     original = value_probe._comparison
-    elapsed = [0]
+    elapsed = [time.monotonic()]
     from types import SimpleNamespace
 
     monkeypatch.setattr(value_probe, "time", SimpleNamespace(monotonic=lambda: elapsed[0]))
 
     def comparison(*args):
         sql = original(*args)
-        elapsed[0] = 20
+        elapsed[0] += 20
         return sql
 
     monkeypatch.setattr(value_probe, "_comparison", comparison)
@@ -290,8 +356,8 @@ def test_value_query_interrupt_is_not_reported_as_equality(tmp_path, monkeypatch
             self.con.interrupt()
 
     @contextmanager
-    def connect():
-        with original() as con:
+    def connect(**kwargs):
+        with original(**kwargs) as con:
             yield Proxy(con)
 
     monkeypatch.setattr(item.project.database, "connect", connect)
@@ -311,11 +377,11 @@ def test_post_comparison_snapshot_failure_invalidates_all_equalities(tmp_path, m
     original = item.validate_snapshot
     calls = []
 
-    def validate():
+    def validate(**kwargs):
         calls.append(1)
         if len(calls) > 1:
             raise ValueError("Unit provenance failure")
-        return original()
+        return original(**kwargs)
 
     monkeypatch.setattr(item, "validate_snapshot", validate)
     result = probe_widening_values(item, request, schema_result=schema)
