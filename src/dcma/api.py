@@ -31,7 +31,7 @@ from dcma.workspace import ROOT, Workspace, load_projects
 class Submission(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     request: ChangeRequest
-    strategy: Literal["rules", "react", "workflow"] = "rules"
+    strategy: Literal["rules", "react", "workflow", "grounded"] = "rules"
     consent_to_model: bool = False
 
 

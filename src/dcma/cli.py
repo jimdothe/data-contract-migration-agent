@@ -22,7 +22,9 @@ def main():
     investigate = commands.add_parser("investigate")
     investigate.add_argument("--request", type=Path, required=True)
     investigate.add_argument("--config", type=Path)
-    investigate.add_argument("--strategy", choices=["rules", "react", "workflow"], default="rules")
+    investigate.add_argument(
+        "--strategy", choices=["rules", "react", "workflow", "grounded"], default="rules"
+    )
     investigate.add_argument("--model")
     investigate.add_argument("--provider", choices=["ollama", "openai"], default="ollama")
     investigate.add_argument("--ollama-host")

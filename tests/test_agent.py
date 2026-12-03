@@ -408,3 +408,113 @@ def test_final_validation_cannot_complete_after_deadline(monkeypatch, investigat
         run_agent(investigation, strategy, provider, Budget(max_seconds=1))
     assert not any(event["kind"] == "completed" for event in failure.value.trace)
     assert failure.value.metrics["seconds"] == 2.0
+
+
+class GroundedProvider:
+    input_tokens = 0
+    output_tokens = 0
+
+    def __init__(self, outputs):
+        self.outputs = iter(outputs)
+        self.schemas = []
+        self.messages = []
+
+    def generate_json(self, messages, *, schema):
+        self.messages = copy.deepcopy(messages)
+        self.schemas.append(schema)
+        self.input_tokens += 100
+        self.output_tokens += 50
+        return next(self.outputs)
+
+
+def grounded_output(investigation):
+    return {
+        "findings": {
+            f.model: {
+                "reason": f"Model {f.model} explanation.",
+                "evidence_ids": [f"{f.model}:L{f.evidence[0].start_line}"] * 2,
+            }
+            for f in investigation.baseline().findings
+        },
+        "conclusion": "Scripted grounded explanation, not a live LLM.",
+    }
+
+
+def test_grounded_constrains_scope_and_citations(investigation):
+    provider = GroundedProvider([grounded_output(investigation)])
+    result = run_agent(investigation, "grounded", provider)
+    schema = provider.schemas[0]
+    models = list(investigation.workspace.models)
+    assert schema["properties"]["findings"]["required"] == models
+    assert schema["properties"]["findings"]["additionalProperties"] is False
+    allowed = schema["properties"]["findings"]["properties"][models[0]]["properties"][
+        "evidence_ids"
+    ]["items"]["enum"]
+    assert allowed and all(ref.split(":L")[0] in models for ref in allowed)
+    assert len(provider.messages) == 3
+    assert "evidence_context" in provider.messages[-1]["content"]
+    assert result["metrics"]["first_attempt_valid"] is True
+    assert result["metrics"]["turns"] == 1
+    mechanical = {f.model: f.classification for f in investigation.baseline().findings}
+    for finding in result["assessment"]["findings"]:
+        assert finding["classification"] == mechanical[finding["model"]]
+        assert len(finding["evidence"]) == 1  # duplicate IDs are collapsed
+
+
+def test_grounded_repairs_missing_model_once(investigation):
+    bad = grounded_output(investigation)
+    bad["findings"].pop(next(iter(bad["findings"])))
+    provider = GroundedProvider([bad, grounded_output(investigation)])
+    result = run_agent(investigation, "grounded", provider)
+    assert result["metrics"]["repairs"] == 1
+    assert result["metrics"]["first_attempt_valid"] is False
+    assert any(e["kind"] == "validation_failed" for e in result["trace"])
+
+
+def test_grounded_fails_closed_after_repair_budget(investigation):
+    provider = GroundedProvider([{"findings": {}, "conclusion": "x"}] * 2)
+    with pytest.raises(ValueError):
+        run_agent(investigation, "grounded", provider)
+
+
+def test_grounded_requires_constrained_provider(investigation):
+    with pytest.raises(ValueError, match="constrained JSON"):
+        run_agent(investigation, "grounded", ScriptedProvider([]))
+
+
+def test_native_local_grounded_sends_case_schema_offline(monkeypatch, investigation):
+    from dcma import providers
+
+    seen = []
+    monkeypatch.setattr(
+        providers,
+        "ollama_model_metadata",
+        lambda *a, **k: {
+            "model": "qwen3:8b",
+            "model_digest": "a" * 64,
+            "num_ctx": 32768,
+            "preflight_verified": True,
+            "capabilities": ["completion"],
+        },
+    )
+
+    def respond(host, endpoint, payload, timeout):
+        seen.append(payload)
+        return {
+            "model": "qwen3:8b",
+            "done": True,
+            "done_reason": "stop",
+            "prompt_eval_count": 1000,
+            "eval_count": 300,
+            "message": {"role": "assistant", "content": json.dumps(grounded_output(investigation))},
+        }
+
+    monkeypatch.setattr(providers, "_request_json", respond)
+    provider = providers.OllamaProvider(num_ctx=32768)
+    result = run_agent(investigation, "grounded", provider)
+    assert len(seen) == 1
+    assert seen[0]["format"]["properties"]["findings"]["required"] == list(
+        investigation.workspace.models
+    )
+    assert result["metrics"]["evidence_mode"] == "retrieved"
+    assert result["trace"][-1]["kind"] == "completed"

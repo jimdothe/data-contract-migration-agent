@@ -237,7 +237,7 @@ def run_suite(
     evidence_mode: str = "retrieved",
     allow_model_calls: bool = False,
 ) -> dict:
-    if strategy not in {"rules", "react", "workflow"}:
+    if strategy not in {"rules", "react", "workflow", "grounded"}:
         raise ValueError("Unknown migration strategy")
     if provider_name not in {"ollama", "openai"}:
         raise ValueError("provider_name must be ollama or openai")
@@ -543,7 +543,9 @@ def run_suite(
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--strategy", choices=["rules", "react", "workflow"], default="rules")
+    parser.add_argument(
+        "--strategy", choices=["rules", "react", "workflow", "grounded"], default="rules"
+    )
     parser.add_argument("--model")
     parser.add_argument("--provider", choices=["ollama", "openai"], default="ollama")
     parser.add_argument("--ollama-host")
