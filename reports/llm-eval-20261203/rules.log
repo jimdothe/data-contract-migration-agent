@@ -1,0 +1,33 @@
+{
+  "split": "all",
+  "strategy": "rules",
+  "scores": {
+    "evaluation": "benchmark-derived impact assessment",
+    "total_cases": 320,
+    "submitted_cases": 320,
+    "successful_cases": 289,
+    "success_rate": 0.903125,
+    "false_safe_count": 0,
+    "unknown_ground_truth_count": 22,
+    "unwarranted_safe_count": 5,
+    "micro_impact_precision": 1.0,
+    "micro_impact_recall": 1.0,
+    "classification_accuracy": 0.9664179104477612
+  },
+  "operations": {
+    "completed_cases": 320,
+    "failed_cases": 0,
+    "median_seconds_completed": 0.10250000000000001,
+    "median_end_to_end_seconds_completed": 0.1305,
+    "completed_input_tokens": 0,
+    "completed_output_tokens": 0,
+    "failed_observed_input_tokens": 0,
+    "failed_observed_output_tokens": 0,
+    "usage_unavailable_calls": 0,
+    "usage_complete": true,
+    "external_api_cost_usd": 0,
+    "total_cost_usd": 0,
+    "first_attempt_successful_cases": 289,
+    "failure_cost_warning": "Failed runs may consume tokens; unknown costs are never treated as zero."
+  }
+}

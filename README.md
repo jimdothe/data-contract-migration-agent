@@ -144,20 +144,29 @@ export DCMA_PROVIDER=ollama
 export OLLAMA_MODEL=qwen3:8b
 export OLLAMA_HOST=http://127.0.0.1:11434
 uv run dcma investigate --request examples/rename-request.json \
-  --strategy workflow --provider ollama --model qwen3:8b
+  --strategy grounded --provider ollama --model qwen3:8b --num-ctx 32768 \
+  --max-output-tokens 3400
 uv run dcma serve --port 8863
 ```
 
-Both the staged `workflow` and adaptive `react` strategy use strict typed decisions
-and the same read-only allowlisted tools. The UI requires per-run model-data
-consent. Local model configuration is reported without making a model call.
-Model availability is checked only for a consented run.
+The recommended `grounded` strategy collects evidence deterministically, then makes
+one model call under a case-specific JSON schema: every registered model must appear
+exactly once, and citations can only be IDs from the retrieved evidence. The staged
+`workflow` and adaptive `react` strategies let the model choose further inspection
+actions. All strategies use strict typed output and the same read-only allowlisted
+tools. The UI requires per-run model-data consent. Local model configuration is
+reported without making a model call. Model availability is checked only for a
+consented run.
 
 Final risk labels must agree with conservative mechanical analysis. The model
 explains mechanisms and selects authentic source evidence; it cannot override
 unknowns, invent a dependency path, approve a deployment or execute a migration.
-Local-model integration has offline protocol/regression coverage; no new live
-Qwen migration-risk accuracy is claimed.
+
+On all 320 benchmark cases, grounded mode completed every case with a valid first
+answer on both `qwen3:8b` and `llama3.1:8b`. The earlier `workflow` strategy failed
+closed on 37% and 48% of cases respectively. These runs measure output reliability
+and citation grounding, not independent classification accuracy. See the
+[local LLM evaluation](reports/llm-evaluation-20261203.md).
 
 Default migration-local settings: 16,384 allocated context tokens, thinking off,
 2,400 output tokens/request, 90 seconds/request, 180 seconds/investigation and
@@ -178,7 +187,11 @@ turn a changed output contract into a fabricated parent build failure.
 When performed, separate typed `value_check` facts retain completion and
 difference Booleans with sanitized reasons, never customer result rows.
 No dense embeddings or vector service is required. Full evidence remains an
-explicit comparison option; retrieval has no demonstrated accuracy gain.
+explicit comparison option. In grounded mode, retrieval kept all 320 cases within
+a 32K context (full SQL fit 290), cut median input tokens by 28–30%, and raised
+the share of citations that name the changed column from 67–76% to 97–100% on the
+cases both modes completed. Labels come from rules either way, so this is a
+grounding result, not a classification-accuracy gain.
 
 An optional official-SDK stdio MCP server exposes registered migration inspection
 and deterministic assessment tools, not the analytics agent's SQL execution tools:
@@ -200,6 +213,9 @@ policy and source-read capabilities are discoverable through `list_projects`.
 No raw rows, arbitrary SQL, file browser,
 connection-string input, model generation or migration execution tool exists.
 Built-in CLI/UI calls the same inspection components directly, not through MCP.
+`uv run --extra mcp python examples/mcp_client.py` drives the server with the official
+MCP Python client: it lists the seven read-only tools, then calls `lineage`,
+`retrieve_evidence` and `assess_change` on the example rename request.
 
 ## Register existing customer dbt metadata
 
