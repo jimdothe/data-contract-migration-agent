@@ -217,6 +217,47 @@ Built-in CLI/UI calls the same inspection components directly, not through MCP.
 MCP Python client: it lists the seven read-only tools, then calls `lineage`,
 `retrieve_evidence` and `assess_change` on the example rename request.
 
+## Apache Iceberg sources and Hive migration readiness
+
+Iceberg tracks columns by field ID and only allows certain type promotions, so a
+column change can be safe for the table itself but still break downstream SQL, or the
+other way round. The agent checks both and reports the stricter verdict.
+
+```sh
+uv sync --locked --extra iceberg   # only needed to read a live PyIceberg catalog
+uv run dcma investigate --request examples/rename-request.json \
+  --iceberg-metadata examples/iceberg/subscription_periods.metadata.json
+# or: --iceberg-catalog <pyiceberg catalog> --iceberg-table main.subscription_periods
+```
+
+The output adds `table_format_check` and `combined_verdict`:
+
+| Proposed change | Iceberg table | Example |
+| --- | --- | --- |
+| Rename | Metadata-only; data files stay readable | Downstream SQL by name is still reviewed |
+| `int`→`long`, `float`→`double`, wider decimal precision | Metadata-only promotion | Partition or sort source columns need review |
+| Any other type change | Rejected; needs a new column and rewrite | `int`→`string` blocks |
+| Required→optional | Metadata-only, except identifier fields | Optional→required is rejected |
+
+Rules cover format versions 1 and 2. Format-version-3 promotions and nested type
+changes return unknown. If the dbt catalog type does not match the Iceberg field type,
+the check returns unknown instead of a verdict.
+
+To plan a move from Hive Metastore, pass a JSON export of the tables:
+
+```sh
+uv run dcma iceberg-readiness --hms-export examples/iceberg/hms-export.json \
+  --project-id sales_dbt --dialect spark
+```
+
+Each table gets a status and a migration path. `ready` tables use Parquet, ORC or
+Avro and can be registered in place. `rewrite_required` covers text, CSV, JSON,
+SequenceFile, RCFile and Hive ACID tables. `blocked` tables have types Iceberg cannot
+store, such as `uniontype`. Columns whose type changes on the way, for example
+`smallint`→`int` or `char(3)`→`string`, are listed. With `--project-id`, the report
+also lists them as ready-to-run type-change requests for the dbt lineage review.
+The report reads metadata only and does not open data files or run a migration.
+
 ## Register existing customer dbt metadata
 
 Use [examples/projects.json](examples/projects.json) with the project's existing

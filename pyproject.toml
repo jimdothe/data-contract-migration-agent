@@ -1,7 +1,7 @@
 [project]
 name = "data-contract-migration-agent"
 version = "0.1.0"
-description = "Read-only dbt data-contract change impact and migration-risk assessment with guarded local agents, evidence, review gates and execution-backed evaluation"
+description = "Read-only dbt and Apache Iceberg data-contract change impact and migration-risk assessment with guarded local agents, evidence, review gates and execution-backed evaluation"
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "dbt-core>=1.9,<1.11",
@@ -19,6 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 mcp = ["mcp>=2,<3"]
+iceberg = ["pyiceberg[sql-sqlite,pyarrow]>=0.9,<0.13"]
 
 [project.scripts]
 dcma = "dcma.cli:main"
