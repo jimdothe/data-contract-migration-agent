@@ -1,0 +1,36 @@
+{
+  "format-version": 2,
+  "table-uuid": "5f0c6a2e-8d1b-4c39-9a57-2e4b0f6d1c83",
+  "location": "s3://example-warehouse/main/subscription_periods",
+  "last-sequence-number": 0,
+  "last-updated-ms": 1765411200000,
+  "last-column-id": 5,
+  "current-schema-id": 0,
+  "schemas": [
+    {
+      "schema-id": 0,
+      "type": "struct",
+      "identifier-field-ids": [1],
+      "fields": [
+        {"id": 1, "name": "subscription_id", "required": true, "type": "int"},
+        {"id": 2, "name": "customer_id", "required": false, "type": "int"},
+        {"id": 3, "name": "start_date", "required": false, "type": "date"},
+        {"id": 4, "name": "end_date", "required": false, "type": "date"},
+        {"id": 5, "name": "monthly_amount", "required": false, "type": "int"}
+      ]
+    }
+  ],
+  "default-spec-id": 0,
+  "partition-specs": [
+    {"spec-id": 0, "fields": [
+      {"source-id": 3, "field-id": 1000, "name": "start_month", "transform": "month"}
+    ]}
+  ],
+  "last-partition-id": 1000,
+  "default-sort-order-id": 0,
+  "sort-orders": [{"order-id": 0, "fields": []}],
+  "properties": {},
+  "snapshots": [],
+  "snapshot-log": [],
+  "metadata-log": []
+}

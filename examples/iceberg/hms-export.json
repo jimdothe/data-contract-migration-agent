@@ -1,0 +1,67 @@
+{
+  "tables": [
+    {
+      "dbName": "sales",
+      "tableName": "orders",
+      "tableType": "EXTERNAL_TABLE",
+      "parameters": {"EXTERNAL": "TRUE"},
+      "partitionKeys": [{"name": "dt", "type": "string"}],
+      "sd": {
+        "cols": [
+          {"name": "order_id", "type": "bigint"},
+          {"name": "quantity", "type": "smallint"},
+          {"name": "currency", "type": "char(3)"},
+          {"name": "amount", "type": "decimal(12,2)"}
+        ],
+        "inputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+        "serdeInfo": {"serializationLib": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"},
+        "numBuckets": -1,
+        "bucketCols": []
+      }
+    },
+    {
+      "dbName": "sales",
+      "tableName": "customers",
+      "tableType": "MANAGED_TABLE",
+      "parameters": {"transactional": "true"},
+      "partitionKeys": [],
+      "sd": {
+        "cols": [
+          {"name": "customer_id", "type": "bigint"},
+          {"name": "email", "type": "string"}
+        ],
+        "inputFormat": "org.apache.hadoop.hive.ql.io.orc.OrcInputFormat",
+        "serdeInfo": {"serializationLib": "org.apache.hadoop.hive.ql.io.orc.OrcSerde"}
+      }
+    },
+    {
+      "dbName": "sales",
+      "tableName": "raw_clickstream",
+      "tableType": "EXTERNAL_TABLE",
+      "parameters": {},
+      "partitionKeys": [{"name": "dt", "type": "string"}],
+      "sd": {
+        "cols": [
+          {"name": "event_id", "type": "string"},
+          {"name": "payload", "type": "string"}
+        ],
+        "inputFormat": "org.apache.hadoop.mapred.TextInputFormat",
+        "serdeInfo": {"serializationLib": "org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe"}
+      }
+    },
+    {
+      "dbName": "sales",
+      "tableName": "legacy_events",
+      "tableType": "EXTERNAL_TABLE",
+      "parameters": {},
+      "partitionKeys": [],
+      "sd": {
+        "cols": [
+          {"name": "event_id", "type": "bigint"},
+          {"name": "detail", "type": "uniontype<int,string>"}
+        ],
+        "inputFormat": "org.apache.hadoop.hive.ql.io.orc.OrcInputFormat"
+      }
+    }
+  ]
+}

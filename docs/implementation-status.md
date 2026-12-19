@@ -57,6 +57,11 @@ Delivered:
 - Shared, fingerprinted policy descriptions in CLI, web and MCP assessment
   exports. Metadata-only navigation avoids database hashing and cannot produce
   an assessment. Runtime hashing, probes and source queries share one deadline.
+- Apache Iceberg source checks from table metadata JSON or a PyIceberg catalog:
+  field-ID renames, v1/v2 type promotions, nullability and identifier-field rules,
+  partition/sort source review, catalog-type consistency, and a combined verdict with
+  the dbt review. Hive Metastore export readiness: file format, ACID, unsupported and
+  promoted types, bucketing, and downstream type-change requests. Metadata only.
 - Live PostgreSQL 17 integration checks for metadata, bounded samples, full NULL
   predicates, refused writes, cancellation and end-to-end source review gates,
   with a dedicated PostgreSQL service in CI.

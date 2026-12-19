@@ -43,7 +43,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: '3.11'
-      - run: uv sync --locked --extra mcp
+      - run: uv sync --locked --extra mcp --extra iceberg
       - name: Cache downloaded and prepared integration fixtures
         uses: actions/cache@v4
         with:
@@ -55,7 +55,7 @@ jobs:
         run: uv run python -m dcma.prepare
       - run: uv run --extra mcp ruff check src tests scripts
       - run: uv run --extra mcp ruff format --check src tests scripts
-      - run: uv run --extra mcp pytest -q
+      - run: uv run --extra mcp --extra iceberg pytest -q
       - run: node --check src/dcma/nlq/web/app.js
       - run: node --check src/dcma/web/app.js
       - run: uv build
