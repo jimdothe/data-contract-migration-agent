@@ -1,0 +1,8 @@
+{
+  "request_id": "constraint",
+  "project_id": "demo",
+  "table": "subscriptions",
+  "column": "note",
+  "kind": "nullability",
+  "nullable": false
+}

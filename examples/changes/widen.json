@@ -1,0 +1,8 @@
+{
+  "request_id": "widen",
+  "project_id": "demo",
+  "table": "subscriptions",
+  "column": "subscription_id",
+  "kind": "type",
+  "new_type": "BIGINT"
+}

@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/mark.svg">
   <title>Data Contract Migration Agent</title>
   <link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script>
 </head>
 <body>
   <aside>
-    <div class="brand"><span class="brand-mark">D</span><strong>Data Contract<br>Migration Agent</strong></div>
+    <div class="brand"><img src="/assets/mark.svg" width="39" height="39" alt=""><strong>Data Contract<br>Migration Agent</strong></div>
     <div class="workspace-label">WORKSPACE</div><div class="nav-current">◈ &nbsp; Impact investigation</div>
     <div class="aside-bottom"><span class="dot"></span> Local workspace<br><small>Read-only database access</small></div>
   </aside>
@@ -39,7 +40,7 @@
       <section class="results-column">
         <div class="panel report-panel">
           <div class="panel-heading"><h2>Impact assessment</h2><span id="status" class="status">Ready</span></div>
-          <div id="empty-state"><div class="graph-glyph">◌ — ◇ — ◌</div><h3>Follow the change, not the guesswork.</h3><p>Select a source column to inspect downstream models, SQL usage, and supporting evidence.</p><div class="empty-tags"><span>dbt lineage</span><span>Column usage</span><span>SQL citations</span></div></div>
+          <div id="empty-state"><div class="graph-glyph">◌ — ◇ — ◌</div><h3>Which models use this column?</h3><p>Select a source column and propose a change to see downstream models and the SQL they use.</p><div class="empty-tags"><span>dbt lineage</span><span>Column usage</span><span>SQL citations</span></div></div>
           <div id="progress" aria-live="polite" hidden></div><div id="error" role="alert" hidden></div>
           <div id="report" hidden>
             <div id="review-summary" class="review-summary"><div id="review-verdict" class="eyebrow"></div><h3 id="review-action"></h3><p class="hint">Deterministic review of the assessment—not an independent AI opinion or execution permission.</p></div>
@@ -56,7 +57,7 @@
         <div class="panel history-panel"><div class="panel-heading"><h2>Recent investigations</h2><span class="muted">Local history</span></div><div id="history"><p class="hint">No investigations yet.</p></div></div>
       </section>
     </div>
-    <footer>Evidence-backed change review <span>DuckDB validated · PostgreSQL integration not verified · dbt artifacts</span></footer>
+    <footer>Evidence-backed change review <span>DuckDB validated · PostgreSQL read-only checks · dbt artifacts</span></footer>
   </main>
 </body>
 </html>

@@ -1,6 +1,9 @@
 [project]
 name = "data-contract-migration-agent"
-version = "0.1.0"
+version = "0.2.0"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
 description = "Read-only dbt and Apache Iceberg data-contract change impact and migration-risk assessment with guarded local agents, evidence, review gates and execution-backed evaluation"
 requires-python = ">=3.11,<3.13"
 dependencies = [
@@ -17,11 +20,19 @@ dependencies = [
   "uvicorn>=0.34,<1",
 ]
 
+[project.urls]
+Homepage = "https://jimdothe.github.io/data-contract-migration-agent/"
+Repository = "https://github.com/jimdothe/data-contract-migration-agent"
+Issues = "https://github.com/jimdothe/data-contract-migration-agent/issues"
+Changelog = "https://github.com/jimdothe/data-contract-migration-agent/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 mcp = ["mcp>=2,<3"]
 iceberg = ["pyiceberg[sql-sqlite,pyarrow]>=0.9,<0.13"]
 
 [project.scripts]
+dcma-demo = "dcma.demo:main"
+dcma-check = "dcma.check:main"
 dcma = "dcma.cli:main"
 dcma-mcp = "dcma.mcp_server:main"
 bird-agent = "dcma.nlq.cli:main"

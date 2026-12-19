@@ -1,0 +1,302 @@
+{
+  "models": {
+    "customer_revenue": "SELECT customer_id, SUM(amount) AS revenue\nFROM main.subscriptions\nGROUP BY customer_id",
+    "renewal_queue": "SELECT subscription_id, customer_id\nFROM main.subscriptions\nWHERE active",
+    "plan_totals": "SELECT plan, COUNT(*) AS subscriptions\nFROM main.subscriptions\nGROUP BY plan"
+  },
+  "scenarios": [
+    {
+      "change": {
+        "request_id": "rename",
+        "project_id": "demo",
+        "schema_name": "main",
+        "table": "subscriptions",
+        "column": "customer_id",
+        "kind": "rename",
+        "new_name": "subscriber_id"
+      },
+      "verdict": "block",
+      "source": "not_applicable",
+      "checks": [
+        "Update the affected consumers or proposed contract to resolve each confirmed failure.",
+        "Check renamed references in model SQL and contracts, including consumers outside dbt.",
+        "Refresh and compile dbt artifacts, then rerun the assessment against a stable database snapshot.",
+        "Rehearse the change and downstream tests in an isolated copy; this agent does not execute migrations.",
+        "Have a data owner review external consumers and ingestion assumptions not covered by the selected dbt graph."
+      ],
+      "findings": [
+        {
+          "model": "customer_revenue",
+          "classification": "confirmed_breaking",
+          "reason": "An isolated schema-only DuckDB check bound the original SQL but the proposed schema cannot bind this model: The proposed source/parent schema fails SELECT binding that succeeds in the baseline",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.customer_revenue"
+          ],
+          "evidence": [
+            {
+              "path": "models/customer_revenue.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT customer_id, SUM(amount) AS revenue"
+            }
+          ]
+        },
+        {
+          "model": "renewal_queue",
+          "classification": "confirmed_breaking",
+          "reason": "An isolated schema-only DuckDB check bound the original SQL but the proposed schema cannot bind this model: The proposed source/parent schema fails SELECT binding that succeeds in the baseline",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.renewal_queue"
+          ],
+          "evidence": [
+            {
+              "path": "models/renewal_queue.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT subscription_id, customer_id"
+            }
+          ]
+        },
+        {
+          "model": "plan_totals",
+          "classification": "compatible",
+          "reason": "The source column does not reach consumed projections or relational controls.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.plan_totals"
+          ],
+          "evidence": [
+            {
+              "path": "models/plan_totals.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT plan, COUNT(*) AS subscriptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "request_id": "widen",
+        "project_id": "demo",
+        "schema_name": "main",
+        "table": "subscriptions",
+        "column": "subscription_id",
+        "kind": "type",
+        "new_type": "BIGINT"
+      },
+      "verdict": "within_scope_compatible",
+      "source": "not_applicable",
+      "checks": [
+        "Validate conversion, output types and precision with completed schema and current-value checks before accepting a lossless signed integer widening permitted by project policy.",
+        "Review fixed external type contracts, future values and decimal/narrowing conversions separately; current query-result equality does not authorize production deployment.",
+        "Refresh and compile dbt artifacts, then rerun the assessment against a stable database snapshot.",
+        "Rehearse the change and downstream tests in an isolated copy; this agent does not execute migrations.",
+        "Have a data owner review external consumers and ingestion assumptions not covered by the selected dbt graph."
+      ],
+      "findings": [
+        {
+          "model": "customer_revenue",
+          "classification": "compatible",
+          "reason": "The source column does not reach consumed projections or relational controls.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.customer_revenue"
+          ],
+          "evidence": [
+            {
+              "path": "models/customer_revenue.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT customer_id, SUM(amount) AS revenue"
+            }
+          ]
+        },
+        {
+          "model": "renewal_queue",
+          "classification": "compatible",
+          "reason": "The configured policy accepts lossless signed-integer widening. The isolated schema check found only allowed output types, and a read-only comparison preserved the complete current query-result multiset (including duplicates and NULLs). Future data and external fixed-type contracts remain unverified.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.renewal_queue"
+          ],
+          "evidence": [
+            {
+              "path": "models/renewal_queue.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT subscription_id, customer_id"
+            }
+          ]
+        },
+        {
+          "model": "plan_totals",
+          "classification": "compatible",
+          "reason": "The source column does not reach consumed projections or relational controls.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.plan_totals"
+          ],
+          "evidence": [
+            {
+              "path": "models/plan_totals.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT plan, COUNT(*) AS subscriptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "request_id": "nullable",
+        "project_id": "demo",
+        "schema_name": "main",
+        "table": "subscriptions",
+        "column": "amount",
+        "kind": "nullability",
+        "nullable": true
+      },
+      "verdict": "review_required",
+      "source": "not_applicable",
+      "checks": [
+        "Evaluate permitted future values and behavior changes for each potential impact.",
+        "Test downstream behavior with permitted NULL values, including joins, filters and aggregations.",
+        "Refresh and compile dbt artifacts, then rerun the assessment against a stable database snapshot.",
+        "Rehearse the change and downstream tests in an isolated copy; this agent does not execute migrations.",
+        "Have a data owner review external consumers and ingestion assumptions not covered by the selected dbt graph."
+      ],
+      "findings": [
+        {
+          "model": "customer_revenue",
+          "classification": "potentially_breaking",
+          "reason": "Permitting NULL can change consumed expressions or row membership; unchanged current rows do not establish future safety.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.customer_revenue"
+          ],
+          "evidence": [
+            {
+              "path": "models/customer_revenue.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT customer_id, SUM(amount) AS revenue"
+            }
+          ]
+        },
+        {
+          "model": "renewal_queue",
+          "classification": "compatible",
+          "reason": "The source column does not reach consumed projections or relational controls.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.renewal_queue"
+          ],
+          "evidence": [
+            {
+              "path": "models/renewal_queue.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT subscription_id, customer_id"
+            }
+          ]
+        },
+        {
+          "model": "plan_totals",
+          "classification": "compatible",
+          "reason": "The source column does not reach consumed projections or relational controls.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.plan_totals"
+          ],
+          "evidence": [
+            {
+              "path": "models/plan_totals.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT plan, COUNT(*) AS subscriptions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "change": {
+        "request_id": "constraint",
+        "project_id": "demo",
+        "schema_name": "main",
+        "table": "subscriptions",
+        "column": "note",
+        "kind": "nullability",
+        "nullable": false
+      },
+      "verdict": "block",
+      "source": "violated",
+      "checks": [
+        "Update the affected consumers or proposed contract to resolve each confirmed failure.",
+        "Resolve existing source NULL values or revise the proposed constraint before deployment; this source-level block does not invent downstream impact findings.",
+        "Check the complete source and ingestion contract for NOT NULL enforcement; bounded samples do not prove future safety.",
+        "Refresh and compile dbt artifacts, then rerun the assessment against a stable database snapshot.",
+        "Rehearse the change and downstream tests in an isolated copy; this agent does not execute migrations.",
+        "Have a data owner review external consumers and ingestion assumptions not covered by the selected dbt graph."
+      ],
+      "findings": [
+        {
+          "model": "customer_revenue",
+          "classification": "confirmed_breaking",
+          "reason": "An existing source NULL violates the proposed NOT NULL constraint; the source change cannot be applied to the current rows.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.customer_revenue"
+          ],
+          "evidence": [
+            {
+              "path": "models/customer_revenue.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT customer_id, SUM(amount) AS revenue"
+            }
+          ]
+        },
+        {
+          "model": "renewal_queue",
+          "classification": "confirmed_breaking",
+          "reason": "An existing source NULL violates the proposed NOT NULL constraint; the source change cannot be applied to the current rows.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.renewal_queue"
+          ],
+          "evidence": [
+            {
+              "path": "models/renewal_queue.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT subscription_id, customer_id"
+            }
+          ]
+        },
+        {
+          "model": "plan_totals",
+          "classification": "confirmed_breaking",
+          "reason": "An existing source NULL violates the proposed NOT NULL constraint; the source change cannot be applied to the current rows.",
+          "dependency_path": [
+            "source.demo.subscriptions",
+            "model.demo.plan_totals"
+          ],
+          "evidence": [
+            {
+              "path": "models/plan_totals.sql",
+              "start_line": 1,
+              "end_line": 1,
+              "quote": "SELECT plan, COUNT(*) AS subscriptions"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

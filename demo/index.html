@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Trace four proposed changes through three dbt models. Explore the SQL evidence and review decisions from Data Contract Migration Agent."
+    />
+    <meta property="og:title" content="Data Contract Migration Agent" />
+    <meta property="og:description" content="See which dbt models break when a source column changes. Explore the SQL behind each finding." />
+    <meta property="og:image" content="https://jimdothe.github.io/data-contract-migration-agent/preview.png" />
+    <title>DCMA · Schema change explorer</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <img src="mark.svg" width="34" height="34" alt="" /><strong>DCMA</strong
+        ><span>Data Contract Migration Agent</span>
+        <a href="https://github.com/jimdothe/data-contract-migration-agent"
+          >View on GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="eyebrow">INTERACTIVE DEMO &nbsp; / &nbsp; DUCKDB + DBT</div>
+      <h1>What breaks downstream?</h1>
+      <p class="intro">
+        Choose a change to the subscriptions table. Select a model to inspect
+        its SQL and the review decision.
+      </p>
+      <div id="scenarios" role="group" aria-label="Proposed change"></div>
+      <p id="loading" role="status">Loading recorded assessments…</p>
+      <section id="workspace" hidden>
+        <div class="summary">
+          <div>
+            <small>PROPOSED CHANGE</small>
+            <h2 id="change"></h2>
+          </div>
+          <div role="status">
+            <strong id="gate"></strong><span id="count"></span>
+          </div>
+        </div>
+        <div class="grid">
+          <section class="graph">
+            <h3>Downstream models</h3>
+            <div id="source"></div>
+            <div id="models" role="group" aria-label="Inspected models"></div>
+          </section>
+          <section class="detail" aria-live="polite">
+            <h3>SQL evidence</h3>
+            <div class="editor">
+              <div id="file"></div>
+              <pre id="sql"></pre>
+            </div>
+            <p id="reason"></p>
+          </section>
+        </div>
+        <details>
+          <summary>Review checklist</summary>
+          <ul id="checks"></ul>
+        </details>
+      </section>
+      <footer>
+        <p>
+          Recorded rules-engine results from a synthetic warehouse. No live
+          database or model calls.
+        </p>
+        <a href="cases.json" download>Download results ↓</a
+        ><a
+          href="https://github.com/jimdothe/data-contract-migration-agent#quick-start"
+          >Run locally ↗</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
