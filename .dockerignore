@@ -1,0 +1,14 @@
+**
+!pyproject.toml
+!uv.lock
+!LICENSE
+!NOTICE
+!THIRD_PARTY.md
+!README.md
+!benchmarks/
+benchmarks/*
+!benchmarks/bird-mini-dev.lock.json
+!src/
+!src/dcma/**
+**/__pycache__/
+**/*.pyc

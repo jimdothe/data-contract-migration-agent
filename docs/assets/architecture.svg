@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 322" width="1160" height="322" role="img" aria-labelledby="title">
+<title id="title">An engineer supplies a change and dbt metadata. DCMA traces the models, checks SQL and data constraints, and returns a deterministic review. Local explanations are optional.</title>
+<rect width="1160" height="322" fill="#f3f7f9" rx="16"/>
+<g fill="none" stroke="#698599" stroke-width="2.5">
+<path d="M269 113H307M537 113H577M836 113H873"/><path d="M298 106l9 7-9 7M568 106l9 7-9 7M864 106l9 7-9 7"/>
+<path d="M702 182v68h171" stroke-dasharray="6 6"/><path d="m864 243 9 7-9 7"/></g>
+<g font-family="Arial,sans-serif">
+<g transform="translate(24 28)"><rect width="245" height="158" rx="11" fill="#fff" stroke="#cad7de"/><text x="18" y="35" font-size="16" font-weight="bold" fill="#087264">01</text><text x="18" y="69" font-weight="bold" font-size="25" fill="#102237">Request</text><g font-size="19" fill="#405468"><text x="18" y="105">Rename, type or NULL</text><text x="18" y="133">dbt artifacts + SQL</text></g></g>
+<g transform="translate(312 28)"><rect width="225" height="158" rx="11" fill="#fff" stroke="#cad7de"/><text x="18" y="35" font-size="16" font-weight="bold" fill="#087264">02</text><text x="18" y="69" font-weight="bold" font-size="25" fill="#102237">Lineage</text><g font-size="19" fill="#405468"><text x="18" y="105">Trace consumers</text><text x="18" y="133">Resolve column use</text></g></g>
+<g transform="translate(582 28)"><rect width="254" height="158" rx="11" fill="#fff" stroke="#cad7de"/><text x="18" y="35" font-size="16" font-weight="bold" fill="#087264">03</text><text x="18" y="69" font-weight="bold" font-size="25" fill="#102237">Verification</text><g font-size="19" fill="#405468"><text x="18" y="105">Bind SQL in DuckDB</text><text x="18" y="133">Check source values</text></g></g>
+<g transform="translate(878 28)"><rect width="258" height="158" rx="11" fill="#102237" stroke="#cad7de"/><text x="18" y="35" font-size="16" font-weight="bold" fill="#73efd1">04</text><text x="18" y="69" font-weight="bold" font-size="25" fill="#fff">Review</text><g font-size="19" fill="#d6e8f2"><text x="18" y="105">Rules decide risk</text><text x="18" y="133">Cite paths and SQL</text></g></g>
+<rect x="878" y="212" width="258" height="82" rx="10" fill="#ddf5ed" stroke="#a2d8cc"/>
+<text x="896" y="244" font-size="20" font-weight="bold" fill="#075b50">Optional local LLM</text>
+<text x="896" y="272" font-size="18" fill="#075b50">Explains cited evidence</text>
+<text x="28" y="246" font-size="20" font-weight="bold" fill="#153149">CLI  /  FastAPI  /  MCP  /  GitHub Actions</text>
+<text x="28" y="276" font-size="18" fill="#496174">Read-only access to registered sources. No migration execution.</text>
+</g></svg>

@@ -1,0 +1,8 @@
+{
+  "request_id": "rename",
+  "project_id": "demo",
+  "table": "subscriptions",
+  "column": "customer_id",
+  "kind": "rename",
+  "new_name": "subscriber_id"
+}

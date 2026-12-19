@@ -60,3 +60,19 @@ jobs:
       - run: node --check src/dcma/web/app.js
       - run: uv build
       - run: uv run python scripts/check_dist.py dist
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.11'
+      - run: uv sync --locked
+      - run: uv run python scripts/build_demo.py && git diff --exit-code -- demo/cases.json
+      - run: uv run pytest -q tests/test_demo.py
+      - run: node --check demo/app.js
+      - run: docker compose up --build --wait --wait-timeout 90
+      - run: python scripts/smoke_demo.py
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,36 @@
+name: Contract review
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  assess:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.11'
+      - run: uv sync --locked --no-dev
+      - name: Review changed requests against the synthetic registry
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -n "$BASE" ]]; then
+            git diff --no-renames --diff-filter=AMT --name-only -z "$BASE" HEAD -- 'changes/*.json' > "$RUNNER_TEMP/requests"
+            mapfile -d '' -t requests < "$RUNNER_TEMP/requests"
+          else
+            requests=(examples/changes/widen.json)
+          fi
+          if (( ${#requests[@]} == 0 )); then
+            echo 'No proposed changes in changes/*.json. Demonstrating the synthetic widening example.' >> "$GITHUB_STEP_SUMMARY"
+            requests=(examples/changes/widen.json)
+          fi
+          .venv/bin/dcma-check --demo "${requests[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

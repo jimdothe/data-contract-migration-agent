@@ -1,0 +1,8 @@
+{
+  "request_id": "nullable",
+  "project_id": "demo",
+  "table": "subscriptions",
+  "column": "amount",
+  "kind": "nullability",
+  "nullable": true
+}
